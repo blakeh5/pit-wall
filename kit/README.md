@@ -1,0 +1,33 @@
+# Pit Wall build kit
+
+Unofficial Formula One stats site for f1.kvpv.com.au (Cloudflare Pages).
+
+## Build
+
+    node build.mjs --site https://f1.kvpv.com.au
+
+Writes `../dist/`: `index.html` (single self-contained page), `version.json`, `_headers`, `og.png`, `apple-touch-icon.png`.
+Upload the contents of `dist` to Cloudflare Pages. A new build changes `version.json`, which shows visitors the "New version available" notice.
+
+## Source (`src/`)
+
+- `template.html`: page shell, banner, sticky bar, tabs
+- `styles.css`: palette (racing red / carbon / grey), light and dark mode
+- `core.js`: cache (IndexedDB), polite request queue, Jolpica + OpenF1 data layer, router, tables, glossary, haptics, settings
+- `charts.js`: inline SVG charts (line, hbar, vbar, donut, dumbbell, scatter map, heatmap, stints, sparklines)
+- `pages-a.js`: Home, Season, Race
+- `pages-b.js`: Drivers, Driver, Teams, Team
+- `pages-c.js`: Tracks, Track, Records, Glossary, Guide, Settings, hidden Lights Out game (tap the big logo 5 times)
+
+## Data
+
+- Jolpica F1 (`https://api.jolpi.ca/ergast/f1/`): 4 requests/sec burst, 500/hour per visitor IP, max 100 rows per page. The queue spaces requests 300 ms apart and retries 429s.
+- OpenF1 (`https://api.openf1.org/v1/`): tyre stints for 2023+.
+- Cache: past seasons 30 days, current season 20 minutes, driver/team/circuit histories 3 hours, all-time leaderboards 12 hours.
+
+## Testing
+
+`test/run.mjs` serves `dist` and answers every API call from `test/mock.mjs` (synthetic data, not real results), then screenshots each page at 390px and 1280px and reports overflow and console errors:
+
+    cd test && node run.mjs                      # all pages, 390 + 1280
+    DARK=1 node run.mjs "/,/race/2025/5" 390     # dark mode, chosen pages

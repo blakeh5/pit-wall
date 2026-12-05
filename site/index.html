@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pit Wall · Formula One stats, records and history</title>
+<meta name="description" content="An unofficial Formula One stats site: drivers, teams, tracks, lap records, race reports and every season since 1950, with charts.">
+<meta name="theme-color" content="#1B1E24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pit Wall · Formula One stats and records">
+<meta property="og:description" content="Drivers, teams, tracks, lap records and every season since 1950, in charts.">
+<meta property="og:image" content="https://f1.kvpv.com.au/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://f1.kvpv.com.au/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%231B1E24%22%2F%3E%3Cg%20transform%3D%22skewX(-14)%20translate(5%200)%22%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22%23D7192B%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229.5%22%20width%3D%2212%22%20height%3D%222.6%22%20rx%3D%221.3%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2214%22%20width%3D%229%22%20height%3D%222.6%22%20rx%3D%221.3%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2218.5%22%20width%3D%226%22%20height%3D%222.6%22%20rx%3D%221.3%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{
+  --red:#D7192B; --red-soft:#F25A67; --carbon:#1B1E24; --grey:#8A8F98;
+  --bg:#F3F4F6; --card:#FFFFFF; --card2:#F7F8FA; --text:#15171C; --muted:#5E646E; --line:#E2E4E8;
+  --band:#1B1E24; --band-text:#FFFFFF; --cmp:#9AA0A9; --good:#1F9D55; --bad:#D7192B;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05);
+  --bar-h:44px; --chip-h:34px; --radius:14px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0E0F12; --card:#17191E; --card2:#1D2026; --text:#ECEDEF; --muted:#A2A7B0; --line:#2A2D35;
+  --band:#22252C; --band-text:#FFFFFF; --cmp:#6B717B; --grey:#7D838C; --red-soft:#FF6B77;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+html[data-size="large"]{font-size:18.5px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.45;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.num,td.n,th.n{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+
+/* ---------- Banner + sticky bar ---------- */
+#banner{background:linear-gradient(115deg,var(--carbon) 0%,#2A2E37 70%,#3A1418 100%);color:#fff;position:relative;overflow:hidden}
+#banner .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;gap:12px}
+#banner .biglogo{display:block;width:min(340px,70vw);color:#fff}
+#banner .biglogo svg{width:100%;height:auto;display:block}
+#banner .tag{font-size:.8rem;opacity:.75;max-width:220px;text-align:right}
+#banner:after{content:"";position:absolute;right:-40px;top:0;bottom:0;width:260px;background:repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,255,255,.035) 18px 36px)}
+#bar{position:sticky;top:0;z-index:50;background:var(--carbon);color:#fff;height:var(--bar-h);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#bar .wrap{display:flex;align-items:center;height:100%;gap:6px;padding-right:0}
+#barlogo{display:flex;align-items:center;width:0;opacity:0;overflow:hidden;transition:width .25s,opacity .2s;flex:none;text-decoration:none;color:#fff}
+#barlogo svg{height:22px;width:auto;display:block}
+body.condensed #barlogo{width:112px;opacity:1}
+.tabs-wrap{position:relative;flex:1;min-width:0;height:100%}
+#tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;height:100%;align-items:center;padding-right:28px}
+#tabs::-webkit-scrollbar{display:none}
+#tabs a{flex:none;text-decoration:none;font-size:.88rem;font-weight:600;padding:7px 11px;border-radius:999px;color:#C9CDD3;white-space:nowrap}
+#tabs a.on{background:var(--red);color:#fff}
+.tabs-more{position:absolute;right:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;background:linear-gradient(90deg,rgba(27,30,36,0),var(--carbon) 60%);pointer-events:none;font-size:1.3rem;opacity:0;transition:opacity .2s}
+.tabs-more.show{opacity:1}
+
+/* chips row */
+#chips{position:sticky;top:var(--bar-h);z-index:40;background:var(--bg);border-bottom:1px solid var(--line);height:var(--chip-h);display:none}
+#chips.show{display:block}
+#chips .wrap{display:flex;align-items:center;height:100%;gap:4px;position:relative}
+#chiplist{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
+#chiplist::-webkit-scrollbar{display:none}
+#chiplist a{flex:none;font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;background:var(--card);white-space:nowrap}
+#chiplist a.on{border-color:var(--red);color:var(--red);font-weight:700}
+.chiparrow{flex:none;border:0;background:none;width:24px;height:28px;font-size:1.1rem;color:var(--muted);cursor:pointer;padding:0}
+section.sec{scroll-margin-top:calc(var(--bar-h) + var(--chip-h) + 10px)}
+
+/* ---------- Headings ---------- */
+h1.page{font-size:1.5rem;margin:18px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.92rem}
+h2.band{display:flex;align-items:center;gap:10px;background:var(--band);color:var(--band-text);margin:26px -14px 10px;padding:10px 14px;font-size:1.05rem;letter-spacing:.01em}
+h2.band .ic{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--red);align-items:center;justify-content:center;flex:none}
+h2.band .ic svg{width:17px;height:17px}
+h2.band .rlink{margin-left:auto;font-size:.8rem;font-weight:600;opacity:.85;text-decoration:none}
+h3.subh{font-size:.95rem;margin:16px 0 6px;display:flex;align-items:center;gap:6px}
+h3.subh svg{width:15px;height:15px;color:var(--red)}
+@media(min-width:760px){h2.band{margin-left:0;margin-right:0;border-radius:10px}}
+
+/* ---------- Cards / grids ---------- */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin:0 0 12px;position:relative;min-width:0}
+.card.tight{padding:10px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr}
+.g3{grid-template-columns:1fr}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.toplink{position:absolute;top:12px;right:12px;font-size:.8rem;font-weight:700;color:var(--red);text-decoration:none}
+.cardtitle{font-weight:700;font-size:.98rem;margin:0 0 8px;padding-right:110px}
+.teamstripe{border-left:5px solid var(--tc,var(--grey))}
+
+/* tiles */
+.tile{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:11px 12px 6px;position:relative;overflow:hidden;min-width:0}
+.tile .lbl{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tile .val{font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .val small{font-size:.8rem;font-weight:600;color:var(--muted)}
+.tile .note{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile svg.spark{display:block;width:100%;height:34px;margin-top:2px}
+.badge{display:inline-block;font-size:.7rem;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:middle}
+.badge.up{background:rgba(31,157,85,.15);color:var(--good)}
+.badge.down{background:rgba(215,25,43,.13);color:var(--red)}
+.badge.flat{background:var(--card2);color:var(--muted)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--carbon),#30343D);color:#fff;border-radius:var(--radius);padding:16px;margin:14px 0 12px;position:relative;overflow:hidden}
+.hero .toplink{color:#fff;opacity:.9}
+.hero h2{margin:0 0 2px;font-size:1.25rem}
+.hero .when{opacity:.75;font-size:.85rem}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;align-items:end}
+.podium .p{background:rgba(255,255,255,.08);border-radius:10px;padding:8px;text-align:center;border-top:4px solid var(--tc,#888);min-width:0}
+.podium .p .pos{font-size:1.5rem;font-weight:900}
+.podium .p .nm{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podium .p .tm{font-size:.74rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podium .p1{padding-top:18px}
+.countdown{display:flex;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:12px;padding:10px 14px;margin:14px 0 0;text-decoration:none}
+.countdown .cd{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15rem;margin-left:auto;white-space:nowrap}
+.countdown .nm{font-weight:700;line-height:1.2}
+.countdown .sm{font-size:.78rem;opacity:.85}
+
+/* ---------- Tables ---------- */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px}
+.card .tscroll{margin:0 -14px;padding:0}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem}
+table.t th{font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;position:relative}
+table.t th.sorted{box-shadow:inset 0 -2px 0 var(--red);color:var(--text)}
+table.t th.sorted:after{content:"";position:absolute;top:4px;right:2px;border:3px solid transparent}
+table.t th.sorted.desc:after{border-top-color:var(--red);top:6px}
+table.t th.sorted.asc:after{border-bottom-color:var(--red);top:2px}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td.n,table.t th.n{text-align:right}
+table.t tr:last-child td{border-bottom:0}
+table.t tr.hl td{background:rgba(215,25,43,.07)}
+table.t td.nm{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+table.t .sw{display:inline-block;width:4px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px;background:var(--tc,var(--grey))}
+table.t a{text-decoration:none;font-weight:600}
+table.t a:hover{color:var(--red)}
+@media(max-width:600px){table.t td.nm{max-width:130px}}
+.sticky1 td:first-child,.sticky1 th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+
+/* ---------- Controls ---------- */
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.5}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--red);color:#fff}
+select,input[type=search],input[type=text]{font:inherit;font-size:16px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+input[type=search]{width:100%}
+.picker{display:flex;align-items:center;gap:6px}
+.picker .btn{padding:6px 12px}
+.endactions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:22px 0 10px}
+
+/* ---------- Charts ---------- */
+.chart{width:100%;display:block;overflow:visible}
+.chart text{fill:var(--muted);font-size:11px;font-family:var(--font)}
+.chart .ax{stroke:var(--line);stroke-width:1}
+.chart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.chart .lbl-strong{fill:var(--text);font-weight:700}
+.chart [data-tip],.chart [data-href]{cursor:pointer}
+.chart .hov:hover{opacity:.8}
+@media(max-width:600px){.chart text{font-size:13px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:12px;height:4px;border-radius:2px;background:var(--c)}
+#tip{position:fixed;z-index:200;pointer-events:none;background:var(--carbon);color:#fff;font-size:.8rem;padding:6px 9px;border-radius:8px;max-width:240px;opacity:0;transition:opacity .12s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#tip.show{opacity:1}
+.tyre{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--c);vertical-align:-2px}
+
+/* ---------- Misc ---------- */
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:.9rem}
+.loading{padding:30px 0;text-align:center;color:var(--muted)}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--red);width:0;transition:width .2s}
+.err{background:rgba(215,25,43,.08);border:1px solid rgba(215,25,43,.3);border-radius:12px;padding:12px;font-size:.9rem}
+abbr[data-g]{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+.see-more{display:none}
+@media(max-width:600px){.collapsible:not(.open) .more{display:none}.collapsible .see-more{display:inline;color:var(--red);font-weight:600;cursor:pointer;border:0;background:none;padding:0;font-size:inherit}.collapsible.open .see-more{display:none}}
+.explain{font-size:.84rem;color:var(--muted);margin:4px 0 8px}
+.cards-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pcard{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;border-left:5px solid var(--tc,var(--grey));min-width:0}
+.pcard .big{font-size:1.4rem;font-weight:900;color:var(--muted);width:34px;text-align:center;flex:none;font-variant-numeric:tabular-nums}
+.pcard .mid{flex:1;min-width:0}
+.pcard .mid b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .mid span{font-size:.78rem;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .pts{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;flex:none}
+.pcard .pts small{display:block;font-size:.7rem;color:var(--muted);font-weight:600}
+.cal{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cal a{display:block;text-decoration:none;background:var(--card);border-radius:10px;padding:8px 10px;box-shadow:var(--shadow);border-top:4px solid var(--tc,var(--line));min-width:0}
+.cal a .r{font-size:.7rem;color:var(--muted);text-transform:uppercase}
+.cal a b{display:block;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal a span{font-size:.76rem;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal a.next{outline:2px solid var(--red)}
+.jumps{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin:8px 0}
+.jumps a{display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--card);border-radius:10px;padding:9px 10px;box-shadow:var(--shadow);font-size:.85rem;font-weight:600}
+.jumps a svg{width:16px;height:16px;color:var(--red);flex:none}
+.notice{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding:16px 0 30px}
+.notice a{color:var(--muted)}
+#newver{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:120;background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;cursor:pointer}
+#newver.show{display:block}
+#gpop{position:fixed;z-index:210;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:280px;box-shadow:0 8px 26px rgba(0,0,0,.2);font-size:.86rem;display:none}
+#gpop.show{display:block}
+#gpop b{display:block;margin-bottom:2px}
+#gpop a{color:var(--red);font-weight:600;font-size:.8rem;text-decoration:none}
+.hapt{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:-99px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.settings-row:last-child{border-bottom:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+.pill{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--muted);margin:2px 2px 0 0;text-decoration:none}
+.flagdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}
+
+/* splash + lights */
+#splash{position:fixed;inset:0;z-index:300;background:var(--carbon);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .45s}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg.lg{width:min(320px,74vw);color:#fff}
+.lights{display:flex;gap:10px}
+.lights i{width:30px;height:30px;border-radius:50%;background:#2A2D35;box-shadow:inset 0 0 0 3px #111;transition:background .1s}
+.lights i.on{background:var(--red);box-shadow:0 0 18px var(--red),inset 0 0 0 3px #7a0a14}
+.lightsgame{text-align:center;padding:24px 0}
+.lightsgame .lights{justify-content:center;margin:20px 0}
+.lightsgame .lights i{width:44px;height:44px}
+.lightsgame .pad{display:block;width:100%;max-width:420px;margin:0 auto;padding:30px 10px;border-radius:16px;border:2px dashed var(--line);background:var(--card);font-size:1.1rem;font-weight:700;cursor:pointer;touch-action:manipulation}
+.lightsgame .res{font-size:2rem;font-weight:900;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.countdown svg{width:26px;height:26px;flex:none}
+.hero .when{padding-right:104px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card table.t:not(#x){min-width:0}
+.guide-t{overflow-x:auto}
+.chart.heat{width:auto;max-width:none}
+@media(max-width:600px){.hide-m{display:none}}
+</style>
+<script>try{var t=JSON.parse(localStorage.getItem('pw.theme')||'"system"');var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.size=JSON.parse(localStorage.getItem('pw.size')||'"normal"')}catch(e){}</script>
+</head>
+<body>
+<header id="banner"><div class="wrap"><a class="biglogo" href="#/" aria-label="Pit Wall home"></a><div class="tag">Formula One stats, records and history since 1950</div></div></header>
+<nav id="bar" aria-label="Main"><div class="wrap">
+  <a id="barlogo" href="#/" aria-label="Pit Wall home"></a>
+  <div class="tabs-wrap"><div id="tabs">
+    <a href="#/" data-tab="home">Home</a><a href="#/season" data-tab="season">Season</a><a href="#/drivers" data-tab="drivers">Drivers</a><a href="#/teams" data-tab="teams">Teams</a><a href="#/tracks" data-tab="tracks">Tracks</a><a href="#/records" data-tab="records">Records</a><a href="#/guide" data-tab="more">Guide</a><a href="#/settings" data-tab="set">Settings</a>
+  </div><div class="tabs-more" aria-hidden="true">›</div></div>
+</div></nav>
+<div id="chips"><div class="wrap"><button class="chiparrow" data-d="-1" aria-label="Scroll sections left">‹</button><div id="chiplist"></div><button class="chiparrow" data-d="1" aria-label="Scroll sections right">›</button></div></div>
+<main id="main"></main>
+<button id="newver">New version available, tap to refresh</button>
+<script>
+const BUILD='20261205.0224';
+/* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const num = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+const sum = a => a.reduce((x, y) => x + y, 0);
+const uniq = a => [...new Set(a)];
+const by = (f, dir = 1) => (a, b) => { const x = f(a), y = f(b); return x < y ? -dir : x > y ? dir : 0; };
+const groupBy = (a, f) => a.reduce((m, x) => { const k = f(x); (m[k] = m[k] || []).push(x); return m; }, {});
+const fmtPts = p => { const n = num(p); return Number.isInteger(n) ? String(n) : n.toFixed(1); };
+const ordinal = n => { n = +n; const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+
+/* lap time "1:21.046" -> seconds */
+function lapSecs(t) {
+  if (!t) return null; t = String(t).trim();
+  const m = t.match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/); if (!m) return null;
+  return (m[1] ? +m[1] * 60 : 0) + +m[2];
+}
+function fmtLap(s, dp = 3) {
+  if (s == null || isNaN(s)) return '—';
+  const m = Math.floor(s / 60), r = s - m * 60;
+  return (m ? m + ':' + (r < 10 ? '0' : '') : '') + r.toFixed(dp);
+}
+/* times read "2:00pm" */
+function fmtTime(d) {
+  let h = d.getHours(), m = d.getMinutes(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12;
+  return h + ':' + String(m).padStart(2, '0') + ap;
+}
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function fmtDate(d, withDay = true) { return (withDay ? DAY[d.getDay()] + ' ' : '') + d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
+function raceDate(r) { return new Date(r.date + 'T' + (r.time || '12:00:00Z')); }
+function age(dob, at = new Date()) { const d = new Date(dob); let a = at.getFullYear() - d.getFullYear(); if (at.getMonth() < d.getMonth() || (at.getMonth() === d.getMonth() && at.getDate() < d.getDate())) a--; return a; }
+const dname = D => D ? (D.givenName + ' ' + D.familyName) : '';
+const dshort = D => D ? (D.code || D.familyName.slice(0, 3).toUpperCase()) : '';
+const dlast = D => D ? D.familyName : '';
+
+/* ---------- Settings (device only) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('pw.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pw.' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const Settings = {
+  theme: store.get('theme', 'system'), size: store.get('size', 'normal'), vib: store.get('vib', true),
+  apply() {
+    const dark = this.theme === 'dark' || (this.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.size = this.size;
+    const m = $('meta[name=theme-color]'); if (m) m.content = '#1B1E24';
+  },
+  save(k, v) { this[k] = v; store.set(k, v); this.apply(); }
+};
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => Settings.apply()); } catch (e) { }
+
+/* ---------- Haptics ---------- */
+let hapLabel = null;
+function tick() {
+  if (!Settings.vib) return;
+  try {
+    if (navigator.vibrate) { navigator.vibrate(8); return; }
+    if (!hapLabel) {
+      hapLabel = document.createElement('label'); hapLabel.className = 'hapt'; hapLabel.setAttribute('aria-hidden', 'true');
+      const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
+      hapLabel.appendChild(i); document.body.appendChild(hapLabel);
+    }
+    hapLabel.click();
+  } catch (e) { }
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('.hapt')) return;
+  if (e.target.closest('a,button,.seg button,th,[data-href],select')) tick();
+}, true);
+
+/* ---------- Cache (IndexedDB, falls back to memory) ---------- */
+const Cache = {
+  db: undefined, mem: new Map(),
+  open() {
+    if (this.db !== undefined) return Promise.resolve(this.db);
+    return new Promise(res => {
+      try {
+        const r = indexedDB.open('pitwall', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('c');
+        r.onsuccess = () => { this.db = r.result; res(this.db); };
+        r.onerror = () => { this.db = null; res(null); };
+      } catch (e) { this.db = null; res(null); }
+    });
+  },
+  async get(k) {
+    if (this.mem.has(k)) return this.mem.get(k);
+    const db = await this.open(); if (!db) return null;
+    return new Promise(res => {
+      try { const q = db.transaction('c').objectStore('c').get(k); q.onsuccess = () => { if (q.result) this.mem.set(k, q.result); res(q.result || null); }; q.onerror = () => res(null); }
+      catch (e) { res(null); }
+    });
+  },
+  async set(k, v) {
+    this.mem.set(k, v); const db = await this.open(); if (!db) return;
+    try { db.transaction('c', 'readwrite').objectStore('c').put(v, k); } catch (e) { }
+  },
+  async clear() {
+    this.mem.clear(); const db = await this.open(); if (!db) return;
+    try { db.transaction('c', 'readwrite').objectStore('c').clear(); } catch (e) { }
+  }
+};
+
+/* ---------- Polite request queue per host ---------- */
+const HOSTS = {
+  jol: { base: 'https://api.jolpi.ca/ergast/f1/', gap: 300 },
+  of1: { base: 'https://api.openf1.org/v1/', gap: 420 }
+};
+const qState = {};
+function queued(host, fn) {
+  const st = qState[host] || (qState[host] = { chain: Promise.resolve(), last: 0 });
+  const p = st.chain.then(async () => {
+    const wait = st.last + HOSTS[host].gap - Date.now(); if (wait > 0) await sleep(wait);
+    st.last = Date.now(); return fn();
+  });
+  st.chain = p.catch(() => { }); return p;
+}
+const inflight = new Map();
+const MIN = 60e3, HOUR = 3600e3, DAYMS = 86400e3;
+async function getJSON(host, path, ttl = 20 * MIN) {
+  const url = HOSTS[host].base + path, key = host + ':' + path;
+  const hit = await Cache.get(key);
+  if (hit && Date.now() - hit.t < ttl) return hit.d;
+  if (inflight.has(key)) return inflight.get(key);
+  const p = (async () => {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const res = await queued(host, () => fetch(url, { headers: { Accept: 'application/json' } }));
+        if (res.status === 429 || res.status >= 500) { await sleep(1500 * (attempt + 1)); continue; }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const d = await res.json(); await Cache.set(key, { t: Date.now(), d }); return d;
+      } catch (e) {
+        if (attempt === 3) { if (hit) return hit.d; throw e; }
+        await sleep(900 * (attempt + 1));
+      }
+    }
+    if (hit) return hit.d; throw new Error('Data service busy');
+  })();
+  inflight.set(key, p);
+  try { return await p; } finally { inflight.delete(key); }
+}
+
+/* ---------- Jolpica (Ergast-compatible) ---------- */
+let CUR = null; // current season number, set at boot
+function ttlFor(path) {
+  const m = path.match(/^(\d{4})\//) || path.match(/^(\d{4})\.json/);
+  if (m && CUR && +m[1] < CUR) return 30 * DAYMS;
+  if (/^(drivers|constructors|circuits)(\.json|\/[a-z_0-9]+\.json)/.test(path)) return 3 * DAYMS;
+  if (/^(drivers|constructors|circuits)\//.test(path)) return 3 * HOUR;
+  return 20 * MIN;
+}
+function mergeRaces(all) {
+  const map = new Map();
+  for (const r of all) {
+    const k = r.season + '-' + r.round;
+    if (!map.has(k)) { map.set(k, { ...r }); continue; }
+    const m = map.get(k);
+    for (const f of ['Results', 'QualifyingResults', 'SprintResults', 'PitStops']) if (r[f]) m[f] = (m[f] || []).concat(r[f]);
+    if (r.Laps) {
+      const lm = new Map((m.Laps || []).map(l => [l.number, l]));
+      for (const l of r.Laps) { if (lm.has(l.number)) lm.get(l.number).Timings = lm.get(l.number).Timings.concat(l.Timings); else lm.set(l.number, { ...l }); }
+      m.Laps = [...lm.values()].sort(by(l => +l.number));
+    }
+  }
+  return [...map.values()];
+}
+/* Fetch every page of a query and merge into one MRData-like table. */
+async function J(path, opts = {}) {
+  const ttl = opts.ttl ?? ttlFor(path), limit = 100;
+  const sep = path.includes('?') ? '&' : '?';
+  const first = await getJSON('jol', path + sep + 'limit=' + limit + '&offset=0', ttl);
+  const md = first.MRData, total = +md.total;
+  const pages = [md];
+  if (!opts.single) {
+    const n = Math.ceil(total / limit);
+    for (let i = 1; i < n; i++) {
+      const pd = await getJSON('jol', path + sep + 'limit=' + limit + '&offset=' + i * limit, ttl);
+      pages.push(pd.MRData); opts.onPage && opts.onPage(i + 1, n);
+    }
+  }
+  const tkey = Object.keys(md).find(k => k.endsWith('Table'));
+  if (!tkey) return { total };
+  const out = { ...md[tkey] };
+  const arrKey = Object.keys(md[tkey]).find(k => Array.isArray(md[tkey][k]));
+  if (arrKey) {
+    let arr = pages.flatMap(p => p[tkey][arrKey] || []);
+    if (arrKey === 'Races') arr = mergeRaces(arr);
+    out[arrKey] = arr;
+  }
+  out.total = total;
+  return out;
+}
+const races = async (p, o) => (await J(p, o)).Races || [];
+
+/* ---------- OpenF1 (2023 onward) ---------- */
+async function OF(path, ttl = 30 * DAYMS) { return getJSON('of1', path, ttl); }
+async function of1Session(race) {
+  const y = +race.season; if (y < 2023) return null;
+  const list = await OF('sessions?year=' + y + '&session_name=Race', y < CUR ? 30 * DAYMS : HOUR);
+  const target = race.date;
+  return list.find(s => (s.date_start || '').slice(0, 10) === target) ||
+    list.find(s => Math.abs(new Date(s.date_start) - raceDate(race)) < 2 * DAYMS) || null;
+}
+
+/* ---------- Team colours (soft) ---------- */
+const TEAMC = {
+  mercedes: '#00A19C', ferrari: '#E8002D', red_bull: '#3671C6', mclaren: '#FF8000', aston_martin: '#229971',
+  alpine: '#0093CC', williams: '#64C4FF', rb: '#6692FF', racing_bulls: '#6692FF', alphatauri: '#4E7C9B', toro_rosso: '#469BFF',
+  sauber: '#52E252', alfa: '#B12039', audi: '#A3A6AB', haas: '#B6BABD', cadillac: '#C9A86A', renault: '#FFD800',
+  force_india: '#F596C8', racing_point: '#F596C8', lotus_f1: '#FFB800', brawn: '#B8FD6E', toyota: '#CC5555',
+  jordan: '#F0C400', benetton: '#12A36E', minardi: '#6E6E6E', bar: '#C8C8C8', jaguar: '#00563F', tyrrell: '#3A5BA0',
+  ligier: '#2D5FAE', arrows: '#F27C00', stewart: '#BDBDBD', honda: '#D0D0D0', bmw_sauber: '#6CA0DC', spyker: '#F58220',
+  super_aguri: '#C04040', lotus_racing: '#2E6B3A', virgin: '#B00000', marussia: '#8B1A1A', manor: '#ED1C24', caterham: '#2F7D32',
+  hrt: '#9C8A5A', team_lotus: '#2E6B3A', brabham: '#1E5AA8', lotus: '#2E6B3A', march: '#D35400', prost: '#1C3F94'
+};
+const FALL = ['#7E8CE0', '#E07E9C', '#7EC9E0', '#E0B27E', '#9CE07E', '#B57EE0', '#E07E7E', '#7EE0C2'];
+function teamColour(id) {
+  if (!id) return '#8A8F98'; if (TEAMC[id]) return TEAMC[id];
+  let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return FALL[h % FALL.length];
+}
+const tc = C => teamColour(C && C.constructorId);
+
+/* ---------- Icons ---------- */
+const IC = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  flag: '<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',
+  helmet: '<path d="M3 15a9 9 0 0 1 18-2v4H9l-2 3H4a1 1 0 0 1-1-1zM12 13h9"/>',
+  car: '<path d="M2 15h20M5 15l2-5h10l2 5M6 18a2 2 0 1 0 0-.1M18 18a2 2 0 1 0 0-.1M10 10V7h4v3"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',
+  track: '<path d="M4 17c0-4 3-4 5-6s1-6 5-6 6 3 4 6-6 1-6 5 4 5 6 3"/><circle cx="4" cy="17" r="1.5"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  line: '<path d="M3 17l5-5 4 3 8-8M3 21h18"/>',
+  cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',
+  pit: '<path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/>',
+  grid: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+  book: '<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/>',
+  tyre: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+  swap: '<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'
+};
+const icon = (n, cls = '', sz = 18) => '<svg class="' + cls + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>';
+
+/* ---------- Logo ---------- */
+function logoSVG() {
+  return '<svg viewBox="0 0 300 64" role="img" aria-label="Pit Wall"><title>Pit Wall</title>' +
+    '<g transform="skewX(-14)"><rect x="18" y="8" width="54" height="48" rx="6" fill="#D7192B"/>' +
+    '<rect x="28" y="19" width="34" height="5" rx="2.5" fill="#fff"/><rect x="34" y="29.5" width="28" height="5" rx="2.5" fill="#fff" opacity=".85"/><rect x="40" y="40" width="22" height="5" rx="2.5" fill="#fff" opacity=".7"/></g>' +
+    '<text x="82" y="45" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="38" font-weight="900" font-style="italic" letter-spacing="-1" fill="currentColor">PIT<tspan fill="#D7192B" dx="7">WALL</tspan></text></svg>';
+}
+function markSVG(size = 18) {
+  return '<svg viewBox="0 0 30 24" width="' + size + '" height="' + Math.round(size * .8) + '" aria-hidden="true"><g transform="skewX(-14)"><rect x="6" y="1" width="22" height="22" rx="3" fill="#D7192B"/><rect x="10" y="6" width="14" height="2.6" rx="1.3" fill="#fff"/><rect x="13" y="11" width="11" height="2.6" rx="1.3" fill="#fff"/><rect x="16" y="16" width="8" height="2.6" rx="1.3" fill="#fff"/></g></svg>';
+}
+
+/* ---------- Glossary ---------- */
+const GLOSS = {
+  DNF: 'Did not finish: the car retired before the end of the race.',
+  DSQ: 'Disqualified from the results.',
+  DNS: 'Did not start the race.',
+  Pole: 'First place on the starting grid, normally earned by the fastest qualifying lap.',
+  'Fastest lap': 'The quickest single lap anyone set during the race.',
+  Q1: 'First part of knockout qualifying. The slowest cars are knocked out.',
+  Q2: 'Second part of knockout qualifying.',
+  Q3: 'Final part of qualifying, where the top ten fight for pole.',
+  Grid: 'The starting position for the race.',
+  Pts: 'Championship points scored.',
+  'Pos': 'Finishing or championship position.',
+  Sprint: 'A short Saturday race (about 100 km) worth fewer points, held at some events since 2021.',
+  WDC: 'World Drivers’ Championship.',
+  WCC: 'World Constructors’ Championship (the teams’ title, first awarded in 1958).',
+  Constructor: 'The team that builds and enters the car.',
+  'Pit stop': 'A stop in the pit lane, usually for tyres. Pit stop times here are the time spent in the pit lane, not just the stop itself.',
+  Stint: 'A run of laps on one set of tyres.',
+  Compound: 'The tyre type: Soft, Medium, Hard, Intermediate or Wet.',
+  'Lap record': 'Here: the fastest race lap recorded at a circuit since 2004 (when lap data begins). Layout changes mean old and new times aren’t always like for like.',
+  'Gap': 'Time behind the leader or the fastest driver.',
+  '+/−': 'Places gained (+) or lost (−) from grid to finish.',
+  Laps: 'Number of laps completed.',
+  Podium: 'A top-three finish.',
+  'Pole time': 'The fastest qualifying lap of the session that set pole.',
+  'Conversion': 'How often a pole sitter went on to win.'
+};
+const abbr = (k, label) => '<abbr data-g="' + esc(k) + '" tabindex="0">' + esc(label || k) + '</abbr>';
+
+/* ---------- Tooltip + glossary pop ---------- */
+function setupTips() {
+  const tip = document.createElement('div'); tip.id = 'tip'; document.body.appendChild(tip);
+  const g = document.createElement('div'); g.id = 'gpop'; document.body.appendChild(g);
+  const place = (el, x, y) => {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    let L = Math.min(Math.max(8, x - w / 2), innerWidth - w - 8), T = y - h - 12; if (T < 8) T = y + 18;
+    el.style.left = L + 'px'; el.style.top = T + 'px';
+  };
+  let tipEl = null;
+  const show = (t, x, y) => { tip.innerHTML = t; tip.classList.add('show'); place(tip, x, y); };
+  document.addEventListener('pointerover', e => {
+    const t = e.target.closest('[data-tip]'); if (!t || e.pointerType === 'touch') return;
+    tipEl = t; show(t.getAttribute('data-tip'), e.clientX, e.clientY);
+  });
+  document.addEventListener('pointermove', e => { if (tipEl && e.pointerType !== 'touch') place(tip, e.clientX, e.clientY); });
+  document.addEventListener('pointerout', e => { if (tipEl && !e.relatedTarget?.closest?.('[data-tip]')) { tip.classList.remove('show'); tipEl = null; } });
+  document.addEventListener('click', e => {
+    const gk = e.target.closest('abbr[data-g]');
+    if (gk) {
+      const k = gk.dataset.g; g.innerHTML = '<b>' + esc(k) + '</b>' + esc(GLOSS[k] || '') + '<br><a href="#/glossary?q=' + encodeURIComponent(k) + '">Open glossary ›</a>';
+      g.classList.add('show'); const r = gk.getBoundingClientRect(); place(g, r.left + r.width / 2, r.top); e.preventDefault(); return;
+    }
+    if (!e.target.closest('#gpop')) g.classList.remove('show');
+    const h = e.target.closest('[data-href]');
+    if (h) { location.hash = h.getAttribute('data-href'); return; }
+    const t = e.target.closest('[data-tip]');
+    if (t) { show(t.getAttribute('data-tip'), e.clientX, e.clientY); clearTimeout(show._t); show._t = setTimeout(() => tip.classList.remove('show'), 2600); }
+    else tip.classList.remove('show');
+  });
+  addEventListener('scroll', () => { tip.classList.remove('show'); g.classList.remove('show'); }, { passive: true });
+}
+
+/* ---------- Sortable tables ---------- */
+const TBL = {};
+let tblN = 0;
+/* cols: {k,label,n:bool,fmt(row),val(row),cls,first} ; opts: {sort:k, dir:-1|1, hl(row), id, limit} */
+function table(cols, rows, opts = {}) {
+  const id = 't' + (++tblN); TBL[id] = { cols, rows: rows.slice(), opts, sort: opts.sort ?? null, dir: opts.dir ?? 1 };
+  return '<div class="tscroll"><table class="t' + (opts.sticky ? ' sticky1' : '') + '" id="' + id + '">' + thead(id) + '<tbody>' + tbody(id) + '</tbody></table></div>';
+}
+function thead(id) {
+  const T = TBL[id];
+  return '<thead><tr>' + T.cols.map((c, i) => '<th data-i="' + i + '" class="' + (c.n ? 'n ' : '') + (/hide-m/.test(c.cls || '') ? 'hide-m ' : '') + (T.sort === c.k ? 'sorted ' + (T.dir < 0 ? 'desc' : 'asc') : '') + '">' + (c.label || '') + '</th>').join('') + '</tr></thead>';
+}
+function tbody(id) {
+  const T = TBL[id]; let rows = T.rows;
+  if (T.sort != null) { const c = T.cols.find(c => c.k === T.sort); const f = c.val || (r => r[c.k]); rows = rows.slice().sort((a, b) => { let x = f(a), y = f(b); if (x == null || x === '') return 1; if (y == null || y === '') return -1; return (x < y ? -1 : x > y ? 1 : 0) * T.dir; }); }
+  return rows.map(r => '<tr' + (T.opts.hl && T.opts.hl(r) ? ' class="hl"' : '') + '>' + T.cols.map(c => '<td class="' + (c.n ? 'n ' : '') + (c.cls || '') + '">' + (c.fmt ? c.fmt(r) : esc(r[c.k])) + '</td>').join('') + '</tr>').join('') || '<tr><td colspan="' + T.cols.length + '" class="muted">No data</td></tr>';
+}
+document.addEventListener('click', e => {
+  const th = e.target.closest('table.t th'); if (!th || e.target.closest('abbr')) return;
+  const tb = th.closest('table'), T = TBL[tb.id]; if (!T) return;
+  const c = T.cols[+th.dataset.i]; if (!c || c.nosort) return;
+  if (T.sort === c.k) T.dir = -T.dir; else { T.sort = c.k; T.dir = -1; }
+  tb.tHead.outerHTML = thead(tb.id); tb.tBodies[0].innerHTML = tbody(tb.id);
+});
+
+/* ---------- Page helpers ---------- */
+const band = (title, ic, id, rlink) => '<h2 class="band"' + (id ? ' id="h-' + id + '"' : '') + '><span class="ic">' + icon(ic) + '</span>' + title + (rlink || '') + '</h2>';
+const sec = (id, title, ic, body, rlink) => '<section class="sec" id="' + id + '">' + band(title, ic, null, rlink) + body + '</section>';
+const subh = (t, ic) => '<h3 class="subh">' + (ic ? icon(ic) : '') + t + '</h3>';
+const loading = (t = 'Loading data…') => '<div class="loading"><span class="spin"></span>' + esc(t) + '</div>';
+const errBox = e => '<div class="err"><b>Couldn’t load this data.</b><br>' + esc(e && e.message || e) + '<br><span class="small muted">The free data service may be busy. Try again in a minute.</span> <button class="btn" onclick="Router.go()">Try again</button></div>';
+const dlink = D => '<a href="#/driver/' + esc(D.driverId) + '">' + esc(dname(D)) + '</a>';
+const clink = C => '<a href="#/team/' + esc(C.constructorId) + '">' + esc(C.name) + '</a>';
+const sw = c => '<span class="sw" style="--tc:' + c + '"></span>';
+function tile(label, val, note, spark) { return '<div class="tile"><div class="lbl">' + label + '</div><div class="val">' + val + '</div>' + (note ? '<div class="note">' + note + '</div>' : '') + (spark || '') + '</div>'; }
+function moveBadge(d) { if (!d) return '<span class="badge flat">–</span>'; return d > 0 ? '<span class="badge up">+' + d + '</span>' : '<span class="badge down">−' + (-d) + '</span>'; }
+function seg(name, opts, on) { return '<div class="seg" data-seg="' + name + '">' + opts.map(([v, l]) => '<button data-v="' + v + '" class="' + (v === on ? 'on' : '') + '">' + l + '</button>').join('') + '</div>'; }
+function onSeg(root, name, fn) {
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-seg="' + name + '"] button'); if (!b) return;
+    $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v);
+  });
+}
+function collapsible(short, more) { return '<p class="explain collapsible">' + short + ' <span class="more">' + more + '</span> <button class="see-more" onclick="this.parentNode.classList.add(\'open\')">See more</button></p>'; }
+
+/* ---------- Chips row ---------- */
+let chipObs = null;
+function setChips(list) {
+  const box = $('#chips'), cl = $('#chiplist');
+  if (chipObs) { chipObs.disconnect(); chipObs = null; }
+  if (!list || !list.length) { box.classList.remove('show'); cl.innerHTML = ''; return; }
+  cl.innerHTML = list.map(([id, l]) => '<a href="#" data-sec="' + id + '">' + esc(l) + '</a>').join('');
+  box.classList.add('show');
+  const vis = new Map();
+  chipObs = new IntersectionObserver(es => {
+    es.forEach(e => vis.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : null));
+    const on = [...vis.entries()].filter(([, v]) => v != null).sort((a, b) => a[1] - b[1])[0];
+    if (on) $$('a', cl).forEach(a => { const isOn = a.dataset.sec === on[0]; a.classList.toggle('on', isOn); if (isOn) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  }, { rootMargin: '-90px 0px -55% 0px' });
+  list.forEach(([id]) => { const s = document.getElementById(id); if (s) chipObs.observe(s); });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('#chiplist a'); if (a) { e.preventDefault(); const s = document.getElementById(a.dataset.sec); if (s) s.scrollIntoView({ behavior: 'smooth' }); }
+  const ar = e.target.closest('.chiparrow'); if (ar) $('#chiplist').scrollBy({ left: +ar.dataset.d * 160, behavior: 'smooth' });
+});
+function jumpTiles(list) { return '<div class="jumps">' + list.map(([id, l, ic]) => '<a href="#" onclick="event.preventDefault();document.getElementById(\'' + id + '\').scrollIntoView({behavior:\'smooth\'})">' + icon(ic || 'chart') + esc(l) + '</a>').join('') + '</div>'; }
+
+/* ---------- Router ---------- */
+const ROUTES = [];
+const route = (re, fn, tab) => ROUTES.push({ re, fn, tab });
+const Router = {
+  token: 0,
+  async go() {
+    const h = location.hash.replace(/^#/, '') || '/';
+    const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || '');
+    const tok = ++this.token; const main = $('#main');
+    setChips(null);
+    for (const r of ROUTES) {
+      const m = path.match(r.re); if (!m) continue;
+      const args = m.slice(1).map(x => x == null ? undefined : decodeURIComponent(x));
+      $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === r.tab));
+      const on = $('#tabs a.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+      main.innerHTML = '<div class="wrap">' + loading() + '</div>';
+      try {
+        const html = await r.fn(args, q, tok);
+        if (tok !== this.token) return;
+        if (html != null) { main.innerHTML = '<div class="wrap">' + html + footer() + '</div>'; }
+        if (!q.get('keep')) window.scrollTo(0, 0);
+        drawCharts(main);
+        r.fn.after && r.fn.after(main, args, q);
+        const hashSec = q.get('s'); if (hashSec) { const el = document.getElementById(hashSec); if (el) el.scrollIntoView(); }
+      } catch (e) { console.warn(e); if (tok === this.token) main.innerHTML = '<div class="wrap"><h1 class="page">Something went wrong</h1>' + errBox(e) + footer() + '</div>'; }
+      return;
+    }
+    main.innerHTML = '<div class="wrap"><h1 class="page">Page not found</h1><p><a href="#/">Back home</a></p>' + footer() + '</div>';
+  }
+};
+const stale = tok => tok !== Router.token;
+function footer() {
+  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
+}
+
+/* ---------- Header behaviour ---------- */
+function setupHeader() {
+  $('#banner .biglogo').innerHTML = logoSVG(); $('#barlogo').innerHTML = logoSVG();
+  const io = new IntersectionObserver(([e]) => document.body.classList.toggle('condensed', !e.isIntersecting), { threshold: 0 });
+  io.observe($('#banner'));
+  const tabs = $('#tabs'), more = $('.tabs-more');
+  const upd = () => more.classList.toggle('show', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4);
+  tabs.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); setTimeout(upd, 50);
+  /* easter egg: tap the logo five times quickly */
+  let taps = [];
+  $('#banner .biglogo').addEventListener('click', () => { const n = Date.now(); taps = taps.filter(t => n - t < 1500); taps.push(n); if (taps.length >= 5) { taps = []; location.hash = '#/lights'; } });
+}
+
+/* ---------- Version check ---------- */
+function setupVersion() {
+  const check = async () => {
+    try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const v = await r.json(); if (v.build && v.build !== BUILD) $('#newver').classList.add('show'); } catch (e) { }
+  };
+  $('#newver').onclick = () => location.reload();
+  setTimeout(check, 8000); setInterval(check, 10 * MIN);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+}
+
+/* ---------- Splash (first visit) ---------- */
+function splash() {
+  if (store.get('seenSplash', false) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  store.set('seenSplash', true);
+  const s = document.createElement('div'); s.id = 'splash';
+  s.innerHTML = '<div class="lights"><i></i><i></i><i></i><i></i><i></i></div><div class="lg" style="width:min(320px,74vw);color:#fff">' + logoSVG() + '</div>';
+  document.body.appendChild(s);
+  const L = $$('.lights i', s); L.forEach((l, i) => setTimeout(() => l.classList.add('on'), 180 + i * 220));
+  setTimeout(() => L.forEach(l => l.classList.remove('on')), 1500);
+  setTimeout(() => s.classList.add('out'), 1750); setTimeout(() => s.remove(), 2300);
+  s.onclick = () => { s.classList.add('out'); setTimeout(() => s.remove(), 450); };
+}
+
+/* ---------- Current season ---------- */
+let SCHED = null;
+async function loadCurrent() {
+  const t = await J('current.json', { ttl: HOUR, single: true });
+  CUR = +t.season; SCHED = t.Races || [];
+  return { season: CUR, races: SCHED };
+}
+
+/* ===== Pit Wall charts: inline SVG, drawn at real container width ===== */
+const CH = {}; let chN = 0;
+function chart(type, spec, alt) {
+  const id = 'c' + (++chN); CH[id] = { type, spec };
+  return '<div class="chartbox" data-chart="' + id + '" role="img" aria-label="' + esc(alt || spec.alt || 'Chart') + '"></div>';
+}
+const scale = (d0, d1, r0, r1) => v => d1 === d0 ? (r0 + r1) / 2 : r0 + (v - d0) * (r1 - r0) / (d1 - d0);
+function niceTicks(lo, hi, n = 5) {
+  if (lo === hi) { hi = lo + 1; }
+  const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || mag * 10;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6)); return out;
+}
+const mobile = () => innerWidth < 600;
+const tipA = t => t ? ' data-tip="' + esc(t) + '"' : '';
+const hrefA = h => h ? ' data-href="' + esc(h) + '"' : '';
+const svgOpen = (W, H) => '<svg class="chart" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">';
+function txt(x, y, s, o = {}) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + (o.fill ? ' style="fill:' + o.fill + '"' : '') + (o.extra || '') + '>' + esc(s) + '</text>'; }
+
+const DRAW = {
+  line(s, W) {
+    const fs = mobile() ? 13 : 11, H = s.h || (mobile() ? 260 : 300);
+    const endW = s.endLabels ? (mobile() ? 46 : 70) : 10;
+    const L = s.yW || (mobile() ? 40 : 46), R = W - endW, T = 10, B = H - 26;
+    const all = s.series.flatMap(x => x.pts);
+    if (!all.length) return '<div class="empty">No data for this chart</div>';
+    const xs = all.map(p => p[0]), ys = all.map(p => p[1]).filter(v => v != null);
+    const x0 = s.xMin ?? Math.min(...xs), x1 = s.xMax ?? Math.max(...xs);
+    let y0 = s.yMin ?? Math.min(...ys), y1 = s.yMax ?? Math.max(...ys);
+    if (s.pad) { const p = (y1 - y0) * s.pad || 1; y0 -= p; y1 += p; }
+    const X = scale(x0, x1, L, R), Y = s.invert ? scale(y0, y1, T, B) : scale(y0, y1, B, T);
+    let o = svgOpen(W, H);
+    const yt = s.yTicks || niceTicks(y0, y1, mobile() ? 4 : 5);
+    yt.forEach(v => { if (v < y0 - 1e-9 || v > y1 + 1e-9) return; o += '<line class="gl" x1="' + L + '" x2="' + R + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>' + txt(L - 6, Y(v) + 4, s.yFmt ? s.yFmt(v) : v, { a: 'end' }); });
+    o += '<line class="ax" x1="' + L + '" x2="' + R + '" y1="' + B + '" y2="' + B + '"/>';
+    let xt = s.xTicks || niceTicks(x0, x1, mobile() ? 5 : 8).map(v => [v, String(v)]);
+    const maxT = mobile() ? 6 : 12; if (xt.length > maxT) { const k = Math.ceil(xt.length / maxT); xt = xt.filter((_, i) => i % k === 0); }
+    xt.forEach(([v, l]) => o += txt(X(v), B + 17, l, { a: 'middle' }));
+    if (s.yLabel) o += txt(L, T + 2, s.yLabel, { extra: ' dy="-2" style="font-size:' + (fs - 1) + 'px"' });
+    const order = s.series.slice().sort((a, b) => (a.bold ? 1 : 0) - (b.bold ? 1 : 0));
+    const ends = [];
+    order.forEach(se => {
+      const pts = se.pts.filter(p => p[1] != null); if (!pts.length) return;
+      let d = '', pen = false; se.pts.forEach(p => { if (p[1] == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); pen = true; });
+      const w = se.w || (se.bold ? 3 : 2);
+      o += '<path d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' + (se.dash ? ' stroke-dasharray="' + se.dash + '"' : '') + (se.op ? ' opacity="' + se.op + '"' : '') + '/>';
+      if (se.dots !== false && pts.length <= 80) pts.forEach(p => o += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (pts.length > 16 ? 2.6 : mobile() ? 4.5 : 3.5) + '" fill="' + se.color + '" stroke="var(--card)" stroke-width="1.2"' + tipA(p[2]) + hrefA(p[3]) + '/>');
+      if (s.endLabels && se.label !== false) { const p = pts[pts.length - 1]; ends.push({ y: Y(p[1]), t: se.label || se.name, c: se.color, bold: se.bold }); }
+    });
+    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < fs + 1) ends[i].y = ends[i - 1].y + fs + 1;
+    ends.forEach(e => o += txt(R + 6, e.y + 4, e.t, { fill: e.c, extra: e.bold ? ' font-weight="700"' : '' }));
+    return o + '</svg>';
+  },
+  hbar(s, W) {
+    const items = s.items; if (!items.length) return '<div class="empty">No data for this chart</div>';
+    const rh = mobile() ? 28 : 24, LW = Math.min(s.labelW || 170, Math.max(92, W * .34)), VW = s.valW || 56;
+    const H = items.length * rh + 6, max = s.max ?? Math.max(...items.map(i => Math.abs(i.value)), 1);
+    const X = scale(0, max, 0, W - LW - VW - 8);
+    let o = svgOpen(W, H);
+    items.forEach((it, i) => {
+      const y = i * rh + 3, bw = Math.max(2, X(Math.abs(it.value)));
+      o += '<g class="hov"' + tipA(it.tip) + hrefA(it.href) + '>';
+      o += '<rect x="0" y="' + y + '" width="' + W + '" height="' + (rh - 2) + '" fill="transparent"/>';
+      o += txt(LW - 8, y + rh / 2 + 3, it.label, { a: 'end', cls: it.bold ? 'lbl-strong' : '' });
+      o += '<rect x="' + LW + '" y="' + (y + (it.thin ? 7 : 4)) + '" width="' + bw.toFixed(1) + '" height="' + (rh - (it.thin ? 15 : 9)) + '" rx="3" fill="' + (it.color || 'var(--red)') + '"/>';
+      o += txt(LW + bw + 6, y + rh / 2 + 3, s.fmt ? s.fmt(it.value, it) : it.value, { cls: 'lbl-strong' });
+      o += '</g>';
+    });
+    return o + '</svg>';
+  },
+  vbar(s, W) {
+    const items = s.items; if (!items.length) return '<div class="empty">No data for this chart</div>';
+    const H = s.h || (mobile() ? 220 : 240), L = mobile() ? 36 : 42, R = W - 6, T = 14, B = H - 24;
+    const vals = items.map(i => i.value), hi = Math.max(0, ...vals, s.yMax || 0), lo = Math.min(0, ...vals);
+    const Y = scale(lo, hi === lo ? lo + 1 : hi, B, T), bw = (R - L) / items.length;
+    let o = svgOpen(W, H);
+    niceTicks(lo, hi, 4).forEach(v => o += '<line class="gl" x1="' + L + '" x2="' + R + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>' + txt(L - 5, Y(v) + 4, s.yFmt ? s.yFmt(v) : v, { a: 'end' }));
+    o += '<line class="ax" x1="' + L + '" x2="' + R + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+    const every = Math.ceil(items.length / (mobile() ? 7 : 16));
+    items.forEach((it, i) => {
+      const x = L + i * bw, y = Math.min(Y(0), Y(it.value)), h = Math.max(1, Math.abs(Y(it.value) - Y(0)));
+      const pad = Math.min(bw * .18, 6) + (it.thin ? bw * .12 : 0);
+      o += '<g class="hov"' + tipA(it.tip) + hrefA(it.href) + '><rect x="' + x + '" y="' + T + '" width="' + bw + '" height="' + (B - T) + '" fill="transparent"/>';
+      o += '<rect x="' + (x + pad).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(1, bw - pad * 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + (it.color || 'var(--red)') + '"/></g>';
+      if (i % every === 0) o += txt(x + bw / 2, B + 16, it.label, { a: 'middle' });
+    });
+    return o + '</svg>';
+  },
+  donut(s, W) {
+    const parts = s.parts.filter(p => p.value > 0); if (!parts.length) return '<div class="empty">No data for this chart</div>';
+    const size = Math.min(200, W * .5), r = size / 2 - 4, ir = r * .62, cx = size / 2, cy = size / 2;
+    const tot = sum(parts.map(p => p.value)); let a = -Math.PI / 2;
+    const arc = (r1, r2, a0, a1) => { const big = a1 - a0 > Math.PI ? 1 : 0; const p = (rr, aa) => (cx + rr * Math.cos(aa)).toFixed(2) + ' ' + (cy + rr * Math.sin(aa)).toFixed(2); return 'M' + p(r1, a0) + 'A' + r1 + ' ' + r1 + ' 0 ' + big + ' 1 ' + p(r1, a1) + 'L' + p(r2, a1) + 'A' + r2 + ' ' + r2 + ' 0 ' + big + ' 0 ' + p(r2, a0) + 'Z'; };
+    let o = '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' + svgOpen(size, size);
+    parts.forEach(p => { const a1 = a + (p.value / tot) * Math.PI * 2 - (parts.length > 1 ? .015 : 0); o += '<path d="' + arc(r, ir, a, Math.max(a + .001, a1 - 0.0001)) + '" fill="' + p.color + '"' + tipA(p.tip || (p.label + ': ' + p.value + ' (' + Math.round(p.value / tot * 100) + '%)')) + hrefA(p.href) + '/>'; a += (p.value / tot) * Math.PI * 2; });
+    if (s.center != null) o += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" class="lbl-strong" style="font-size:22px">' + esc(s.center) + '</text>' + (s.sub ? '<text x="' + cx + '" y="' + (cy + 22) + '" text-anchor="middle">' + esc(s.sub) + '</text>' : '');
+    o += '</svg><div class="legend" style="flex-direction:column;flex:1;min-width:120px">' + parts.map(p => '<span><i style="--c:' + p.color + ';height:10px;width:10px;border-radius:3px"></i>' + esc(p.label) + ' <b style="color:var(--text)">' + p.value + '</b></span>').join('') + '</div></div>';
+    return o;
+  },
+  dumbbell(s, W) {
+    const rows = s.rows; if (!rows.length) return '<div class="empty">No data for this chart</div>';
+    const rh = mobile() ? 26 : 22, LW = Math.min(150, Math.max(80, W * .3)), R = W - 34, H = rows.length * rh + 26;
+    const X = scale(s.min, s.max, LW, R);
+    let o = svgOpen(W, H);
+    niceTicks(s.min, s.max, mobile() ? 4 : 8).forEach(v => o += '<line class="gl" x1="' + X(v) + '" x2="' + X(v) + '" y1="4" y2="' + (H - 20) + '"/>' + txt(X(v), H - 6, s.tfmt ? s.tfmt(v) : v, { a: 'middle' }));
+    rows.forEach((r, i) => {
+      const y = i * rh + rh / 2 + 4;
+      if (r.a == null || r.b == null) { o += txt(LW - 8, y + 4, r.label, { a: 'end' }) + (r.b == null ? '' : '<circle cx="' + X(r.b) + '" cy="' + y + '" r="5" fill="var(--cmp)"/>'); return; }
+      const good = s.lowerBetter ? r.b < r.a : r.b > r.a, col = r.a === r.b ? 'var(--grey)' : good ? 'var(--good)' : 'var(--red)';
+      o += '<g' + tipA(r.tip) + hrefA(r.href) + '><rect x="0" y="' + (y - rh / 2) + '" width="' + W + '" height="' + rh + '" fill="transparent"/>' + txt(LW - 8, y + 4, r.label, { a: 'end', cls: r.bold ? 'lbl-strong' : '' });
+      o += '<line x1="' + X(r.a) + '" x2="' + X(r.b) + '" y1="' + y + '" y2="' + y + '" stroke="' + col + '" stroke-width="3" opacity=".55"/>';
+      o += '<circle cx="' + X(r.a) + '" cy="' + y + '" r="4.5" fill="var(--cmp)"/><circle cx="' + X(r.b) + '" cy="' + y + '" r="5.5" fill="' + col + '"/>';
+      if (r.note) o += txt(R + 6, y + 4, r.note, { fill: col, extra: ' font-weight="700"' });
+      o += '</g>';
+    });
+    return o + '</svg>';
+  },
+  scatter(s, W) {
+    const H = s.h || Math.round(W * (s.ratio || .5)), L = s.geo ? 4 : 40, R = W - 6, T = 6, B = H - (s.geo ? 6 : 22);
+    const X = scale(s.xDom[0], s.xDom[1], L, R), Y = scale(s.yDom[0], s.yDom[1], B, T);
+    let o = svgOpen(W, H);
+    if (s.geo) {
+      o += '<rect x="' + L + '" y="' + T + '" width="' + (R - L) + '" height="' + (B - T) + '" rx="10" fill="var(--card2)"/>';
+      for (let lon = -150; lon <= 180; lon += 30) o += '<line class="gl" x1="' + X(lon) + '" x2="' + X(lon) + '" y1="' + T + '" y2="' + B + '"/>';
+      for (let lat = -60; lat <= 75; lat += 15) o += '<line class="' + (lat === 0 ? 'ax' : 'gl') + '" x1="' + L + '" x2="' + R + '" y1="' + Y(lat) + '" y2="' + Y(lat) + '"/>';
+      (s.areas || []).forEach(a => o += txt(X(a[0]), Y(a[1]), a[2], { a: 'middle', extra: ' opacity=".55" style="font-size:' + (mobile() ? 11 : 12) + 'px;letter-spacing:.12em"' }));
+    } else {
+      niceTicks(s.yDom[0], s.yDom[1], 4).forEach(v => o += '<line class="gl" x1="' + L + '" x2="' + R + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>' + txt(L - 5, Y(v) + 4, v, { a: 'end' }));
+    }
+    s.pts.slice().sort((a, b) => (a.bold ? 1 : 0) - (b.bold ? 1 : 0)).forEach(p => o += '<circle class="hov" cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + (p.r || 5) + '" fill="' + (p.color || 'var(--red)') + '" stroke="var(--card)" stroke-width="1.5"' + (p.op ? ' opacity="' + p.op + '"' : '') + tipA(p.tip) + hrefA(p.href) + '/>');
+    return o + '</svg>';
+  },
+  heat(s, W) {
+    const rows = s.rows; if (!rows.length) return '<div class="empty">No data for this chart</div>';
+    const LW = mobile() ? 50 : 120, n = s.cols.length, cw = Math.max(mobile() ? 20 : 22, Math.min(36, (W - LW) / n)), rh = mobile() ? 22 : 20;
+    const Wd = LW + n * cw + 4, H = rows.length * rh + 22;
+    let o = '<div style="overflow-x:auto">' + svgOpen(Wd, H).replace('class="chart"', 'class="chart heat"');
+    s.cols.forEach((c, j) => o += txt(LW + j * cw + cw / 2, 13, c, { a: 'middle', extra: ' style="font-size:10px"' }));
+    rows.forEach((r, i) => {
+      const y = 20 + i * rh;
+      o += '<g' + hrefA(r.href) + '>' + txt(LW - 6, y + rh / 2 + 4, mobile() ? (r.short || r.label) : r.label, { a: 'end' }) + '</g>';
+      r.cells.forEach((c, j) => { if (!c) return; o += '<g' + tipA(c.tip) + hrefA(c.href) + '><rect x="' + (LW + j * cw + 1) + '" y="' + (y + 1) + '" width="' + (cw - 2) + '" height="' + (rh - 2) + '" rx="3" fill="' + c.color + '"/>' + (c.text != null ? txt(LW + j * cw + cw / 2, y + rh / 2 + 4, c.text, { a: 'middle', fill: c.tc || '#fff', extra: ' style="font-size:10px;font-weight:700"' }) : '') + '</g>'; });
+    });
+    return o + '</svg></div>';
+  },
+  stints(s, W) {
+    const rows = s.rows; if (!rows.length) return '<div class="empty">No data for this chart</div>';
+    const LW = s.labelW || (mobile() ? 44 : 60), R = W - 6, rh = mobile() ? 22 : 20, H = rows.length * rh + 24, X = scale(s.min || 0, s.max, LW, R);
+    let o = svgOpen(W, H);
+    niceTicks(s.min || 0, s.max, mobile() ? 4 : 8).filter(v => Number.isInteger(v)).forEach(v => o += '<line class="gl" x1="' + X(v) + '" x2="' + X(v) + '" y1="2" y2="' + (H - 20) + '"/>' + txt(X(v), H - 5, v, { a: 'middle' }));
+    rows.forEach((r, i) => {
+      const y = i * rh + 2;
+      o += txt(LW - 6, y + rh / 2 + 4, r.label, { a: 'end', fill: r.color, extra: ' font-weight="700"' });
+      r.segs.forEach(g => o += '<rect x="' + X(g.from).toFixed(1) + '" y="' + (y + 3) + '" width="' + Math.max(1, X(g.to) - X(g.from) - 1.5).toFixed(1) + '" height="' + (rh - 6) + '" rx="4" fill="' + g.color + '" stroke="var(--line)"' + tipA(g.tip) + '/>');
+    });
+    return o + '</svg>';
+  }
+};
+function sparkSVG(vals, color = 'var(--red)', dots = true) {
+  const v = vals.filter(x => x != null); if (v.length < 2) return '';
+  const W = 120, H = 34, lo = Math.min(...v), hi = Math.max(...v), X = scale(0, v.length - 1, 2, W - 2), Y = scale(lo, hi === lo ? lo + 1 : hi, H - 3, 3);
+  let o = '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+  if (dots) v.forEach((x, i) => o += '<circle cx="' + X(i) + '" cy="' + Y(x) + '" r="1.6" fill="' + color + '" opacity=".25"/>');
+  o += '<path d="' + v.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1)).join('') + '" fill="none" stroke="' + color + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  return o;
+}
+const lastW = new WeakMap();
+function drawCharts(root = document) {
+  $$('.chartbox', root).forEach(b => {
+    const c = CH[b.dataset.chart]; if (!c) return;
+    const W = Math.floor(b.clientWidth) || 320; if (lastW.get(b) === W && b.firstChild) return;
+    lastW.set(b, W);
+    try { b.innerHTML = DRAW[c.type](c.spec, W); } catch (e) { console.warn(e); b.innerHTML = '<div class="empty">Chart unavailable</div>'; }
+  });
+}
+let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => drawCharts(), 150); });
+function legend(items) { return '<div class="legend">' + items.map(([l, c]) => '<span><i style="--c:' + c + '"></i>' + esc(l) + '</span>').join('') + '</div>'; }
+/* Finishing-position colour scale (red-to-green style, with grey for non-finishes) */
+function posColour(p, finished = true) {
+  if (!finished || !p) return '#8A8F98';
+  if (p === 1) return '#C9A227'; if (p === 2) return '#9AA3AD'; if (p === 3) return '#B0703C';
+  if (p <= 10) return 'hsl(' + (150 - (p - 4) * 6) + ',48%,40%)';
+  return 'hsl(' + Math.max(0, 25 - (p - 11)) + ',45%,' + (48 - Math.min(14, p - 11)) + '%)';
+}
+
+/* ===== Home, Season, Race ===== */
+function mergeSprint(res, spr) {
+  const m = new Map(spr.map(r => [r.round, r.SprintResults || []]));
+  return res.map(r => m.has(r.round) ? { ...r, SprintResults: m.get(r.round) } : r);
+}
+async function seasonResults(y) {
+  const [res, spr] = await Promise.all([races(y + '/results.json'), y >= 2021 ? races(y + '/sprint.json') : Promise.resolve([])]);
+  return mergeSprint(res.sort(by(r => +r.round)), spr);
+}
+/* cumulative points + rank per round, from race (and sprint) results */
+function progress(rcs) {
+  const D = {};
+  rcs.forEach((r, i) => {
+    const add = arr => (arr || []).forEach(x => {
+      const id = x.Driver.driverId;
+      const d = D[id] || (D[id] = { D: x.Driver, C: x.Constructor, pts: Array(rcs.length).fill(0), wins: 0 });
+      d.C = x.Constructor; d.pts[i] += num(x.points);
+    });
+    add(r.Results); add(r.SprintResults);
+    (r.Results || []).forEach(x => { if (x.position === '1') D[x.Driver.driverId].wins++; });
+  });
+  const ids = Object.keys(D);
+  ids.forEach(id => { let c = 0; D[id].cum = D[id].pts.map(p => c += p); D[id].rank = []; });
+  for (let i = 0; i < rcs.length; i++) ids.slice().sort((a, b) => D[b].cum[i] - D[a].cum[i]).forEach((id, k) => D[id].rank[i] = k + 1);
+  return D;
+}
+function teamProgress(rcs) {
+  const T = {};
+  rcs.forEach((r, i) => [...(r.Results || []), ...(r.SprintResults || [])].forEach(x => {
+    const id = x.Constructor.constructorId; const t = T[id] || (T[id] = { C: x.Constructor, pts: Array(rcs.length).fill(0) }); t.pts[i] += num(x.points);
+  }));
+  Object.values(T).forEach(t => { let c = 0; t.cum = t.pts.map(p => c += p); }); return T;
+}
+const shortRace = r => (r.raceName || '').replace(/ Grand Prix$/, ' GP');
+const raceHref = r => '#/race/' + r.season + '/' + r.round;
+let cdTimer = null;
+function startCountdown() {
+  clearInterval(cdTimer);
+  const el = $('#cd'); if (!el) return;
+  const t = +el.dataset.t;
+  const upd = () => {
+    if (!document.body.contains(el)) { clearInterval(cdTimer); return; }
+    let s = Math.max(0, Math.floor((t - Date.now()) / 1000)); const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+    el.textContent = (d ? d + 'd ' : '') + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+  };
+  upd(); cdTimer = setInterval(upd, 1000);
+}
+function countdownBlock(nx) {
+  if (!nx) return '';
+  const d = raceDate(nx);
+  return '<a class="countdown" href="' + raceHref(nx) + '">' + icon('flag') + '<div><div class="sm">Next race · Round ' + nx.round + '</div><div class="nm">' + esc(nx.raceName) + '</div><div class="sm">' + DAY[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + ', ' + fmtTime(d) + ' your time</div></div><div class="cd" id="cd" data-t="' + d.getTime() + '">–</div></a>';
+}
+function progressChart(prog, n, mode, rcs, top = 8) {
+  const list = Object.values(prog).sort((a, b) => b.cum[b.cum.length - 1] - a.cum[a.cum.length - 1]).slice(0, top);
+  const xt = rcs.map((r, i) => [i + 1, String(r.round)]);
+  return chart('line', {
+    alt: 'Championship ' + (mode === 'rank' ? 'positions' : 'points') + ' by round',
+    series: list.map((d, k) => ({
+      name: dlast(d.D), label: dshort(d.D), color: tc(d.C), bold: k === 0, w: k === 0 ? 3.5 : 2,
+      pts: (mode === 'rank' ? d.rank : d.cum).map((v, i) => [i + 1, v, dname(d.D) + ' after ' + shortRace(rcs[i]) + ': ' + (mode === 'rank' ? ordinal(v) : fmtPts(v) + ' pts'), raceHref(rcs[i])])
+    })),
+    xTicks: xt, invert: mode === 'rank', yMin: mode === 'rank' ? 1 : 0, yMax: mode === 'rank' ? top : undefined,
+    yTicks: mode === 'rank' ? Array.from({ length: top }, (_, i) => i + 1) : undefined, endLabels: true
+  });
+}
+
+/* ---------- HOME ---------- */
+route(/^\/$/, async (p, q, tok) => {
+  const { season } = await loadCurrent();
+  let y = season, rcs = await seasonResults(season), sched = SCHED;
+  if (!rcs.length) { y = season - 1; rcs = await seasonResults(y); }
+  if (stale(tok)) return;
+  const [ds, cs] = await Promise.all([J(y + '/driverstandings.json', { single: true }), J(y + '/constructorstandings.json', { single: true })]);
+  const dsl = ds.StandingsLists?.[0]?.DriverStandings || [], csl = cs.StandingsLists?.[0]?.ConstructorStandings || [];
+  const now = Date.now();
+  let nx = sched.find(r => raceDate(r).getTime() > now);
+  if (!nx) { try { const ns = await races((season + 1) + '.json', { single: true, ttl: 6 * HOUR }); nx = ns.find(r => raceDate(r).getTime() > now); } catch (e) { } }
+  const prog = progress(rcs), tprog = teamProgress(rcs), last = rcs[rcs.length - 1];
+  let h = '<h1 class="sr">Pit Wall: ' + y + ' season at a glance</h1>' + countdownBlock(nx);
+  if (last) {
+    const R = last.Results, pod = [R[1], R[0], R[2]].filter(Boolean), fl = R.find(x => x.FastestLap?.rank === '1');
+    h += '<div class="hero"><a class="toplink" href="' + raceHref(last) + '">Race report ›</a><div class="when">Latest race · Round ' + last.round + ' · ' + fmtDate(raceDate(last)) + '</div><h2>' + esc(last.raceName) + '</h2>' +
+      '<div class="podium">' + pod.map(x => '<div class="p' + (x.position === '1' ? ' p1' : '') + '" style="--tc:' + tc(x.Constructor) + '" data-href="#/driver/' + x.Driver.driverId + '"><div class="pos">' + x.position + '</div><div class="nm">' + esc(dlast(x.Driver)) + '</div><div class="tm">' + esc(x.Constructor.name) + '</div></div>').join('') + '</div>' +
+      (fl ? '<div class="small" style="margin-top:10px;opacity:.85">' + icon('bolt', '', 13) + ' ' + abbr('Fastest lap') + ': ' + esc(dname(fl.Driver)) + ', ' + esc(fl.FastestLap.Time?.time || '') + ' (lap ' + esc(fl.FastestLap.lap) + ')</div>' : '') + '</div>';
+  }
+  /* summary strip */
+  const n = rcs.length, lead = dsl[0], second = dsl[1], winners = uniq(rcs.map(r => r.Results[0]?.Driver.driverId).filter(Boolean));
+  const leadP = lead && prog[lead.Driver.driverId], tlead = csl[0], tl = tlead && tprog[tlead.Constructor.constructorId];
+  h += '<div class="grid g4" style="margin-bottom:12px">' +
+    (lead ? tile(y === season ? 'Leader' : y + ' champion', esc(dlast(lead.Driver)), fmtPts(lead.points) + ' pts' + (second ? ' · ' + fmtPts(num(lead.points) - num(second.points)) + ' ahead' : ''), leadP ? sparkSVG(leadP.cum) : '') : '') +
+    tile('Rounds', n + '<small>/' + (y === season ? sched.length : n) + '</small>', nx ? 'Next: ' + esc(shortRace(nx)) : 'Season complete', sparkSVG(rcs.map(r => r.Results.length), 'var(--grey)')) +
+    tile('Different winners', winners.length, winners.slice(0, 4).map(id => esc(dlast(prog[id].D))).join(', ')) +
+    (tlead ? tile(abbr('WCC', 'Teams') + ' leader', esc(tlead.Constructor.name), fmtPts(tlead.points) + ' pts', tl ? sparkSVG(tl.cum, tc(tlead.Constructor)) : '') : '') + '</div>';
+  /* leader cards */
+  h += band(y + ' drivers', 'helmet', null, '<a class="rlink" href="#/season/' + y + '">All standings ›</a>');
+  h += '<div class="grid g3">' + dsl.slice(0, 3).map(s => {
+    const P = prog[s.Driver.driverId]; const mv = P && P.rank.length > 1 ? P.rank[P.rank.length - 2] - P.rank[P.rank.length - 1] : 0;
+    return '<div class="card teamstripe" style="--tc:' + tc(s.Constructors?.[0]) + '"><a class="toplink" href="#/driver/' + s.Driver.driverId + '">Profile ›</a><div class="cardtitle">' + ordinal(s.position) + ' · ' + esc(dname(s.Driver)) + ' ' + moveBadge(mv) + '</div><div class="small muted">' + esc(s.Constructors?.[0]?.name || '') + '</div><div class="row" style="margin-top:6px;gap:16px"><div><div class="val num" style="font-size:1.4rem;font-weight:800">' + fmtPts(s.points) + '</div><div class="small muted">' + abbr('Pts', 'points') + '</div></div><div><div class="num" style="font-size:1.4rem;font-weight:800">' + s.wins + '</div><div class="small muted">wins</div></div><div style="flex:1">' + (P ? sparkSVG(P.pts, tc(s.Constructors?.[0])) : '') + '<div class="small muted">points per round</div></div></div></div>';
+  }).join('') + '</div>';
+  h += '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>The title fight</b>' + seg('hp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="hpc">' + progressChart(prog, n, 'pts', rcs) + '</div></div>';
+  h += band(y + ' teams', 'car', null, '<a class="rlink" href="#/season/' + y + '?s=teams">More ›</a>');
+  h += '<div class="card">' + chart('hbar', { alt: 'Constructor points', items: csl.map(c => ({ label: c.Constructor.name, value: num(c.points), color: tc(c.Constructor), tip: c.Constructor.name + ': ' + fmtPts(c.points) + ' pts, ' + c.wins + ' wins', href: '#/team/' + c.Constructor.constructorId })), fmt: v => fmtPts(v) }) + '</div>';
+  h += band('Explore', 'globe') + '<div class="jumps" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
+    [['#/records', 'Lap records', 'timer'], ['#/tracks', 'Every circuit', 'track'], ['#/drivers', 'Driver profiles', 'helmet'], ['#/teams', 'Team histories', 'car'], ['#/season/' + y, 'Season ' + y, 'cal'], ['#/guide', 'How it works', 'info']]
+      .map(([hr, l, ic]) => '<a href="' + hr + '">' + icon(ic) + l + '</a>').join('') + '</div>';
+  HOME = { prog, rcs };
+  return h;
+}, 'home');
+let HOME = null;
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  startCountdown();
+  onSeg(main, 'hp', v => { $('#hpc').innerHTML = progressChart(HOME.prog, HOME.rcs.length, v, HOME.rcs); drawCharts($('#hpc')); });
+};
+
+/* ---------- SEASON ---------- */
+let SEAS = null;
+route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
+  if (!CUR) await loadCurrent();
+  const y = +(yy || CUR);
+  const [sched, rcs] = await Promise.all([races(y + '.json', { single: true }), seasonResults(y)]);
+  if (stale(tok)) return;
+  const [ds, cs] = await Promise.all([J(y + '/driverstandings.json', { single: true }), y >= 1958 ? J(y + '/constructorstandings.json', { single: true }) : Promise.resolve({})]);
+  const dsl = ds.StandingsLists?.[0]?.DriverStandings || [], csl = cs.StandingsLists?.[0]?.ConstructorStandings || [];
+  const prog = progress(rcs);
+  const years = []; for (let i = CUR; i >= 1950; i--) years.push(i);
+  let h = '<h1 class="page">' + y + ' season</h1><div class="picker">' + (y > 1950 ? '<a class="btn" href="#/season/' + (y - 1) + '">‹</a>' : '') +
+    '<select id="ysel" aria-label="Season">' + years.map(v => '<option' + (v === y ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>' + (y < CUR ? '<a class="btn" href="#/season/' + (y + 1) + '">›</a>' : '') + '</div>';
+  if (!rcs.length) {
+    h += '<p class="sub" style="margin-top:12px">No races have been run yet this season.</p>';
+    h += sec('calendar', 'Calendar', 'cal', calendar(sched, []));
+    SEAS = null; return h;
+  }
+  const poles = rcs.map(r => r.Results.find(x => x.grid === '1')).filter(Boolean);
+  const conv = rcs.filter(r => r.Results[0]?.grid === '1').length;
+  const champ = dsl[0];
+  h += '<p class="sub">' + rcs.length + ' of ' + sched.length + ' races run' + (champ ? ' · ' + (rcs.length >= sched.length ? 'Champion: ' : 'Leader: ') + esc(dname(champ.Driver)) : '') + '</p>';
+  h += '<div class="grid g4">' + tile('Races', rcs.length, sched.length > rcs.length ? (sched.length - rcs.length) + ' to go' : 'complete') +
+    tile('Winners', uniq(rcs.map(r => r.Results[0].Driver.driverId)).length, 'different drivers') +
+    tile(abbr('Conversion', 'Pole to win'), (poles.length ? Math.round(conv / rcs.length * 100) : 0) + '%', conv + ' of ' + rcs.length + ' races') +
+    tile('Avg winner start', (sum(rcs.map(r => +r.Results[0].grid || 0)) / rcs.length).toFixed(1), 'grid position') + '</div>';
+  h += sec('title', 'The title race', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small muted">Top 10 by points, round by round. Tap a dot for the race.</span>' + seg('sp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="spc">' + progressChart(prog, rcs.length, 'pts', rcs, 10) + '</div>' +
+    collapsible('Points include sprints.', 'Some older seasons only counted a driver’s best results, so these running totals can differ from the official standings in the table below.') + '</div>');
+  const podiums = id => rcs.filter(r => r.Results.slice(0, 3).some(x => x.Driver.driverId === id)).length;
+  const polesOf = id => rcs.filter(r => r.Results.some(x => x.grid === '1' && x.Driver.driverId === id)).length;
+  h += sec('drivers', 'Drivers’ championship', 'helmet', '<div class="card">' + table([
+    { k: 'pos', label: abbr('Pos'), n: 1, val: r => +r.position, fmt: r => r.position },
+    { k: 'nm', label: 'Driver', cls: 'nm', fmt: r => sw(tc(r.Constructors?.[0])) + dlink(r.Driver), val: r => r.Driver.familyName },
+    { k: 'team', label: 'Team', cls: 'nm hide-m', fmt: r => esc((r.Constructors || []).map(c => c.name).join(' / ')), val: r => r.Constructors?.[0]?.name },
+    { k: 'w', label: 'Wins', n: 1, val: r => +r.wins, fmt: r => r.wins },
+    { k: 'pod', label: abbr('Podium', 'Pod'), n: 1, val: r => podiums(r.Driver.driverId), fmt: r => podiums(r.Driver.driverId) },
+    { k: 'pl', label: abbr('Pole', 'Poles'), n: 1, val: r => polesOf(r.Driver.driverId), fmt: r => polesOf(r.Driver.driverId) },
+    { k: 'pts', label: abbr('Pts'), n: 1, val: r => num(r.points), fmt: r => '<b>' + fmtPts(r.points) + '</b>' }
+  ], dsl, { sort: 'pos', dir: 1 }) + '</div>');
+  if (csl.length) h += sec('teams', 'Constructors’ championship', 'car', '<div class="card">' + chart('hbar', { items: csl.map(c => ({ label: c.Constructor.name, value: num(c.points), color: tc(c.Constructor), href: '#/team/' + c.Constructor.constructorId, tip: c.Constructor.name + ': ' + fmtPts(c.points) + ' pts' })), fmt: v => fmtPts(v) }) +
+    table([{ k: 'pos', label: abbr('Pos'), n: 1, val: r => +r.position, fmt: r => r.position }, { k: 'nm', label: 'Team', cls: 'nm', fmt: r => sw(tc(r.Constructor)) + clink(r.Constructor), val: r => r.Constructor.name }, { k: 'w', label: 'Wins', n: 1, val: r => +r.wins, fmt: r => r.wins }, { k: 'pts', label: abbr('Pts'), n: 1, val: r => num(r.points), fmt: r => '<b>' + fmtPts(r.points) + '</b>' }], csl, { sort: 'pos', dir: 1 }) + '</div>');
+  h += sec('calendar', 'Calendar and winners', 'cal', calendar(sched, rcs));
+  const wd = Object.entries(groupBy(rcs, r => r.Results[0].Driver.driverId)).map(([id, a]) => ({ id, n: a.length, D: a[0].Results[0].Driver, C: a[a.length - 1].Results[0].Constructor })).sort(by(x => -x.n));
+  const wt = Object.entries(groupBy(rcs, r => r.Results[0].Constructor.constructorId)).map(([id, a]) => ({ id, n: a.length, C: a[0].Results[0].Constructor })).sort(by(x => -x.n));
+  h += sec('winners', 'Who won', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Wins by driver</div>' + chart('hbar', { items: wd.map(w => ({ label: dlast(w.D), value: w.n, color: tc(w.C), href: '#/driver/' + w.id, tip: dname(w.D) + ': ' + w.n + ' wins' })) }) + '</div><div class="card"><div class="cardtitle">Wins by team</div>' + chart('donut', { parts: wt.map(w => ({ label: w.C.name, value: w.n, color: tc(w.C), href: '#/team/' + w.id })), center: rcs.length, sub: 'races' }) + '</div></div>');
+  /* results grid */
+  const order = dsl.length ? dsl.map(s => s.Driver.driverId) : Object.keys(prog);
+  const rows = order.filter(id => prog[id]).map(id => ({
+    label: dname(prog[id].D), short: dshort(prog[id].D), href: '#/driver/' + id,
+    cells: rcs.map(r => {
+      const x = r.Results.find(z => z.Driver.driverId === id); if (!x) return null;
+      const fin = /^\d+$/.test(x.positionText);
+      return { color: posColour(+x.position, fin), text: fin ? x.position : (x.positionText === 'R' ? 'R' : x.positionText), tip: shortRace(r) + ': ' + (fin ? ordinal(x.position) : x.status) + ' (from ' + (x.grid === '0' ? 'pit lane' : ordinal(x.grid)) + ')', href: raceHref(r) };
+    })
+  }));
+  h += sec('grid', 'Results grid', 'grid', '<div class="card">' + chart('heat', { rows, cols: rcs.map(r => String(r.round)) }) + '<p class="explain">Each square is a race finish. Gold, silver and bronze for the podium, green through the points, red-brown outside them, grey for ' + abbr('DNF', 'retirements') + '.</p></div>');
+  SEAS = { prog, rcs };
+  return h;
+}, 'season');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  const s = $('#ysel'); if (s) s.onchange = () => location.hash = '#/season/' + s.value;
+  if (!SEAS) return;
+  setChips([['title', 'Title race'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid']].filter(([id]) => document.getElementById(id)));
+  onSeg(main, 'sp', v => { $('#spc').innerHTML = progressChart(SEAS.prog, SEAS.rcs.length, v, SEAS.rcs, 10); drawCharts($('#spc')); });
+};
+function calendar(sched, rcs) {
+  const res = new Map(rcs.map(r => [r.round, r])), now = Date.now();
+  const nx = sched.find(r => raceDate(r).getTime() > now);
+  return '<div class="cal">' + sched.map(r => {
+    const R = res.get(r.round), w = R?.Results?.[0], d = raceDate(r);
+    return '<a href="' + raceHref(r) + '" class="' + (nx && nx.round === r.round ? 'next' : '') + '" style="--tc:' + (w ? tc(w.Constructor) : 'var(--line)') + '"><div class="r">Round ' + r.round + ' · ' + d.getDate() + ' ' + MON[d.getMonth()] + '</div><b>' + esc(shortRace(r)) + '</b><span>' + (w ? '🏁 ' + esc(dname(w.Driver)) : (nx && nx.round === r.round ? 'Up next' : 'To come')) + '</span></a>';
+  }).join('') + '</div>';
+}
+
+/* ---------- RACE ---------- */
+let RACE = null;
+route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
+  if (!CUR) await loadCurrent();
+  const y = +ys, rd = +rs;
+  const [rr, qr, sr] = await Promise.all([races(y + '/' + rd + '/results.json', { single: true }), races(y + '/' + rd + '/qualifying.json', { single: true }), y >= 2021 ? races(y + '/' + rd + '/sprint.json', { single: true }) : Promise.resolve([])]);
+  if (stale(tok)) return;
+  let race = rr[0];
+  const sched = race ? null : (await races(y + '.json', { single: true })).find(r => +r.round === rd);
+  const info = race || qr[0] || sched;
+  if (!info) return '<h1 class="page">Race not found</h1><p class="sub">There’s no round ' + rd + ' in ' + y + '.</p>';
+  const C = info.Circuit, d = raceDate(info);
+  let h = '<h1 class="page">' + esc(info.raceName) + ' ' + y + '</h1><p class="sub">Round ' + rd + ' · ' + fmtDate(d) + (info.time ? ', ' + fmtTime(d) + ' your time' : '') + ' · <a href="#/track/' + C.circuitId + '">' + esc(C.circuitName) + '</a>, ' + esc(C.Location.locality) + ', ' + esc(C.Location.country) + '</p>';
+  const secs = [];
+  if (!race) {
+    h += '<div class="card"><b>This race hasn’t been run yet.</b><p class="small muted">Results appear here a little while after the chequered flag.</p><a class="btn" href="#/track/' + C.circuitId + '">' + icon('track', '', 16) + ' Past winners at this track</a></div>';
+    if (d.getTime() > Date.now()) h += countdownBlock(info);
+  } else {
+    const R = race.Results, fin = x => /^\d+$/.test(x.positionText), n = R.length;
+    const fl = R.find(x => x.FastestLap?.rank === '1');
+    const pod = [R[1], R[0], R[2]].filter(Boolean);
+    h += '<div class="hero"><div class="when">' + esc(R[0].Time?.time ? 'Won in ' + R[0].Time.time + ' over ' + R[0].laps + ' laps' : R[0].laps + ' laps') + '</div><div class="podium">' + pod.map(x => '<div class="p' + (x.position === '1' ? ' p1' : '') + '" style="--tc:' + tc(x.Constructor) + '" data-href="#/driver/' + x.Driver.driverId + '"><div class="pos">' + x.position + '</div><div class="nm">' + esc(dlast(x.Driver)) + '</div><div class="tm">' + esc(x.Constructor.name) + '</div></div>').join('') + '</div></div>';
+    const gained = R.filter(x => fin(x) && +x.grid > 0).map(x => ({ x, g: +x.grid - +x.position })).sort(by(o => -o.g))[0];
+    h += '<div class="grid g4">' + tile(abbr('Pole'), esc(dlast(R.find(x => x.grid === '1')?.Driver) || '—'), (R.find(x => x.grid === '1')?.position ? 'finished ' + ordinal(R.find(x => x.grid === '1').position) : '')) +
+      tile(abbr('Fastest lap'), fl ? esc(fl.FastestLap.Time?.time || '') : '—', fl ? esc(dname(fl.Driver)) + ', lap ' + fl.FastestLap.lap : 'not recorded before 2004') +
+      tile('Finishers', R.filter(fin).length + '<small>/' + n + '</small>', R.filter(x => !fin(x)).length + ' didn’t finish') +
+      tile('Biggest climb', gained && gained.g > 0 ? '+' + gained.g : '—', gained && gained.g > 0 ? esc(dname(gained.x.Driver)) + ', ' + ordinal(gained.x.grid) + ' to ' + ordinal(gained.x.position) : '') + '</div>';
+    h += jumpTiles([['result', 'Result', 'flag'], ['gained', 'Places gained', 'swap'], ['quali', 'Qualifying', 'timer'], ['laps', 'Fastest laps', 'bolt'], ['pits', 'Pit stops', 'pit'], ['lbl', 'Lap by lap', 'line']].concat(y >= 2023 ? [['tyres', 'Tyres', 'tyre']] : []).concat(sr[0] ? [['sprint', 'Sprint', 'flag']] : []));
+    h += sec('result', 'Race result', 'flag', '<div class="card">' + table([
+      { k: 'pos', label: abbr('Pos'), n: 1, val: r => fin(r) ? +r.position : 99 + +r.position, fmt: r => fin(r) ? r.position : esc(r.positionText) },
+      { k: 'nm', label: 'Driver', cls: 'nm', val: r => r.Driver.familyName, fmt: r => sw(tc(r.Constructor)) + dlink(r.Driver) + (r.FastestLap?.rank === '1' ? ' <span title="Fastest lap" style="color:#8B5CF6">⚡</span>' : '') },
+      { k: 'team', label: 'Team', cls: 'nm hide-m', val: r => r.Constructor.name, fmt: r => esc(r.Constructor.name) },
+      { k: 'grid', label: abbr('Grid'), n: 1, val: r => +r.grid || 99, fmt: r => r.grid === '0' ? 'Pit' : r.grid },
+      { k: 'pm', label: abbr('+/−'), n: 1, val: r => fin(r) && +r.grid ? +r.grid - +r.position : null, fmt: r => fin(r) && +r.grid ? moveBadge(+r.grid - +r.position) : '' },
+      { k: 'laps', label: abbr('Laps'), n: 1, val: r => +r.laps, fmt: r => r.laps },
+      { k: 'time', label: 'Time / status', val: r => r.Time?.millis ? +r.Time.millis : 1e12 - +r.laps, fmt: r => esc(r.Time?.time || r.status) },
+      { k: 'pts', label: abbr('Pts'), n: 1, val: r => num(r.points), fmt: r => fmtPts(r.points) }
+    ], R, { sort: 'pos', dir: 1 }) + '</div>');
+    secs.push(['result', 'Result']);
+    const gr = R.filter(x => fin(x));
+    h += sec('gained', 'Places gained and lost', 'swap', '<div class="card">' + chart('dumbbell', {
+      min: 1, max: n, lowerBetter: true, tfmt: v => ordinal(v),
+      rows: gr.map(x => { const g = +x.grid || n; return { label: dlast(x.Driver), a: g, b: +x.position, note: g - +x.position ? (g - +x.position > 0 ? '+' : '−') + Math.abs(g - +x.position) : '', tip: dname(x.Driver) + ': ' + (x.grid === '0' ? 'pit lane' : ordinal(x.grid)) + ' → ' + ordinal(x.position), href: '#/driver/' + x.Driver.driverId }; })
+    }) + '<div class="legend"><span><i style="--c:var(--cmp);width:9px;height:9px;border-radius:50%"></i>Start</span><span><i style="--c:var(--good);width:9px;height:9px;border-radius:50%"></i>Finish (gained)</span><span><i style="--c:var(--red);width:9px;height:9px;border-radius:50%"></i>Finish (lost)</span></div></div>');
+    secs.push(['gained', 'Places gained']);
+    /* fastest laps */
+    const fls = R.filter(x => x.FastestLap?.Time?.time).map(x => ({ x, s: lapSecs(x.FastestLap.Time.time) })).filter(o => o.s).sort(by(o => o.s));
+    h += sec('laps', 'Fastest laps', 'bolt', fls.length ? '<div class="card"><div class="cardtitle">Each driver’s best lap, as a gap to the fastest</div>' + chart('hbar', { items: fls.map((o, i) => ({ label: dlast(o.x.Driver), value: i ? o.s - fls[0].s : 0.001, color: i ? tc(o.x.Constructor) : 'var(--red)', bold: !i, tip: dname(o.x.Driver) + ': ' + o.x.FastestLap.Time.time + ' on lap ' + o.x.FastestLap.lap + (o.x.FastestLap.AverageSpeed ? ' (' + o.x.FastestLap.AverageSpeed.speed + ' kph)' : ''), href: '#/driver/' + o.x.Driver.driverId })), fmt: (v, it) => it.bold ? fls[0].x.FastestLap.Time.time : '+' + v.toFixed(3) }) + '</div>' : '<div class="card empty">Lap-by-lap fastest laps are only recorded from 2004.</div>');
+    secs.push(['laps', 'Fastest laps']);
+  }
+  /* qualifying */
+  const Q = qr[0]?.QualifyingResults || [];
+  if (Q.length || race) {
+    let qh = '';
+    if (!Q.length) qh = '<div class="card empty">No qualifying times recorded for this race' + (y < 2003 ? ' (they’re patchy before 2003).' : '.') + '</div>';
+    else {
+      const best = x => Math.min(...[x.Q1, x.Q2, x.Q3].map(lapSecs).filter(v => v));
+      const pole = best(Q[0]);
+      const qs = Q.map(x => ({ x, b: best(x) })).filter(o => isFinite(o.b));
+      qh = '<div class="card">' + chart('hbar', { items: qs.map((o, i) => ({ label: dlast(o.x.Driver), value: i ? Math.max(0.001, o.b - pole) : 0.001, bold: !i, color: i ? tc(o.x.Constructor) : 'var(--red)', tip: dname(o.x.Driver) + ': qualified ' + ordinal(o.x.position) + ', best ' + fmtLap(o.b) })), fmt: (v, it) => it.bold ? fmtLap(pole) : '+' + v.toFixed(3) }) +
+        '<p class="explain">Gap from each driver’s best lap in any session to the ' + abbr('Pole time', 'pole time') + '.</p>' + table([
+          { k: 'pos', label: abbr('Pos'), n: 1, val: r => +r.position, fmt: r => r.position },
+          { k: 'nm', label: 'Driver', cls: 'nm', val: r => r.Driver.familyName, fmt: r => sw(tc(r.Constructor)) + dlink(r.Driver) },
+          { k: 'q1', label: abbr('Q1'), n: 1, val: r => lapSecs(r.Q1), fmt: r => esc(r.Q1 || '') },
+          { k: 'q2', label: abbr('Q2'), n: 1, val: r => lapSecs(r.Q2), fmt: r => esc(r.Q2 || '') },
+          { k: 'q3', label: abbr('Q3'), n: 1, val: r => lapSecs(r.Q3), fmt: r => esc(r.Q3 || '') },
+          { k: 'gap', label: abbr('Gap'), n: 1, val: r => best(r) - pole, fmt: r => isFinite(best(r)) ? (best(r) === pole ? '—' : '+' + (best(r) - pole).toFixed(3)) : '' }
+        ], Q, { sort: 'pos', dir: 1 }) + '</div>';
+    }
+    h += sec('quali', 'Qualifying', 'timer', qh); secs.push(['quali', 'Qualifying']);
+  }
+  if (race) {
+    h += sec('pits', 'Pit stops', 'pit', y >= 2011 ? '<div id="pitbox">' + loading('Loading pit stops…') + '</div>' : '<div class="card empty">Pit stop data starts in 2011.</div>'); secs.push(['pits', 'Pit stops']);
+    h += sec('lbl', 'Lap by lap', 'line', y >= 1996 ? '<div class="card" id="lblbox"><p class="small muted">Every driver’s position and lap time, lap by lap. This needs a dozen or so requests, so it loads when you ask.</p><button class="btn pri" id="lblgo">' + icon('line', '', 16) + ' Load lap-by-lap charts</button></div>' : '<div class="card empty">Lap-by-lap timing starts in 1996.</div>'); secs.push(['lbl', 'Lap by lap']);
+    if (y >= 2023) { h += sec('tyres', 'Tyre strategy', 'tyre', '<div class="card" id="tyrebox"><p class="small muted">Tyre stints from OpenF1.</p><button class="btn pri" id="tyrego">' + icon('tyre', '', 16) + ' Load tyre strategy</button></div>'); secs.push(['tyres', 'Tyres']); }
+    if (sr[0]) {
+      h += sec('sprint', 'Sprint', 'flag', '<div class="card">' + table([
+        { k: 'pos', label: abbr('Pos'), n: 1, val: r => +r.position, fmt: r => esc(r.positionText) },
+        { k: 'nm', label: 'Driver', cls: 'nm', val: r => r.Driver.familyName, fmt: r => sw(tc(r.Constructor)) + dlink(r.Driver) },
+        { k: 'grid', label: abbr('Grid'), n: 1, val: r => +r.grid }, { k: 'time', label: 'Time / status', fmt: r => esc(r.Time?.time || r.status) },
+        { k: 'pts', label: abbr('Pts'), n: 1, val: r => num(r.points), fmt: r => fmtPts(r.points) }], sr[0].SprintResults || [], { sort: 'pos', dir: 1 }) + '</div>'); secs.push(['sprint', 'Sprint']);
+    }
+  }
+  /* prev / next */
+  const prev = rd > 1 ? '#/race/' + y + '/' + (rd - 1) : (y > 1950 ? '#/season/' + (y - 1) : null);
+  h += '<div class="endactions">' + (prev ? '<a class="btn" href="' + prev + '">‹ Previous race</a>' : '<span></span>') + '<a class="btn" href="#/season/' + y + '">' + y + ' season</a><a class="btn" href="#/race/' + y + '/' + (rd + 1) + '">Next race ›</a></div>';
+  RACE = { y, rd, race, secs };
+  return h;
+}, 'season');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!RACE || !RACE.race) return;
+  setChips(RACE.secs);
+  const { y, rd, race } = RACE, tok = Router.token;
+  if (y >= 2011) loadPits(y, rd, race, tok);
+  const lb = $('#lblgo'); if (lb) lb.onclick = () => loadLaps(y, rd, race, tok);
+  const tb = $('#tyrego'); if (tb) tb.onclick = () => loadTyres(race, tok);
+};
+async function loadPits(y, rd, race, tok) {
+  const box = $('#pitbox'); if (!box) return;
+  try {
+    const ps = (await races(y + '/' + rd + '/pitstops.json'))[0]?.PitStops || [];
+    if (stale(tok)) return;
+    if (!ps.length) { box.innerHTML = '<div class="card empty">No pit stops recorded for this race.</div>'; return; }
+    const byD = groupBy(ps, p => p.driverId), info = new Map(race.Results.map(x => [x.Driver.driverId, x]));
+    const rows = Object.entries(byD).map(([id, a]) => ({ id, x: info.get(id), n: a.length, tot: sum(a.map(p => lapSecs(p.duration) || 0)), best: Math.min(...a.map(p => lapSecs(p.duration) || 999)), laps: a.map(p => p.lap).join(', ') })).filter(r => r.x).sort(by(r => r.tot));
+    box.innerHTML = '<div class="card"><div class="cardtitle">Total time in the pit lane</div>' + chart('hbar', { items: rows.map(r => ({ label: dlast(r.x.Driver), value: r.tot, color: tc(r.x.Constructor), tip: dname(r.x.Driver) + ': ' + r.n + ' stop' + (r.n > 1 ? 's' : '') + ' (laps ' + r.laps + '), ' + r.tot.toFixed(1) + 's in total', href: '#/driver/' + r.id })), fmt: v => v.toFixed(1) + 's' }) +
+      '<p class="explain">' + abbr('Pit stop', 'Pit stop') + ' times are the whole trip down the pit lane, not just the time stationary.</p>' +
+      table([{ k: 'nm', label: 'Driver', cls: 'nm', val: r => r.x.Driver.familyName, fmt: r => sw(tc(r.x.Constructor)) + dlink(r.x.Driver) }, { k: 'n', label: 'Stops', n: 1 }, { k: 'laps', label: 'On laps', nosort: 1 }, { k: 'best', label: 'Quickest', n: 1, fmt: r => r.best.toFixed(3) + 's' }, { k: 'tot', label: 'Total', n: 1, fmt: r => r.tot.toFixed(3) + 's' }], rows, { sort: 'tot', dir: 1 }) + '</div>';
+    drawCharts(box);
+  } catch (e) { box.innerHTML = errBox(e); }
+}
+let LAPS = null;
+async function loadLaps(y, rd, race, tok) {
+  const box = $('#lblbox');
+  box.innerHTML = '<p class="small muted">Loading laps… <span id="lp">0%</span></p><div class="progress"><i id="lpb"></i></div>';
+  try {
+    const lr = await races(y + '/' + rd + '/laps.json', { onPage: (i, n) => { const p = Math.round(i / n * 100); $('#lp') && ($('#lp').textContent = p + '%'); $('#lpb') && ($('#lpb').style.width = p + '%'); } });
+    if (stale(tok)) return;
+    const laps = lr[0]?.Laps || [];
+    if (!laps.length) { box.innerHTML = '<div class="empty">No lap-by-lap data for this race.</div>'; return; }
+    const info = new Map(race.Results.map(x => [x.Driver.driverId, x]));
+    const D = {}; laps.forEach(l => l.Timings.forEach(t => { (D[t.driverId] = D[t.driverId] || []).push([+l.number, +t.position, lapSecs(t.time)]); }));
+    LAPS = { D, info, sel: race.Results[0].Driver.driverId, cmp: race.Results[1]?.Driver.driverId, n: laps.length, mode: 'pos' };
+    const opts = race.Results.filter(x => D[x.Driver.driverId]).map(x => '<option value="' + x.Driver.driverId + '">' + esc(dname(x.Driver)) + '</option>').join('');
+    box.innerHTML = '<div class="row" style="margin-bottom:8px"><label class="small">Driver <select id="lsel">' + opts + '</select></label><label class="small">alongside <select id="lcmp"><option value="">nobody</option>' + opts + '</select></label>' + seg('lm', [['pos', 'Positions'], ['time', 'Lap times']], 'pos') + '</div><div id="lchart"></div><div id="lleg"></div>';
+    $('#lsel').value = LAPS.sel; $('#lcmp').value = LAPS.cmp || '';
+    $('#lsel').onchange = e => { LAPS.sel = e.target.value; drawLaps(); };
+    $('#lcmp').onchange = e => { LAPS.cmp = e.target.value; drawLaps(); };
+    onSeg(box, 'lm', v => { LAPS.mode = v; drawLaps(); });
+    drawLaps();
+  } catch (e) { box.innerHTML = errBox(e); }
+}
+function drawLaps() {
+  const L = LAPS, name = id => (mobile() ? dshort(L.info.get(id)?.Driver) : dlast(L.info.get(id)?.Driver)) || id;
+  let series;
+  if (L.mode === 'pos') {
+    series = Object.entries(L.D).map(([id, pts]) => ({ name: name(id), label: id === L.sel || id === L.cmp ? name(id) : false, color: id === L.sel ? 'var(--red)' : id === L.cmp ? 'var(--cmp)' : 'var(--line)', bold: id === L.sel, w: id === L.sel ? 3.5 : id === L.cmp ? 3 : 1.5, dots: false, pts: pts.map(p => [p[0], p[1], name(id) + ', lap ' + p[0] + ': ' + ordinal(p[1])]) }));
+    series.sort((a, b) => (a.color === 'var(--line)' ? 0 : 1) - (b.color === 'var(--line)' ? 0 : 1));
+    $('#lchart').innerHTML = chart('line', { series, invert: true, yMin: 1, yMax: Object.keys(L.D).length, yTicks: [1, 5, 10, 15, 20].filter(v => v <= Object.keys(L.D).length), endLabels: true, xMin: 1, xMax: L.n, alt: 'Position by lap' });
+  } else {
+    const ids = [L.sel, L.cmp].filter(Boolean);
+    const allT = ids.flatMap(id => L.D[id].map(p => p[2]).filter(Boolean)).sort((a, b) => a - b);
+    const med = allT[Math.floor(allT.length / 2)] || 0, cap = med * 1.12;
+    series = ids.map(id => ({ name: name(id), label: name(id), color: id === L.sel ? 'var(--red)' : 'var(--cmp)', bold: id === L.sel, dots: true, pts: L.D[id].map(p => [p[0], p[2] && p[2] <= cap ? p[2] : null, name(id) + ', lap ' + p[0] + ': ' + fmtLap(p[2])]) }));
+    $('#lchart').innerHTML = chart('line', { series, yFmt: v => fmtLap(v, 1), yW: 54, endLabels: true, pad: .05, alt: 'Lap times' });
+    $('#lleg').innerHTML = '<p class="explain">Slow laps (safety cars, pit stops, the first lap) are left out so the racing pace is easier to read.</p>';
+  }
+  if (L.mode === 'pos') $('#lleg').innerHTML = legend([[name(L.sel), 'var(--red)']].concat(L.cmp ? [[name(L.cmp), 'var(--cmp)']] : []).concat([['Everyone else', 'var(--line)']]));
+  drawCharts($('#lblbox'));
+}
+const TYRE = { SOFT: '#E8384F', MEDIUM: '#F5C400', HARD: '#E6E8EB', INTERMEDIATE: '#3BAA3B', WET: '#2F6FD6' };
+async function loadTyres(race, tok) {
+  const box = $('#tyrebox'); box.innerHTML = loading('Loading tyre stints…');
+  try {
+    const s = await of1Session(race); if (!s) { box.innerHTML = '<div class="empty">OpenF1 doesn’t have this race yet.</div>'; return; }
+    const ttl = +race.season < CUR ? 30 * DAYMS : HOUR;
+    const st = await OF('stints?session_key=' + s.session_key, ttl);
+    if (stale(tok)) return;
+    const byN = groupBy(st, x => x.driver_number);
+    const rows = race.Results.filter(x => byN[x.number]).map(x => ({ label: dshort(x.Driver), color: tc(x.Constructor), segs: byN[x.number].sort(by(z => z.stint_number)).map(z => ({ from: (z.lap_start || 1) - 1, to: z.lap_end || z.lap_start, color: TYRE[(z.compound || '').toUpperCase()] || '#999', tip: dname(x.Driver) + ': ' + (z.compound || '?').toLowerCase() + ', laps ' + z.lap_start + '–' + z.lap_end + (z.tyre_age_at_start ? ' (' + z.tyre_age_at_start + ' laps old at the start)' : '') })) }));
+    if (!rows.length) { box.innerHTML = '<div class="empty">No tyre data for this race.</div>'; return; }
+    box.innerHTML = chart('stints', { rows, max: +race.Results[0].laps }) + legend(Object.entries(TYRE).map(([k, c]) => [k[0] + k.slice(1).toLowerCase(), c])) + '<p class="explain">Each bar is a ' + abbr('Stint', 'stint') + ', in finishing order. Tap a bar for details.</p>';
+    drawCharts(box);
+  } catch (e) { box.innerHTML = errBox(e); }
+}
+
+/* ===== Drivers, Driver, Teams, Team ===== */
+const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const isFin = x => /^\d+$/.test(x.positionText);
+function seasonDone(y) { return y < CUR || (y === CUR && SCHED && !SCHED.some(r => raceDate(r).getTime() > Date.now())); }
+function searchBox(id, ph) { return '<div class="card"><input type="search" id="' + id + '" placeholder="' + esc(ph) + '" autocomplete="off"><div id="' + id + 'r" style="margin-top:10px"></div></div>'; }
+
+/* ---------- DRIVERS ---------- */
+route(/^\/drivers$/, async (p, q, tok) => {
+  if (!CUR) await loadCurrent();
+  let st = await J(CUR + '/driverstandings.json', { single: true });
+  let y = CUR, list = st.StandingsLists?.[0]?.DriverStandings || [];
+  if (!list.length) { y = CUR - 1; st = await J(y + '/driverstandings.json', { single: true }); list = st.StandingsLists?.[0]?.DriverStandings || []; }
+  let h = '<h1 class="page">Drivers</h1><p class="sub">The ' + y + ' grid, plus every driver since 1950.</p>';
+  h += sec('find', 'Find any driver', 'search', searchBox('dsearch', 'Search by name, e.g. Senna, Brabham, Piastri'));
+  h += sec('grid', y + ' grid', 'helmet', '<div class="cards-list">' + list.map(s => '<a class="pcard" href="#/driver/' + s.Driver.driverId + '" style="--tc:' + tc(s.Constructors?.[0]) + '"><div class="big">' + esc(s.Driver.permanentNumber || s.position) + '</div><div class="mid"><b>' + esc(dname(s.Driver)) + '</b><span>' + esc(s.Constructors?.[0]?.name || '') + ' · ' + esc(s.Driver.nationality) + '</span></div><div class="pts">' + fmtPts(s.points) + '<small>' + ordinal(s.position) + '</small></div></a>').join('') + '</div>');
+  return h;
+}, 'drivers');
+ROUTES[ROUTES.length - 1].fn.after = () => wireSearch('dsearch', () => J('drivers.json', { ttl: 7 * DAYMS }).then(t => t.Drivers || []),
+  (d, s) => fold(dname(d)).includes(s) || fold(d.code).includes(s),
+  d => '<a class="pcard" href="#/driver/' + d.driverId + '"><div class="big">' + esc(d.permanentNumber || '') + '</div><div class="mid"><b>' + esc(dname(d)) + '</b><span>' + esc(d.nationality) + (d.dateOfBirth ? ' · born ' + d.dateOfBirth.slice(0, 4) : '') + '</span></div></a>');
+function wireSearch(id, loader, match, render) {
+  const inp = $('#' + id), out = $('#' + id + 'r'); if (!inp) return;
+  let all = null, busy = false;
+  const run = async () => {
+    const s = fold(inp.value.trim()); if (s.length < 2) { out.innerHTML = ''; return; }
+    if (!all) { if (busy) return; busy = true; out.innerHTML = loading('Loading the full list (first time only)…'); try { all = await loader(); } catch (e) { out.innerHTML = errBox(e); busy = false; return; } busy = false; }
+    const hits = all.filter(x => match(x, s)).slice(0, 40);
+    out.innerHTML = hits.length ? '<div class="cards-list">' + hits.map(render).join('') + '</div>' : '<p class="muted small">No matches.</p>';
+  };
+  let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 220); });
+}
+
+/* ---------- DRIVER ---------- */
+let DRV = null;
+route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
+  if (!CUR) await loadCurrent();
+  const [info, st, res] = await Promise.all([J('drivers/' + id + '.json', { single: true }), J('drivers/' + id + '/driverstandings.json'), races('drivers/' + id + '/results.json')]);
+  if (stale(tok)) return;
+  const D = info.Drivers?.[0]; if (!D) return '<h1 class="page">Driver not found</h1>';
+  const R = res.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season * 100 + +o.r.round));
+  const S = (st.StandingsLists || []).map(l => ({ y: +l.season, s: l.DriverStandings[0] })).filter(o => o.s).sort(by(o => o.y));
+  const wins = R.filter(o => o.x.position === '1'), pods = R.filter(o => isFin(o.x) && +o.x.position <= 3), poles = R.filter(o => o.x.grid === '1');
+  const fls = R.filter(o => o.x.FastestLap?.rank === '1'), titles = S.filter(o => o.s.position === '1' && seasonDone(o.y));
+  const pts = sum(R.map(o => num(o.x.points))), dnf = R.filter(o => !isFin(o.x));
+  const teams = []; R.forEach(o => { const c = o.x.Constructor, t = teams[teams.length - 1]; if (t && t.C.constructorId === c.constructorId) { t.to = +o.r.season; t.n++; } else teams.push({ C: c, from: +o.r.season, to: +o.r.season, n: 1 }); });
+  const lastC = R.length ? R[R.length - 1].x.Constructor : null;
+  let h = '<h1 class="page">' + esc(dname(D)) + '</h1><p class="sub">' + [D.nationality, D.dateOfBirth ? 'born ' + fmtDate(new Date(D.dateOfBirth + 'T12:00:00'), false) + (seasonDone(S[S.length - 1]?.y || 0) ? '' : ' (age ' + age(D.dateOfBirth) + ')') : '', D.permanentNumber ? 'car #' + D.permanentNumber : '', D.code].filter(Boolean).map(esc).join(' · ') + '</p>';
+  if (!R.length) return h + '<div class="card empty">No race results recorded for this driver yet.</div>';
+  const first = R[0], lastR = R[R.length - 1];
+  h += '<div class="card teamstripe" style="--tc:' + tc(lastC) + '"><div class="kv"><dt>Seasons</dt><dd>' + (S.length || uniq(R.map(o => o.r.season)).length) + ' (' + first.r.season + (lastR.r.season !== first.r.season ? '–' + lastR.r.season : '') + ')</dd><dt>Debut</dt><dd><a href="' + raceHref(first.r) + '">' + esc(first.r.raceName) + ' ' + first.r.season + '</a></dd><dt>Latest</dt><dd><a href="' + raceHref(lastR.r) + '">' + esc(lastR.r.raceName) + ' ' + lastR.r.season + '</a></dd><dt>Teams</dt><dd>' + uniq(teams.map(t => t.C.constructorId)).map(cid => { const C = teams.find(t => t.C.constructorId === cid).C; return '<a class="pill" href="#/team/' + cid + '">' + esc(C.name) + '</a>'; }).join(' ') + '</dd></div></div>';
+  const winPct = R.length ? Math.round(wins.length / R.length * 100) : 0;
+  h += '<div class="grid g4">' + tile(abbr('WDC', 'Titles'), titles.length, titles.map(t => t.y).join(', ') || 'none yet') + tile('Wins', wins.length, winPct + '% of ' + R.length + ' races', sparkSVG(seasonSeries(R, o => o.x.position === '1'))) +
+    tile(abbr('Podium', 'Podiums'), pods.length, Math.round(pods.length / R.length * 100) + '% of races', sparkSVG(seasonSeries(R, o => isFin(o.x) && +o.x.position <= 3))) + tile(abbr('Pole', 'Poles'), poles.length, 'started from the front') +
+    tile(abbr('Fastest lap', 'Fastest laps'), fls.length, 'recorded from 2004') + tile('Points', fmtPts(pts), 'points systems vary by era', sparkSVG(S.map(o => num(o.s.points)))) + tile('Best finish', R.some(o => isFin(o.x)) ? ordinal(Math.min(...R.filter(o => isFin(o.x)).map(o => +o.x.position))) : '\u2014', wins.length ? wins.length + ' times' : '') + tile(abbr('DNF', 'Retirements'), dnf.length, Math.round(dnf.length / R.length * 100) + '% of races') + '</div>';
+  const secs = [['career', 'Career'], ['mix', 'Results'], ['teams', 'Teams'], ['circuits', 'Best tracks'], ['mate', 'Teammates'], ['seasons', 'Seasons']];
+  h += jumpTiles(secs.map(([a, b], i) => [a, b, ['line', 'chart', 'car', 'track', 'swap', 'cal'][i]]));
+  h += sec('career', 'Career at a glance', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Season by season</b>' + seg('dv', [['pos', 'Championship'], ['pts', 'Points'], ['wins', 'Wins']], 'pos') + '</div><div id="dvc"></div></div>');
+  const mix = [['Wins', wins.length, '#C9A227'], ['Other podiums', pods.length - wins.length, '#9AA3AD'], ['Points finishes', R.filter(o => isFin(o.x) && +o.x.position > 3 && num(o.x.points) > 0).length, 'var(--good)'], ['Other finishes', R.filter(o => isFin(o.x) && +o.x.position > 3 && !num(o.x.points)).length, '#6E8CA8'], ['Did not finish', dnf.length, 'var(--grey)']];
+  const posDist = Array.from({ length: 20 }, (_, i) => ({ label: String(i + 1), value: R.filter(o => isFin(o.x) && +o.x.position === i + 1).length, color: i < 3 ? posColour(i + 1) : 'var(--red)', tip: ordinal(i + 1) + ': ' + R.filter(o => isFin(o.x) && +o.x.position === i + 1).length + ' times' }));
+  h += sec('mix', 'How the races went', 'chart', '<div class="grid g2"><div class="card"><div class="cardtitle">Result mix</div>' + chart('donut', { parts: mix.map(([l, v, c]) => ({ label: l, value: v, color: c })), center: R.length, sub: 'races' }) + '</div><div class="card"><div class="cardtitle">Finishing positions</div>' + chart('vbar', { items: posDist, h: 200 }) + '</div></div>');
+  const yMin = Math.min(...teams.map(t => t.from)), yMax = Math.max(...teams.map(t => t.to)) + 1;
+  const trows = uniq(teams.map(t => t.C.constructorId)).map(cid => { const ts = teams.filter(t => t.C.constructorId === cid); return { label: ts[0].C.name.length > 12 && mobile() ? ts[0].C.name.slice(0, 11) + '…' : ts[0].C.name, color: tc(ts[0].C), segs: ts.map(t => ({ from: t.from, to: t.to + 1, color: tc(t.C), tip: t.C.name + ': ' + t.from + (t.to > t.from ? '–' + t.to : '') + ', ' + t.n + ' races' })) }; });
+  h += sec('teams', 'Teams driven for', 'car', '<div class="card">' + chart('stints', { rows: trows, min: yMin, max: yMax, labelW: mobile() ? 90 : 130 }) + '</div>');
+  const byCirc = Object.values(groupBy(R, o => o.r.Circuit.circuitId)).map(a => ({ C: a[0].r.Circuit, n: a.length, w: a.filter(o => o.x.position === '1').length, p: a.filter(o => isFin(o.x) && +o.x.position <= 3).length, avg: (() => { const f = a.filter(o => isFin(o.x)); return f.length ? sum(f.map(o => +o.x.position)) / f.length : null; })() }));
+  const best = byCirc.filter(c => c.w || c.p).sort(by(c => -(c.w * 10 + c.p))).slice(0, 12);
+  h += sec('circuits', 'Happiest hunting grounds', 'track', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Wins and podiums by circuit</b>' + seg('dc', [['w', 'Wins'], ['p', 'Podiums']], wins.length ? 'w' : 'p') + '</div><div id="dcc"></div>' + table([
+    { k: 'nm', label: 'Circuit', cls: 'nm', val: c => c.C.circuitName, fmt: c => '<a href="#/track/' + c.C.circuitId + '">' + esc(c.C.circuitName) + '</a>' },
+    { k: 'n', label: 'Races', n: 1 }, { k: 'w', label: 'Wins', n: 1 }, { k: 'p', label: abbr('Podium', 'Pod'), n: 1 }, { k: 'avg', label: 'Avg finish', n: 1, fmt: c => c.avg ? c.avg.toFixed(1) : '—' }], byCirc, { sort: 'w', dir: -1 }) + '</div>');
+  const seasons = uniq(R.map(o => +o.r.season)).sort((a, b) => b - a);
+  h += sec('mate', 'Teammate battles', 'swap', '<div class="card"><p class="small muted">Pick a season to compare against the teammate. Driver in red, teammate in grey.</p><div class="row"><select id="msel">' + seasons.map(v => '<option>' + v + '</option>').join('') + '</select></div><div id="mbox" style="margin-top:10px"></div></div>');
+  const seasonRows = seasons.map(y => { const rr = R.filter(o => +o.r.season === y), s = S.find(o => o.y === y)?.s; return { y, team: uniq(rr.map(o => o.x.Constructor.name)).join(' / '), C: rr[rr.length - 1].x.Constructor, pos: s ? +s.position : null, pts: s ? num(s.points) : sum(rr.map(o => num(o.x.points))), w: rr.filter(o => o.x.position === '1').length, pod: rr.filter(o => isFin(o.x) && +o.x.position <= 3).length, n: rr.length }; });
+  h += sec('seasons', 'Season by season', 'cal', '<div class="card">' + table([
+    { k: 'y', label: 'Year', n: 1, fmt: r => '<a href="#/season/' + r.y + '">' + r.y + '</a>' },
+    { k: 'team', label: 'Team', cls: 'nm hide-m', fmt: r => sw(tc(r.C)) + esc(r.team) },
+    { k: 'pos', label: abbr('Pos'), n: 1, fmt: r => r.pos ? ordinal(r.pos) : '—' }, { k: 'pts', label: abbr('Pts'), n: 1, fmt: r => fmtPts(r.pts) },
+    { k: 'w', label: 'Wins', n: 1 }, { k: 'pod', label: abbr('Podium', 'Pod'), n: 1 }, { k: 'n', label: 'Races', n: 1 }], seasonRows, { sort: 'y', dir: -1 }) + '</div>');
+  DRV = { D, R, S, seasonRows, best, tok };
+  return h;
+}, 'drivers');
+function seasonSeries(R, f) { const g = groupBy(R, o => o.r.season); return Object.keys(g).sort().map(y => g[y].filter(f).length); }
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!DRV) return;
+  setChips([['career', 'Career'], ['mix', 'Results'], ['teams', 'Teams'], ['circuits', 'Best tracks'], ['mate', 'Teammates'], ['seasons', 'Seasons']]);
+  const drawCareer = m => {
+    const rows = DRV.seasonRows.slice().sort(by(r => r.y));
+    let c;
+    if (m === 'pos') c = chart('line', { series: [{ name: 'Position', color: 'var(--red)', bold: true, pts: rows.filter(r => r.pos).map(r => [r.y, r.pos, r.y + ': ' + ordinal(r.pos) + ' with ' + fmtPts(r.pts) + ' pts (' + r.team + ')', '#/season/' + r.y]) }], invert: true, yMin: 1, yMax: Math.max(5, ...rows.map(r => r.pos || 0)), xTicks: rows.map(r => [r.y, "'" + String(r.y).slice(2)]), alt: 'Championship position by season' });
+    else c = chart('vbar', { items: rows.map(r => ({ label: "'" + String(r.y).slice(2), value: m === 'pts' ? r.pts : r.w, color: tc(r.C), tip: r.y + ' (' + r.team + '): ' + (m === 'pts' ? fmtPts(r.pts) + ' pts' : r.w + ' wins'), href: '#/season/' + r.y })) });
+    $('#dvc').innerHTML = c; drawCharts($('#dvc'));
+  };
+  const drawCirc = m => { $('#dcc').innerHTML = chart('hbar', { items: DRV.best.slice().sort(by(c => -(m === 'w' ? c.w * 100 + c.p : c.p))).filter(c => c[m]).map(c => ({ label: c.C.Location.locality, value: c[m], color: 'var(--red)', tip: c.C.circuitName + ': ' + c.w + ' wins, ' + c.p + ' podiums from ' + c.n + ' races', href: '#/track/' + c.C.circuitId })) }); drawCharts($('#dcc')); };
+  drawCareer('pos'); onSeg(main, 'dv', drawCareer);
+  drawCirc(DRV.best.some(c => c.w) ? 'w' : 'p'); onSeg(main, 'dc', drawCirc);
+  const ms = $('#msel'); ms.onchange = () => mateBattle(+ms.value); mateBattle(+ms.value);
+};
+async function mateBattle(y) {
+  const box = $('#mbox'), tok = Router.token, me = DRV.D.driverId;
+  const mine = DRV.R.filter(o => +o.r.season === y); if (!mine.length) return;
+  const cid = Object.entries(groupBy(mine, o => o.x.Constructor.constructorId)).sort((a, b) => b[1].length - a[1].length)[0][0];
+  box.innerHTML = loading('Loading ' + y + ' team results…');
+  try {
+    const tr = await races(y + '/constructors/' + cid + '/results.json'); if (stale(tok)) return;
+    const mates = {}; tr.forEach(r => r.Results.forEach(x => { if (x.Driver.driverId !== me) { (mates[x.Driver.driverId] = mates[x.Driver.driverId] || { D: x.Driver, n: 0 }).n++; } }));
+    const mate = Object.values(mates).sort(by(m => -m.n))[0];
+    if (!mate) { box.innerHTML = '<p class="muted small">No teammate found for ' + y + '.</p>'; return; }
+    const pairs = tr.map(r => ({ r, a: r.Results.find(x => x.Driver.driverId === me), b: r.Results.find(x => x.Driver.driverId === mate.D.driverId) })).filter(p => p.a && p.b);
+    const gA = pairs.filter(p => +p.a.grid && +p.b.grid && +p.a.grid < +p.b.grid).length, gB = pairs.filter(p => +p.a.grid && +p.b.grid && +p.b.grid < +p.a.grid).length;
+    const both = pairs.filter(p => isFin(p.a) && isFin(p.b)), fA = both.filter(p => +p.a.position < +p.b.position).length, fB = both.length - fA;
+    const pA = sum(pairs.map(p => num(p.a.points))), pB = sum(pairs.map(p => num(p.b.points)));
+    const others = Object.values(mates).filter(m => m !== mate).map(m => esc(dname(m.D))).join(', ');
+    const bar = (l, a, b, fmt = v => v) => '<div style="margin:8px 0"><div class="row small" style="justify-content:space-between"><b style="color:var(--red)">' + fmt(a) + '</b><span class="muted">' + l + '</span><b style="color:var(--muted)">' + fmt(b) + '</b></div><div style="display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line)"><i style="width:' + (a + b ? a / (a + b) * 100 : 50) + '%;background:var(--red)"></i><i style="flex:1;background:var(--cmp)"></i></div></div>';
+    box.innerHTML = '<div class="row small" style="justify-content:space-between"><b>' + esc(dlast(DRV.D)) + '</b><span class="muted">' + y + ' · ' + esc(tr[0]?.Results[0]?.Constructor.name || '') + '</span><a href="#/driver/' + mate.D.driverId + '"><b>' + esc(dlast(mate.D)) + '</b></a></div>' +
+      bar('Ahead on the grid', gA, gB) + bar('Ahead at the finish (both finished)', fA, fB) + bar('Points together', pA, pB, fmtPts) +
+      chart('line', { series: [{ name: dlast(mate.D), label: dshort(mate.D), color: 'var(--cmp)', pts: pairs.map(p => [+p.r.round, isFin(p.b) ? +p.b.position : null, dname(mate.D) + ', ' + shortRace(p.r) + ': ' + (isFin(p.b) ? ordinal(p.b.position) : p.b.status), raceHref(p.r)]) }, { name: dlast(DRV.D), label: dshort(DRV.D), color: 'var(--red)', bold: true, pts: pairs.map(p => [+p.r.round, isFin(p.a) ? +p.a.position : null, dname(DRV.D) + ', ' + shortRace(p.r) + ': ' + (isFin(p.a) ? ordinal(p.a.position) : p.a.status), raceHref(p.r)]) }], invert: true, yMin: 1, endLabels: true, xTicks: pairs.map(p => [+p.r.round, p.r.round]), alt: 'Finishing positions, driver and teammate' }) +
+      '<p class="explain">Finishing position by round. Gaps are races where that driver didn’t finish.' + (others ? ' Also partnered: ' + others + '.' : '') + '</p>';
+    drawCharts(box);
+  } catch (e) { box.innerHTML = errBox(e); }
+}
+
+/* ---------- TEAMS ---------- */
+route(/^\/teams$/, async () => {
+  if (!CUR) await loadCurrent();
+  let y = CUR, st = await J(y + '/constructorstandings.json', { single: true }), list = st.StandingsLists?.[0]?.ConstructorStandings || [];
+  if (!list.length) { y = CUR - 1; st = await J(y + '/constructorstandings.json', { single: true }); list = st.StandingsLists?.[0]?.ConstructorStandings || []; }
+  let h = '<h1 class="page">Teams</h1><p class="sub">This year’s ' + abbr('Constructor', 'constructors') + ', and every team since 1950.</p>';
+  h += sec('find', 'Find any team', 'search', searchBox('tsearch', 'Search, e.g. Lotus, Tyrrell, Brawn'));
+  h += sec('now', y + ' teams', 'car', '<div class="cards-list">' + list.map(s => '<a class="pcard" href="#/team/' + s.Constructor.constructorId + '" style="--tc:' + tc(s.Constructor) + '"><div class="big">' + s.position + '</div><div class="mid"><b>' + esc(s.Constructor.name) + '</b><span>' + esc(s.Constructor.nationality) + ' · ' + s.wins + ' wins</span></div><div class="pts">' + fmtPts(s.points) + '<small>pts</small></div></a>').join('') + '</div>');
+  return h;
+}, 'teams');
+ROUTES[ROUTES.length - 1].fn.after = () => wireSearch('tsearch', () => J('constructors.json', { ttl: 7 * DAYMS }).then(t => t.Constructors || []),
+  (c, s) => fold(c.name).includes(s), c => '<a class="pcard" href="#/team/' + c.constructorId + '" style="--tc:' + tc(c) + '"><div class="mid"><b>' + esc(c.name) + '</b><span>' + esc(c.nationality) + '</span></div></a>');
+
+/* ---------- TEAM ---------- */
+let TEAM = null;
+route(/^\/team\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
+  if (!CUR) await loadCurrent();
+  const [info, st, wr, pr, dr] = await Promise.all([J('constructors/' + id + '.json', { single: true }), J('constructors/' + id + '/constructorstandings.json'), races('constructors/' + id + '/results/1.json'), races('constructors/' + id + '/grid/1/results.json').catch(() => []), J('constructors/' + id + '/drivers.json').catch(() => ({}))]);
+  if (stale(tok)) return;
+  const C = info.Constructors?.[0]; if (!C) return '<h1 class="page">Team not found</h1>';
+  const col = tc(C);
+  const S = (st.StandingsLists || []).map(l => ({ y: +l.season, s: l.ConstructorStandings[0] })).filter(o => o.s).sort(by(o => o.y));
+  const titles = S.filter(o => o.s.position === '1' && seasonDone(o.y));
+  const W = wr.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season * 100 + +o.r.round));
+  const P = pr.map(r => ({ r, x: r.Results[0] })).filter(o => o.x);
+  let h = '<h1 class="page">' + esc(C.name) + '</h1><p class="sub">' + esc(C.nationality) + ' constructor' + (S.length ? ' · championship seasons ' + S[0].y + '–' + S[S.length - 1].y : '') + '</p>';
+  h += '<div class="grid g4">' + tile(abbr('WCC', 'Titles'), titles.length, titles.map(t => t.y).slice(-6).join(', ') || 'none yet') + tile('Wins', W.length, W.length ? 'latest: ' + esc(W[W.length - 1].r.raceName.replace(' Grand Prix', '')) + ' ' + W[W.length - 1].r.season : '', sparkSVG(winsPerSeason(W, S).map(x => x.n), col)) +
+    tile(abbr('Pole', 'Poles'), P.length, 'started from the front') + tile('Drivers', (dr.Drivers || []).length, 'have raced for the team') + '</div>';
+  if (!S.length && !W.length) h += '<div class="card empty">This team has no championship standings or wins on record (the constructors’ title began in 1958).</div>';
+  if (S.length) h += sec('hist', 'Championship history', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Season by season</b>' + seg('tv', [['pos', 'Position'], ['pts', 'Points'], ['wins', 'Wins']], 'pos') + '</div><div id="tvc"></div><p class="explain">Points systems have changed many times, so compare positions across eras rather than points.</p></div>');
+  if (W.length) {
+    const byD = Object.values(groupBy(W, o => o.x.Driver.driverId)).map(a => ({ D: a[0].x.Driver, n: a.length })).sort(by(o => -o.n));
+    const byC = Object.values(groupBy(W, o => o.r.Circuit.circuitId)).map(a => ({ C: a[0].r.Circuit, n: a.length })).sort(by(o => -o.n)).slice(0, 10);
+    h += sec('wins', 'Who won for them', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Wins by driver</div>' + chart('hbar', { items: byD.slice(0, 15).map(o => ({ label: dlast(o.D), value: o.n, color: col, tip: dname(o.D) + ': ' + o.n + ' wins', href: '#/driver/' + o.D.driverId })) }) + '</div><div class="card"><div class="cardtitle">Favourite tracks</div>' + chart('hbar', { items: byC.map(o => ({ label: o.C.Location.locality, value: o.n, color: 'var(--grey)', tip: o.C.circuitName + ': ' + o.n + ' wins', href: '#/track/' + o.C.circuitId })) }) + '</div></div>' +
+      '<div class="card"><div class="cardtitle">Recent wins</div>' + table([{ k: 'y', label: 'Race', val: o => +o.r.season * 100 + +o.r.round, fmt: o => '<a href="' + raceHref(o.r) + '">' + esc(shortRace(o.r)) + ' ' + o.r.season + '</a>' }, { k: 'd', label: 'Driver', cls: 'nm', val: o => o.x.Driver.familyName, fmt: o => dlink(o.x.Driver) }, { k: 'g', label: abbr('Grid'), n: 1, val: o => +o.x.grid, fmt: o => o.x.grid }], W.slice(-15).reverse(), { sort: 'y', dir: -1 }) + '</div>');
+  }
+  const drivers = (dr.Drivers || []);
+  if (drivers.length) h += sec('drivers', 'Everyone who raced for them', 'users', '<div class="card">' + drivers.map(d => '<a class="pill" href="#/driver/' + d.driverId + '">' + esc(dname(d)) + '</a>').join(' ') + '</div>');
+  TEAM = { C, S, W, col };
+  return h;
+}, 'teams');
+function winsPerSeason(W, S) { const g = groupBy(W, o => o.r.season); const ys = uniq(S.map(o => o.y).concat(Object.keys(g).map(Number))).sort((a, b) => a - b); return ys.map(y => ({ y, n: (g[y] || []).length })); }
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!TEAM || !TEAM.S.length) return;
+  setChips([['hist', 'History'], ['wins', 'Wins'], ['drivers', 'Drivers']].filter(([i]) => document.getElementById(i)));
+  const draw = m => {
+    const S = TEAM.S; let c;
+    if (m === 'pos') c = chart('line', { series: [{ name: TEAM.C.name, color: 'var(--red)', bold: true, pts: S.map(o => [o.y, +o.s.position, o.y + ': ' + ordinal(o.s.position) + ', ' + fmtPts(o.s.points) + ' pts, ' + o.s.wins + ' wins', '#/season/' + o.y]) }], invert: true, yMin: 1, yMax: Math.max(5, ...S.map(o => +o.s.position)), alt: 'Constructors’ championship position by season' });
+    else if (m === 'pts') c = chart('vbar', { items: S.map(o => ({ label: "'" + String(o.y).slice(2), value: num(o.s.points), color: TEAM.col, tip: o.y + ': ' + fmtPts(o.s.points) + ' pts', href: '#/season/' + o.y })) });
+    else c = chart('vbar', { items: winsPerSeason(TEAM.W, S).map(o => ({ label: "'" + String(o.y).slice(2), value: o.n, color: TEAM.col, tip: o.y + ': ' + o.n + ' wins', href: '#/season/' + o.y })) });
+    $('#tvc').innerHTML = c; drawCharts($('#tvc'));
+  };
+  draw('pos'); onSeg(main, 'tv', draw);
+};
+
+/* ===== Tracks, Track, Records, Glossary, Guide, Settings, Lights ===== */
+const AREAS = [[-100, 52, 'N. AMERICA'], [-58, -28, 'S. AMERICA'], [12, 60, 'EUROPE'], [52, 15, 'MIDDLE EAST'], [108, 42, 'ASIA'], [134, -30, 'AUSTRALIA'], [20, -5, 'AFRICA']];
+
+/* ---------- TRACKS ---------- */
+let TRK = null;
+route(/^\/tracks$/, async (p, q, tok) => {
+  if (!CUR) await loadCurrent();
+  const all = (await J('circuits.json', { ttl: 7 * DAYMS })).Circuits || [];
+  if (stale(tok)) return;
+  const cur = new Map(SCHED.map(r => [r.Circuit.circuitId, r]));
+  let h = '<h1 class="page">Tracks</h1><p class="sub">' + all.length + ' circuits have hosted a world championship race. ' + cur.size + ' are on the ' + CUR + ' calendar.</p>';
+  h += sec('map', 'Where they race', 'globe', '<div class="card">' + chart('scatter', { geo: true, xDom: [-170, 180], yDom: [-50, 72], ratio: .46, areas: AREAS, pts: all.map(c => ({ x: +c.Location.long, y: +c.Location.lat, r: cur.has(c.circuitId) ? 6 : 4, bold: cur.has(c.circuitId), color: cur.has(c.circuitId) ? 'var(--red)' : 'var(--cmp)', op: cur.has(c.circuitId) ? 1 : .7, tip: c.circuitName + ', ' + c.Location.country + (cur.has(c.circuitId) ? ' (' + CUR + ' round ' + cur.get(c.circuitId).round + ')' : ''), href: '#/track/' + c.circuitId })) }, 'Map of every circuit') + legend([[CUR + ' calendar', 'var(--red)'], ['Past circuits', 'var(--cmp)']]) + '</div>');
+  h += sec('season', 'On the ' + CUR + ' calendar', 'cal', '<div class="cal">' + SCHED.map(r => { const d = raceDate(r); return '<a href="#/track/' + r.Circuit.circuitId + '"><div class="r">Round ' + r.round + ' · ' + d.getDate() + ' ' + MON[d.getMonth()] + '</div><b>' + esc(r.Circuit.circuitName) + '</b><span>' + esc(r.Circuit.Location.locality) + ', ' + esc(r.Circuit.Location.country) + '</span></a>'; }).join('') + '</div>');
+  h += sec('all', 'Every circuit', 'track', '<div class="card"><input type="search" id="csearch" placeholder="Filter by name or country" autocomplete="off" style="margin-bottom:8px"><div id="ctab"></div></div>');
+  TRK = all;
+  return h;
+}, 'tracks');
+ROUTES[ROUTES.length - 1].fn.after = () => {
+  setChips([['map', 'Map'], ['season', 'This season'], ['all', 'Every circuit']]);
+  const draw = s => { $('#ctab').innerHTML = table([{ k: 'nm', label: 'Circuit', cls: 'nm', val: c => c.circuitName, fmt: c => '<a href="#/track/' + c.circuitId + '">' + esc(c.circuitName) + '</a>' }, { k: 'loc', label: 'Place', cls: 'nm', val: c => c.Location.locality, fmt: c => esc(c.Location.locality) }, { k: 'cty', label: 'Country', val: c => c.Location.country, fmt: c => esc(c.Location.country) }], TRK.filter(c => !s || fold(c.circuitName + ' ' + c.Location.country + ' ' + c.Location.locality).includes(s)), { sort: 'nm', dir: 1 }); };
+  draw(''); $('#csearch').addEventListener('input', e => draw(fold(e.target.value.trim())));
+};
+
+/* ---------- TRACK ---------- */
+let TRACK = null;
+route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
+  if (!CUR) await loadCurrent();
+  const [info, held, wins, fast, pq] = await Promise.all([J('circuits/' + id + '.json', { single: true }), races('circuits/' + id + '/races.json'), races('circuits/' + id + '/results/1.json'), races('circuits/' + id + '/fastest/1/results.json').catch(() => []), races('circuits/' + id + '/qualifying/1.json').catch(() => [])]);
+  if (stale(tok)) return;
+  const C = info.Circuits?.[0]; if (!C) return '<h1 class="page">Track not found</h1>';
+  const H = held.sort(by(r => +r.season)), W = wins.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season));
+  const F = fast.map(r => ({ r, x: r.Results[0], s: lapSecs(r.Results[0]?.FastestLap?.Time?.time) })).filter(o => o.s).sort(by(o => +o.r.season));
+  const Pq = pq.map(r => { const x = r.QualifyingResults?.[0]; const s = x ? Math.min(...[x.Q1, x.Q2, x.Q3].map(lapSecs).filter(v => v)) : null; return { r, x, s: isFinite(s) ? s : null }; }).filter(o => o.s).sort(by(o => +o.r.season));
+  const recR = F.slice().sort(by(o => o.s))[0], recP = Pq.slice().sort(by(o => o.s))[0];
+  const byD = Object.values(groupBy(W, o => o.x.Driver.driverId)).map(a => ({ D: a[0].x.Driver, C: a[a.length - 1].x.Constructor, n: a.length, ys: a.map(o => o.r.season) })).sort(by(o => -o.n));
+  const byT = Object.values(groupBy(W, o => o.x.Constructor.constructorId)).map(a => ({ C: a[0].x.Constructor, n: a.length })).sort(by(o => -o.n));
+  const nextHere = SCHED.find(r => r.Circuit.circuitId === id && raceDate(r).getTime() > Date.now());
+  let h = '<h1 class="page">' + esc(C.circuitName) + '</h1><p class="sub">' + esc(C.Location.locality) + ', ' + esc(C.Location.country) + (H.length ? ' · ' + H.length + ' world championship race' + (H.length > 1 ? 's' : '') + ', ' + H[0].season + (H.length > 1 ? '–' + H[H.length - 1].season : '') : '') + '</p>';
+  if (nextHere) h += countdownBlock(nextHere);
+  h += '<div class="grid g4">' + tile('Races held', H.length, H.length ? 'first in ' + H[0].season : '') +
+    tile(abbr('Lap record', 'Race lap record'), recR ? fmtLap(recR.s) : '—', recR ? esc(dname(recR.x.Driver)) + ', ' + recR.r.season : 'no lap data (pre-2004)', F.length > 1 ? sparkSVG(F.map(o => -o.s)) : '') +
+    tile(abbr('Pole time', 'Fastest pole'), recP ? fmtLap(recP.s) : '—', recP ? esc(dname(recP.x.Driver)) + ', ' + recP.r.season : 'no qualifying times', Pq.length > 1 ? sparkSVG(Pq.map(o => -o.s), 'var(--grey)') : '') +
+    tile('Most wins', byD[0] ? byD[0].n : 0, byD[0] ? esc(dname(byD[0].D)) : '') + '</div>';
+  const secs = [];
+  if (F.length || Pq.length) {
+    h += sec('speed', 'How the pace has changed', 'timer', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Best lap each year</b>' + seg('tk', [['race', 'Fastest race lap'], ['pole', 'Pole lap']], F.length ? 'race' : 'pole') + '</div><div id="tkc"></div>' + collapsible('Lower is faster. Tap a dot for the race.', 'Circuits are re-profiled from time to time, and cars and rules change, so a jump up or down can be a new layout rather than slower cars. Race laps are recorded from 2004; qualifying times are patchy before 2003.') + '</div>');
+    secs.push(['speed', 'Lap times']);
+  }
+  if (W.length) {
+    const gridDist = Array.from({ length: 10 }, (_, i) => i + 1).map(g => ({ label: g === 10 ? '10+' : String(g), value: W.filter(o => g === 10 ? (+o.x.grid >= 10 || o.x.grid === '0') : +o.x.grid === g).length }));
+    h += sec('winners', 'Who wins here', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Most wins</div>' + chart('hbar', { items: byD.slice(0, 10).map(o => ({ label: dlast(o.D), value: o.n, color: tc(o.C), tip: dname(o.D) + ': ' + o.ys.join(', '), href: '#/driver/' + o.D.driverId })) }) + '</div><div class="card"><div class="cardtitle">Wins by team</div>' + chart('donut', { parts: byT.slice(0, 8).map(o => ({ label: o.C.name, value: o.n, color: tc(o.C), href: '#/team/' + o.C.constructorId })).concat(byT.length > 8 ? [{ label: 'Others', value: sum(byT.slice(8).map(o => o.n)), color: 'var(--grey)' }] : []), center: W.length, sub: 'races' }) + '</div></div>' +
+      '<div class="card"><div class="cardtitle">Where the winners started</div>' + chart('vbar', { items: gridDist.map(g => ({ ...g, color: g.label === '1' ? 'var(--red)' : 'var(--grey)', tip: g.value + ' wins from ' + (g.label === '1' ? 'pole' : 'grid ' + g.label) })), h: 190 }) + '<p class="explain">' + Math.round((gridDist[0].value / W.length) * 100) + '% of races here were won from ' + abbr('Pole', 'pole') + '.</p></div>');
+    secs.push(['winners', 'Winners']);
+    h += sec('history', 'Every winner', 'flag', '<div class="card">' + table([
+      { k: 'y', label: 'Year', n: 1, val: o => +o.r.season, fmt: o => '<a href="' + raceHref(o.r) + '">' + o.r.season + '</a>' },
+      { k: 'd', label: 'Winner', cls: 'nm', val: o => o.x.Driver.familyName, fmt: o => sw(tc(o.x.Constructor)) + dlink(o.x.Driver) },
+      { k: 't', label: 'Team', cls: 'nm', val: o => o.x.Constructor.name, fmt: o => esc(o.x.Constructor.name) },
+      { k: 'g', label: abbr('Grid'), n: 1, val: o => +o.x.grid || 99, fmt: o => o.x.grid === '0' ? 'Pit' : o.x.grid },
+      { k: 'fl', label: abbr('Fastest lap'), n: 1, val: o => F.find(f => f.r.season === o.r.season)?.s, fmt: o => { const f = F.find(f => f.r.season === o.r.season); return f ? fmtLap(f.s) : ''; } }
+    ], W, { sort: 'y', dir: -1 }) + '</div>');
+    secs.push(['history', 'Every winner']);
+  }
+  TRACK = { F, Pq, secs };
+  return h;
+}, 'tracks');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!TRACK) return; setChips(TRACK.secs);
+  const draw = m => {
+    const A = m === 'race' ? TRACK.F : TRACK.Pq, best = Math.min(...A.map(o => o.s));
+    $('#tkc').innerHTML = A.length ? chart('line', { series: [{ name: m, color: 'var(--red)', bold: true, pts: A.map(o => [+o.r.season, o.s, o.r.season + ': ' + fmtLap(o.s) + ' by ' + dname(o.x.Driver) + (o.s === best ? ' (record)' : ''), raceHref(o.r)]) }], yFmt: v => fmtLap(v, 1), yW: 54, pad: .08, alt: 'Best lap by year' }) : '<div class="empty">No times recorded.</div>';
+    drawCharts($('#tkc'));
+  };
+  if ($('#tkc')) { draw(TRACK.F.length ? 'race' : 'pole'); onSeg(main, 'tk', draw); }
+};
+
+/* ---------- RECORDS ---------- */
+let REC = null;
+route(/^\/records$/, async () => {
+  if (!CUR) await loadCurrent();
+  REC = null;
+  return '<h1 class="page">Records</h1><p class="sub">Lap records at every circuit, plus the all-time greats. The first visit gathers a few seasons of data at a time; after that it’s stored on your device.</p>' +
+    '<div class="card" id="recload"><b>Gathering records…</b><div class="progress"><i id="recbar"></i></div><div class="small muted" id="recmsg">Starting</div></div><div id="recout"></div>';
+}, 'records');
+ROUTES[ROUTES.length - 1].fn.after = () => buildRecords(Router.token);
+async function buildRecords(tok) {
+  const msg = t => { const m = $('#recmsg'); if (m) m.textContent = t; };
+  const bar = p => { const b = $('#recbar'); if (b) b.style.width = Math.round(p * 100) + '%'; };
+  try {
+    const fy = [], qy = []; for (let y = 2004; y <= CUR; y++) fy.push(y); for (let y = 1994; y <= CUR; y++) qy.push(y);
+    const total = fy.length + qy.length + 2; let done = 0;
+    const step = t => { done++; bar(done / (total + 20)); msg(t); };
+    const fast = [], quali = [];
+    for (const y of fy) { if (stale(tok)) return; fast.push(...await races(y + '/fastest/1/results.json', { single: true })); step('Fastest laps: ' + y); }
+    for (const y of qy) { if (stale(tok)) return; try { quali.push(...await races(y + '/qualifying/1.json', { single: true })); } catch (e) { } step('Pole laps: ' + y); }
+    msg('All-time wins and poles…');
+    const wins = await races('results/1.json', { ttl: 12 * HOUR, onPage: (i, n) => { bar((done + i / n * 10) / (total + 20)); msg('All-time wins: page ' + i + ' of ' + n); } });
+    if (stale(tok)) return;
+    const poles = await races('grid/1/results.json', { ttl: 12 * HOUR, onPage: (i, n) => { bar((done + 10 + i / n * 10) / (total + 20)); msg('All-time poles: page ' + i + ' of ' + n); } });
+    if (stale(tok)) return;
+    bar(1); REC = { fast, quali, wins, poles }; renderRecords();
+  } catch (e) { if (!stale(tok)) $('#recout').innerHTML = errBox(e); }
+}
+function renderRecords() {
+  const { fast, quali, wins, poles } = REC;
+  const circ = {};
+  fast.forEach(r => { const x = r.Results?.[0], s = lapSecs(x?.FastestLap?.Time?.time); if (!s) return; const c = circ[r.Circuit.circuitId] || (circ[r.Circuit.circuitId] = { C: r.Circuit, last: 0 }); c.last = Math.max(c.last, +r.season); if (!c.race || s < c.race.s) c.race = { s, D: x.Driver, Cn: x.Constructor, y: r.season, r }; });
+  quali.forEach(r => { const x = r.QualifyingResults?.[0]; if (!x) return; const s = Math.min(...[x.Q1, x.Q2, x.Q3].map(lapSecs).filter(v => v)); if (!isFinite(s)) return; const c = circ[r.Circuit.circuitId] || (circ[r.Circuit.circuitId] = { C: r.Circuit, last: 0 }); c.last = Math.max(c.last, +r.season); if (!c.pole || s < c.pole.s) c.pole = { s, D: x.Driver, Cn: x.Constructor, y: r.season, r }; });
+  const C = Object.values(circ);
+  const holders = {}; C.forEach(c => ['race', 'pole'].forEach(k => { if (!c[k]) return; const id = c[k].D.driverId; const h = holders[id] || (holders[id] = { D: c[k].D, race: 0, pole: 0 }); h[k]++; }));
+  const H = Object.values(holders).sort(by(h => -(h.race + h.pole))).slice(0, 12);
+  const flc = Object.values(groupBy(fast.filter(r => r.Results?.[0]), r => r.Results[0].Driver.driverId)).map(a => ({ D: a[0].Results[0].Driver, C: a[a.length - 1].Results[0].Constructor, n: a.length })).sort(by(o => -o.n));
+  const leader = (arr) => Object.values(groupBy(arr.filter(r => r.Results?.[0]), r => r.Results[0].Driver.driverId)).map(a => ({ D: a[0].Results[0].Driver, C: a[a.length - 1].Results[0].Constructor, n: a.length, first: a[0].season, last: a[a.length - 1].season })).sort(by(o => -o.n));
+  const WL = leader(wins), PL = leader(poles);
+  const TW = Object.values(groupBy(wins.filter(r => r.Results?.[0]), r => r.Results[0].Constructor.constructorId)).map(a => ({ C: a[0].Results[0].Constructor, n: a.length })).sort(by(o => -o.n));
+  let h = '';
+  h += sec('laprec', 'Lap records by circuit', 'timer', '<div class="card">' + collapsible('The fastest race lap and fastest pole lap at each circuit.', 'Race laps are recorded from 2004 and qualifying times from the mid-1990s, so older records aren’t included. Circuits are re-profiled over the years, so a record may have been set on a different layout. Tap a time for that race.') +
+    '<label class="small"><input type="checkbox" id="reccur" checked> Only circuits raced on since ' + (CUR - 3) + '</label><div id="rectab" style="margin-top:8px"></div></div>' +
+    '<div class="card"><div class="cardtitle">Who holds the most lap records</div>' + chart('hbar', { items: H.map(h => ({ label: dlast(h.D), value: h.race + h.pole, color: 'var(--red)', tip: dname(h.D) + ': ' + h.race + ' race lap, ' + h.pole + ' pole lap records', href: '#/driver/' + h.D.driverId })) }) + '<p class="explain">Race lap records plus pole lap records, across every circuit.</p></div>');
+  h += sec('greats', 'All-time greats', 'trophy', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Most…</b>' + seg('gr', [['w', 'Wins'], ['p', 'Poles'], ['f', 'Fastest laps'], ['t', 'Team wins']], 'w') + '</div><div id="grc"></div><div id="grt"></div></div>');
+  $('#recload').remove(); $('#recout').innerHTML = h;
+  setChips([['laprec', 'Lap records'], ['greats', 'All-time greats']]);
+  const drawTab = () => {
+    const only = $('#reccur').checked; const rows = C.filter(c => !only || c.last >= CUR - 3).sort(by(c => c.C.circuitName));
+    $('#rectab').innerHTML = table([
+      { k: 'nm', label: 'Circuit', cls: 'nm', val: c => c.C.circuitName, fmt: c => '<a href="#/track/' + c.C.circuitId + '">' + esc(mobile() ? c.C.Location.locality : c.C.circuitName) + '</a>' },
+      { k: 'rs', label: abbr('Lap record', 'Race lap'), n: 1, val: c => c.race?.s, fmt: c => c.race ? '<a href="' + raceHref(c.race.r) + '">' + fmtLap(c.race.s) + '</a>' : '—' },
+      { k: 'rd', label: 'Set by', cls: 'nm', val: c => c.race?.D.familyName, fmt: c => c.race ? sw(tc(c.race.Cn)) + esc(dlast(c.race.D)) + ' <span class="muted">' + c.race.y + '</span>' : '' },
+      { k: 'ps', label: abbr('Pole time', 'Pole lap'), n: 1, val: c => c.pole?.s, fmt: c => c.pole ? '<a href="' + raceHref(c.pole.r) + '">' + fmtLap(c.pole.s) + '</a>' : '—' },
+      { k: 'pd', label: 'Set by', cls: 'nm', val: c => c.pole?.D.familyName, fmt: c => c.pole ? sw(tc(c.pole.Cn)) + esc(dlast(c.pole.D)) + ' <span class="muted">' + c.pole.y + '</span>' : '' }
+    ], rows, { sort: 'nm', dir: 1, sticky: !mobile() });
+  };
+  drawTab(); $('#reccur').onchange = drawTab;
+  const drawG = m => {
+    const L = m === 'w' ? WL : m === 'p' ? PL : m === 'f' ? flc : TW;
+    const items = L.slice(0, 15).map(o => m === 't' ? { label: o.C.name, value: o.n, color: tc(o.C), href: '#/team/' + o.C.constructorId, tip: o.C.name + ': ' + o.n + ' wins' } : { label: dlast(o.D), value: o.n, color: tc(o.C), href: '#/driver/' + o.D.driverId, tip: dname(o.D) + ': ' + o.n + (o.first ? ' (' + o.first + '–' + o.last + ')' : '') });
+    $('#grc').innerHTML = chart('hbar', { items }) + (m === 'f' ? '<p class="explain">Fastest laps are counted from 2004, when the data begins.</p>' : m === 'p' ? '<p class="explain">Counted as starting from the front of the grid, which is almost always pole.</p>' : '');
+    $('#grt').innerHTML = table(m === 't' ? [{ k: 'i', label: '#', n: 1, val: o => L.indexOf(o) + 1, fmt: o => L.indexOf(o) + 1 }, { k: 'nm', label: 'Team', cls: 'nm', val: o => o.C.name, fmt: o => sw(tc(o.C)) + clink(o.C) }, { k: 'n', label: 'Wins', n: 1 }] :
+      [{ k: 'i', label: '#', n: 1, val: o => L.indexOf(o) + 1, fmt: o => L.indexOf(o) + 1 }, { k: 'nm', label: 'Driver', cls: 'nm', val: o => o.D.familyName, fmt: o => sw(tc(o.C)) + dlink(o.D) }, { k: 'n', label: m === 'w' ? 'Wins' : m === 'p' ? 'Poles' : 'Fastest laps', n: 1 }].concat(m === 'f' ? [] : [{ k: 'first', label: 'Span', fmt: o => o.first + '–' + o.last }]), L.slice(0, 50), { sort: 'n', dir: -1 });
+    drawCharts($('#grc'));
+  };
+  drawG('w'); onSeg($('#recout'), 'gr', drawG);
+  drawCharts($('#recout'));
+}
+
+/* ---------- GLOSSARY ---------- */
+route(/^\/glossary$/, async (p, q) => {
+  const s = q.get('q') || '';
+  const keys = Object.keys(GLOSS).sort((a, b) => a.localeCompare(b));
+  return '<h1 class="page">Glossary</h1><p class="sub">Every abbreviation and term used on the site. Tap any dotted-underlined word to see its meaning.</p><div class="card"><input type="search" id="gq" placeholder="Search terms" value="' + esc(s) + '"><dl id="gl" style="margin:12px 0 0">' + keys.map(k => '<div class="gterm" data-k="' + esc(fold(k + ' ' + GLOSS[k])) + '" style="padding:9px 0;border-bottom:1px solid var(--line)"><dt style="font-weight:800">' + esc(k) + '</dt><dd style="margin:2px 0 0" class="muted">' + esc(GLOSS[k]) + '</dd></div>').join('') + '</dl></div>';
+}, 'more');
+ROUTES[ROUTES.length - 1].fn.after = () => { const f = () => { const s = fold($('#gq').value.trim()); $$('.gterm').forEach(g => g.style.display = !s || g.dataset.k.includes(s) ? '' : 'none'); }; $('#gq').addEventListener('input', f); f(); };
+
+/* ---------- GUIDE ---------- */
+route(/^\/guide$/, async () => {
+  const q = (t, b) => '<div class="card"><div class="cardtitle">' + t + '</div><div class="small">' + b + '</div></div>';
+  return '<h1 class="page">How it works</h1><p class="sub">Where the numbers come from, how far back they go, and how to get around.</p>' +
+    sec('data', 'Where the data comes from', 'info', q('Two free, community-run sources', '<p><b>Jolpica F1</b> (the successor to the long-running Ergast database) supplies seasons, results, qualifying, standings, lap times and pit stops back to 1950. <b>OpenF1</b> adds tyre strategy for races from 2023 on.</p><p>Your browser asks these services directly; there’s no Pit Wall server in between. Results usually appear within a few hours of a race.</p>') +
+      q('How far back each kind of data goes', '<div class="tscroll"><table class="t"><tbody><tr><td>Results, standings, grid</td><td class="n">1950 on</td></tr><tr><td>Constructors’ championship</td><td class="n">1958 on</td></tr><tr><td>Qualifying times</td><td class="n">patchy before 2003</td></tr><tr><td>Lap-by-lap positions and times</td><td class="n">1996 on</td></tr><tr><td>Fastest lap of each race</td><td class="n">2004 on</td></tr><tr><td>Pit stops</td><td class="n">2011 on</td></tr><tr><td>Sprints</td><td class="n">2021 on</td></tr><tr><td>Tyre stints</td><td class="n">2023 on</td></tr></tbody></table></div>')) +
+    sec('speed', 'Speed and storage', 'bolt', q('Why the first visit to a page can take a moment', '<p>The data services are free and ask visitors to go easy, so Pit Wall spaces out its requests and saves every answer on your device. Past seasons are kept for 30 days and the current season is refreshed every 20 minutes or so. The Records page gathers about 80 pieces the first time, which can take a minute; after that it opens almost instantly.</p><p>You can clear the saved data in <a href="#/settings">Settings</a>.</p>')) +
+    sec('caveats', 'Reading the numbers', 'chart', q('Points across eras', '<p>The points system has changed many times (a win was worth 8, 9, 10 and now 25 points), so compare championship positions, wins and podiums across eras rather than points.</p>') +
+      q('Lap records', '<p>A circuit’s lap record here is the fastest race lap in the data, from 2004 on. Tracks get re-profiled, so a record can belong to an older layout. Pole records use the fastest qualifying lap of whoever took pole.</p>') +
+      q('Poles', '<p>Career pole counts use starting first on the grid, which matches pole in almost every case. Grid penalties can occasionally move the pole sitter back.</p>')) +
+    sec('use', 'Getting around', 'grid', q('Tips', '<ul><li>Tap any chart point or bar for details; many open the race, driver or team.</li><li>Tap a table heading to sort (biggest first, tap again to flip).</li><li>Dotted-underlined words explain themselves when tapped.</li><li>Use the chips under the menu to jump around long pages.</li><li>Settings has dark mode, larger text and vibration.</li></ul>')) +
+    '<div class="card small muted">Pit Wall is an unofficial fan project. It stores only your settings and cached race data, on your device. Nothing personal is collected.</div>';
+}, 'more');
+
+/* ---------- SETTINGS ---------- */
+route(/^\/settings$/, async () => {
+  let n = 0; try { const db = await Cache.open(); if (db) n = await new Promise(r => { const q = db.transaction('c').objectStore('c').count(); q.onsuccess = () => r(q.result); q.onerror = () => r(0); }); } catch (e) { }
+  return '<h1 class="page">Settings</h1><p class="sub">Saved on this device only.</p><div class="card">' +
+    '<div class="settings-row"><div><b>Appearance</b><div class="small muted">System follows your device</div></div>' + seg('th', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], Settings.theme) + '</div>' +
+    '<div class="settings-row"><div><b>Text size</b></div>' + seg('sz', [['normal', 'Normal'], ['large', 'Large']], Settings.size) + '</div>' +
+    '<div class="settings-row"><div><b>Vibration</b><div class="small muted">A light tick when you tap</div></div>' + seg('vb', [['on', 'On'], ['off', 'Off']], Settings.vib ? 'on' : 'off') + '</div>' +
+    '<div class="settings-row"><div><b>Saved race data</b><div class="small muted" id="cachen">' + n + ' items stored</div></div><button class="btn" id="clr">Clear</button></div></div>' +
+    '<p class="small muted">Version ' + BUILD + '</p>';
+}, 'set');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  onSeg(main, 'th', v => Settings.save('theme', v)); onSeg(main, 'sz', v => { Settings.save('size', v); drawCharts(); });
+  onSeg(main, 'vb', v => { Settings.save('vib', v === 'on'); tick(); });
+  $('#clr').onclick = async () => { await Cache.clear(); $('#cachen').textContent = 'Cleared'; };
+};
+
+/* ---------- LIGHTS OUT (hidden) ---------- */
+route(/^\/lights$/, async () => {
+  const best = store.get('bestReact', null);
+  return '<div class="lightsgame"><h1 class="page">Lights out</h1><p class="sub">You found the start line. Wait for the five red lights to go out, then tap as fast as you can.</p><div class="lights"><i></i><i></i><i></i><i></i><i></i></div><button class="pad" id="pad">Tap to get ready</button><div class="res" id="res">&nbsp;</div><div class="small muted" id="best">' + (best ? 'Your best: ' + best + ' ms' : 'No best time yet') + '</div><p class="small muted" style="margin-top:18px">Top drivers react in about 200 ms.</p></div>';
+}, 'home');
+ROUTES[ROUTES.length - 1].fn.after = () => {
+  const L = $$('.lightsgame .lights i'), pad = $('#pad'), res = $('#res'); let state = 'idle', timers = [], t0 = 0;
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  pad.onclick = () => {
+    if (state === 'idle') {
+      state = 'arming'; pad.textContent = 'Wait for it…'; res.innerHTML = '&nbsp;'; L.forEach(l => l.classList.remove('on'));
+      L.forEach((l, i) => timers.push(setTimeout(() => l.classList.add('on'), 700 + i * 900)));
+      timers.push(setTimeout(() => { L.forEach(l => l.classList.remove('on')); t0 = performance.now(); state = 'go'; pad.textContent = 'GO!'; }, 700 + 4 * 900 + 400 + Math.random() * 2600));
+    } else if (state === 'arming') { clear(); L.forEach(l => l.classList.remove('on')); res.textContent = 'Jump start!'; pad.textContent = 'Tap to try again'; state = 'idle'; if (navigator.vibrate && Settings.vib) navigator.vibrate([40, 40, 40]); }
+    else if (state === 'go') {
+      const ms = Math.round(performance.now() - t0); res.textContent = ms + ' ms'; state = 'idle'; pad.textContent = 'Tap to go again';
+      const b = store.get('bestReact', null); if (!b || ms < b) { store.set('bestReact', ms); $('#best').textContent = 'New best: ' + ms + ' ms'; }
+    }
+  };
+};
+
+Settings.apply();
+setupHeader(); setupTips(); setupVersion(); splash();
+addEventListener('hashchange', () => Router.go());
+loadCurrent().catch(() => {}).finally(() => Router.go());
+</script>
+</body>
+</html>

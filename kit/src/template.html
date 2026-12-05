@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pit Wall · Formula One stats, records and history</title>
+<meta name="description" content="An unofficial Formula One stats site: drivers, teams, tracks, lap records, race reports and every season since 1950, with charts.">
+<meta name="theme-color" content="#1B1E24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pit Wall · Formula One stats and records">
+<meta property="og:description" content="Drivers, teams, tracks, lap records and every season since 1950, in charts.">
+<meta property="og:image" content="__SITE__/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="__SITE__/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,__FAVICON__">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>__CSS__</style>
+<script>try{var t=JSON.parse(localStorage.getItem('pw.theme')||'"system"');var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.size=JSON.parse(localStorage.getItem('pw.size')||'"normal"')}catch(e){}</script>
+</head>
+<body>
+<header id="banner"><div class="wrap"><a class="biglogo" href="#/" aria-label="Pit Wall home"></a><div class="tag">Formula One stats, records and history since 1950</div></div></header>
+<nav id="bar" aria-label="Main"><div class="wrap">
+  <a id="barlogo" href="#/" aria-label="Pit Wall home"></a>
+  <div class="tabs-wrap"><div id="tabs">
+    <a href="#/" data-tab="home">Home</a><a href="#/season" data-tab="season">Season</a><a href="#/drivers" data-tab="drivers">Drivers</a><a href="#/teams" data-tab="teams">Teams</a><a href="#/tracks" data-tab="tracks">Tracks</a><a href="#/records" data-tab="records">Records</a><a href="#/guide" data-tab="more">Guide</a><a href="#/settings" data-tab="set">Settings</a>
+  </div><div class="tabs-more" aria-hidden="true">›</div></div>
+</div></nav>
+<div id="chips"><div class="wrap"><button class="chiparrow" data-d="-1" aria-label="Scroll sections left">‹</button><div id="chiplist"></div><button class="chiparrow" data-d="1" aria-label="Scroll sections right">›</button></div></div>
+<main id="main"></main>
+<button id="newver">New version available, tap to refresh</button>
+<script>
+const BUILD='__BUILD__';
+__JS__
+Settings.apply();
+setupHeader(); setupTips(); setupVersion(); splash();
+addEventListener('hashchange', () => Router.go());
+loadCurrent().catch(() => {}).finally(() => Router.go());
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* ===== Tracks, Track, Records, Glossary, Guide, Settings, Lights ===== */
+const AREAS = [[-100, 52, 'N. AMERICA'], [-58, -28, 'S. AMERICA'], [12, 60, 'EUROPE'], [52, 15, 'MIDDLE EAST'], [108, 42, 'ASIA'], [134, -30, 'AUSTRALIA'], [20, -5, 'AFRICA']];
+
+/* ---------- TRACKS ---------- */
+let TRK = null;
+route(/^\/tracks$/, async (p, q, tok) => {
+  if (!CUR) await loadCurrent();
+  const all = (await J('circuits.json', { ttl: 7 * DAYMS })).Circuits || [];
+  if (stale(tok)) return;
+  const cur = new Map(SCHED.map(r => [r.Circuit.circuitId, r]));
+  let h = '<h1 class="page">Tracks</h1><p class="sub">' + all.length + ' circuits have hosted a world championship race. ' + cur.size + ' are on the ' + CUR + ' calendar.</p>';
+  h += sec('map', 'Where they race', 'globe', '<div class="card">' + chart('scatter', { geo: true, xDom: [-170, 180], yDom: [-50, 72], ratio: .46, areas: AREAS, pts: all.map(c => ({ x: +c.Location.long, y: +c.Location.lat, r: cur.has(c.circuitId) ? 6 : 4, bold: cur.has(c.circuitId), color: cur.has(c.circuitId) ? 'var(--red)' : 'var(--cmp)', op: cur.has(c.circuitId) ? 1 : .7, tip: c.circuitName + ', ' + c.Location.country + (cur.has(c.circuitId) ? ' (' + CUR + ' round ' + cur.get(c.circuitId).round + ')' : ''), href: '#/track/' + c.circuitId })) }, 'Map of every circuit') + legend([[CUR + ' calendar', 'var(--red)'], ['Past circuits', 'var(--cmp)']]) + '</div>');
+  h += sec('season', 'On the ' + CUR + ' calendar', 'cal', '<div class="cal">' + SCHED.map(r => { const d = raceDate(r); return '<a href="#/track/' + r.Circuit.circuitId + '"><div class="r">Round ' + r.round + ' · ' + d.getDate() + ' ' + MON[d.getMonth()] + '</div><b>' + esc(r.Circuit.circuitName) + '</b><span>' + esc(r.Circuit.Location.locality) + ', ' + esc(r.Circuit.Location.country) + '</span></a>'; }).join('') + '</div>');
+  h += sec('all', 'Every circuit', 'track', '<div class="card"><input type="search" id="csearch" placeholder="Filter by name or country" autocomplete="off" style="margin-bottom:8px"><div id="ctab"></div></div>');
+  TRK = all;
+  return h;
+}, 'tracks');
+ROUTES[ROUTES.length - 1].fn.after = () => {
+  setChips([['map', 'Map'], ['season', 'This season'], ['all', 'Every circuit']]);
+  const draw = s => { $('#ctab').innerHTML = table([{ k: 'nm', label: 'Circuit', cls: 'nm', val: c => c.circuitName, fmt: c => '<a href="#/track/' + c.circuitId + '">' + esc(c.circuitName) + '</a>' }, { k: 'loc', label: 'Place', cls: 'nm', val: c => c.Location.locality, fmt: c => esc(c.Location.locality) }, { k: 'cty', label: 'Country', val: c => c.Location.country, fmt: c => esc(c.Location.country) }], TRK.filter(c => !s || fold(c.circuitName + ' ' + c.Location.country + ' ' + c.Location.locality).includes(s)), { sort: 'nm', dir: 1 }); };
+  draw(''); $('#csearch').addEventListener('input', e => draw(fold(e.target.value.trim())));
+};
+
+/* ---------- TRACK ---------- */
+let TRACK = null;
+route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
+  if (!CUR) await loadCurrent();
+  const [info, held, wins, fast, pq] = await Promise.all([J('circuits/' + id + '.json', { single: true }), races('circuits/' + id + '/races.json'), races('circuits/' + id + '/results/1.json'), races('circuits/' + id + '/fastest/1/results.json').catch(() => []), races('circuits/' + id + '/qualifying/1.json').catch(() => [])]);
+  if (stale(tok)) return;
+  const C = info.Circuits?.[0]; if (!C) return '<h1 class="page">Track not found</h1>';
+  const H = held.sort(by(r => +r.season)), W = wins.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season));
+  const F = fast.map(r => ({ r, x: r.Results[0], s: lapSecs(r.Results[0]?.FastestLap?.Time?.time) })).filter(o => o.s).sort(by(o => +o.r.season));
+  const Pq = pq.map(r => { const x = r.QualifyingResults?.[0]; const s = x ? Math.min(...[x.Q1, x.Q2, x.Q3].map(lapSecs).filter(v => v)) : null; return { r, x, s: isFinite(s) ? s : null }; }).filter(o => o.s).sort(by(o => +o.r.season));
+  const recR = F.slice().sort(by(o => o.s))[0], recP = Pq.slice().sort(by(o => o.s))[0];
+  const byD = Object.values(groupBy(W, o => o.x.Driver.driverId)).map(a => ({ D: a[0].x.Driver, C: a[a.length - 1].x.Constructor, n: a.length, ys: a.map(o => o.r.season) })).sort(by(o => -o.n));
+  const byT = Object.values(groupBy(W, o => o.x.Constructor.constructorId)).map(a => ({ C: a[0].x.Constructor, n: a.length })).sort(by(o => -o.n));
+  const nextHere = SCHED.find(r => r.Circuit.circuitId === id && raceDate(r).getTime() > Date.now());
+  let h = '<h1 class="page">' + esc(C.circuitName) + '</h1><p class="sub">' + esc(C.Location.locality) + ', ' + esc(C.Location.country) + (H.length ? ' · ' + H.length + ' world championship race' + (H.length > 1 ? 's' : '') + ', ' + H[0].season + (H.length > 1 ? '–' + H[H.length - 1].season : '') : '') + '</p>';
+  if (nextHere) h += countdownBlock(nextHere);
+  h += '<div class="grid g4">' + tile('Races held', H.length, H.length ? 'first in ' + H[0].season : '') +
+    tile(abbr('Lap record', 'Race lap record'), recR ? fmtLap(recR.s) : '—', recR ? esc(dname(recR.x.Driver)) + ', ' + recR.r.season : 'no lap data (pre-2004)', F.length > 1 ? sparkSVG(F.map(o => -o.s)) : '') +
+    tile(abbr('Pole time', 'Fastest pole'), recP ? fmtLap(recP.s) : '—', recP ? esc(dname(recP.x.Driver)) + ', ' + recP.r.season : 'no qualifying times', Pq.length > 1 ? sparkSVG(Pq.map(o => -o.s), 'var(--grey)') : '') +
+    tile('Most wins', byD[0] ? byD[0].n : 0, byD[0] ? esc(dname(byD[0].D)) : '') + '</div>';
+  const secs = [];
+  if (F.length || Pq.length) {
+    h += sec('speed', 'How the pace has changed', 'timer', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Best lap each year</b>' + seg('tk', [['race', 'Fastest race lap'], ['pole', 'Pole lap']], F.length ? 'race' : 'pole') + '</div><div id="tkc"></div>' + collapsible('Lower is faster. Tap a dot for the race.', 'Circuits are re-profiled from time to time, and cars and rules change, so a jump up or down can be a new layout rather than slower cars. Race laps are recorded from 2004; qualifying times are patchy before 2003.') + '</div>');
+    secs.push(['speed', 'Lap times']);
+  }
+  if (W.length) {
+    const gridDist = Array.from({ length: 10 }, (_, i) => i + 1).map(g => ({ label: g === 10 ? '10+' : String(g), value: W.filter(o => g === 10 ? (+o.x.grid >= 10 || o.x.grid === '0') : +o.x.grid === g).length }));
+    h += sec('winners', 'Who wins here', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Most wins</div>' + chart('hbar', { items: byD.slice(0, 10).map(o => ({ label: dlast(o.D), value: o.n, color: tc(o.C), tip: dname(o.D) + ': ' + o.ys.join(', '), href: '#/driver/' + o.D.driverId })) }) + '</div><div class="card"><div class="cardtitle">Wins by team</div>' + chart('donut', { parts: byT.slice(0, 8).map(o => ({ label: o.C.name, value: o.n, color: tc(o.C), href: '#/team/' + o.C.constructorId })).concat(byT.length > 8 ? [{ label: 'Others', value: sum(byT.slice(8).map(o => o.n)), color: 'var(--grey)' }] : []), center: W.length, sub: 'races' }) + '</div></div>' +
+      '<div class="card"><div class="cardtitle">Where the winners started</div>' + chart('vbar', { items: gridDist.map(g => ({ ...g, color: g.label === '1' ? 'var(--red)' : 'var(--grey)', tip: g.value + ' wins from ' + (g.label === '1' ? 'pole' : 'grid ' + g.label) })), h: 190 }) + '<p class="explain">' + Math.round((gridDist[0].value / W.length) * 100) + '% of races here were won from ' + abbr('Pole', 'pole') + '.</p></div>');
+    secs.push(['winners', 'Winners']);
+    h += sec('history', 'Every winner', 'flag', '<div class="card">' + table([
+      { k: 'y', label: 'Year', n: 1, val: o => +o.r.season, fmt: o => '<a href="' + raceHref(o.r) + '">' + o.r.season + '</a>' },
+      { k: 'd', label: 'Winner', cls: 'nm', val: o => o.x.Driver.familyName, fmt: o => sw(tc(o.x.Constructor)) + dlink(o.x.Driver) },
+      { k: 't', label: 'Team', cls: 'nm', val: o => o.x.Constructor.name, fmt: o => esc(o.x.Constructor.name) },
+      { k: 'g', label: abbr('Grid'), n: 1, val: o => +o.x.grid || 99, fmt: o => o.x.grid === '0' ? 'Pit' : o.x.grid },
+      { k: 'fl', label: abbr('Fastest lap'), n: 1, val: o => F.find(f => f.r.season === o.r.season)?.s, fmt: o => { const f = F.find(f => f.r.season === o.r.season); return f ? fmtLap(f.s) : ''; } }
+    ], W, { sort: 'y', dir: -1 }) + '</div>');
+    secs.push(['history', 'Every winner']);
+  }
+  TRACK = { F, Pq, secs };
+  return h;
+}, 'tracks');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!TRACK) return; setChips(TRACK.secs);
+  const draw = m => {
+    const A = m === 'race' ? TRACK.F : TRACK.Pq, best = Math.min(...A.map(o => o.s));
+    $('#tkc').innerHTML = A.length ? chart('line', { series: [{ name: m, color: 'var(--red)', bold: true, pts: A.map(o => [+o.r.season, o.s, o.r.season + ': ' + fmtLap(o.s) + ' by ' + dname(o.x.Driver) + (o.s === best ? ' (record)' : ''), raceHref(o.r)]) }], yFmt: v => fmtLap(v, 1), yW: 54, pad: .08, alt: 'Best lap by year' }) : '<div class="empty">No times recorded.</div>';
+    drawCharts($('#tkc'));
+  };
+  if ($('#tkc')) { draw(TRACK.F.length ? 'race' : 'pole'); onSeg(main, 'tk', draw); }
+};
+
+/* ---------- RECORDS ---------- */
+let REC = null;
+route(/^\/records$/, async () => {
+  if (!CUR) await loadCurrent();
+  REC = null;
+  return '<h1 class="page">Records</h1><p class="sub">Lap records at every circuit, plus the all-time greats. The first visit gathers a few seasons of data at a time; after that it’s stored on your device.</p>' +
+    '<div class="card" id="recload"><b>Gathering records…</b><div class="progress"><i id="recbar"></i></div><div class="small muted" id="recmsg">Starting</div></div><div id="recout"></div>';
+}, 'records');
+ROUTES[ROUTES.length - 1].fn.after = () => buildRecords(Router.token);
+async function buildRecords(tok) {
+  const msg = t => { const m = $('#recmsg'); if (m) m.textContent = t; };
+  const bar = p => { const b = $('#recbar'); if (b) b.style.width = Math.round(p * 100) + '%'; };
+  try {
+    const fy = [], qy = []; for (let y = 2004; y <= CUR; y++) fy.push(y); for (let y = 1994; y <= CUR; y++) qy.push(y);
+    const total = fy.length + qy.length + 2; let done = 0;
+    const step = t => { done++; bar(done / (total + 20)); msg(t); };
+    const fast = [], quali = [];
+    for (const y of fy) { if (stale(tok)) return; fast.push(...await races(y + '/fastest/1/results.json', { single: true })); step('Fastest laps: ' + y); }
+    for (const y of qy) { if (stale(tok)) return; try { quali.push(...await races(y + '/qualifying/1.json', { single: true })); } catch (e) { } step('Pole laps: ' + y); }
+    msg('All-time wins and poles…');
+    const wins = await races('results/1.json', { ttl: 12 * HOUR, onPage: (i, n) => { bar((done + i / n * 10) / (total + 20)); msg('All-time wins: page ' + i + ' of ' + n); } });
+    if (stale(tok)) return;
+    const poles = await races('grid/1/results.json', { ttl: 12 * HOUR, onPage: (i, n) => { bar((done + 10 + i / n * 10) / (total + 20)); msg('All-time poles: page ' + i + ' of ' + n); } });
+    if (stale(tok)) return;
+    bar(1); REC = { fast, quali, wins, poles }; renderRecords();
+  } catch (e) { if (!stale(tok)) $('#recout').innerHTML = errBox(e); }
+}
+function renderRecords() {
+  const { fast, quali, wins, poles } = REC;
+  const circ = {};
+  fast.forEach(r => { const x = r.Results?.[0], s = lapSecs(x?.FastestLap?.Time?.time); if (!s) return; const c = circ[r.Circuit.circuitId] || (circ[r.Circuit.circuitId] = { C: r.Circuit, last: 0 }); c.last = Math.max(c.last, +r.season); if (!c.race || s < c.race.s) c.race = { s, D: x.Driver, Cn: x.Constructor, y: r.season, r }; });
+  quali.forEach(r => { const x = r.QualifyingResults?.[0]; if (!x) return; const s = Math.min(...[x.Q1, x.Q2, x.Q3].map(lapSecs).filter(v => v)); if (!isFinite(s)) return; const c = circ[r.Circuit.circuitId] || (circ[r.Circuit.circuitId] = { C: r.Circuit, last: 0 }); c.last = Math.max(c.last, +r.season); if (!c.pole || s < c.pole.s) c.pole = { s, D: x.Driver, Cn: x.Constructor, y: r.season, r }; });
+  const C = Object.values(circ);
+  const holders = {}; C.forEach(c => ['race', 'pole'].forEach(k => { if (!c[k]) return; const id = c[k].D.driverId; const h = holders[id] || (holders[id] = { D: c[k].D, race: 0, pole: 0 }); h[k]++; }));
+  const H = Object.values(holders).sort(by(h => -(h.race + h.pole))).slice(0, 12);
+  const flc = Object.values(groupBy(fast.filter(r => r.Results?.[0]), r => r.Results[0].Driver.driverId)).map(a => ({ D: a[0].Results[0].Driver, C: a[a.length - 1].Results[0].Constructor, n: a.length })).sort(by(o => -o.n));
+  const leader = (arr) => Object.values(groupBy(arr.filter(r => r.Results?.[0]), r => r.Results[0].Driver.driverId)).map(a => ({ D: a[0].Results[0].Driver, C: a[a.length - 1].Results[0].Constructor, n: a.length, first: a[0].season, last: a[a.length - 1].season })).sort(by(o => -o.n));
+  const WL = leader(wins), PL = leader(poles);
+  const TW = Object.values(groupBy(wins.filter(r => r.Results?.[0]), r => r.Results[0].Constructor.constructorId)).map(a => ({ C: a[0].Results[0].Constructor, n: a.length })).sort(by(o => -o.n));
+  let h = '';
+  h += sec('laprec', 'Lap records by circuit', 'timer', '<div class="card">' + collapsible('The fastest race lap and fastest pole lap at each circuit.', 'Race laps are recorded from 2004 and qualifying times from the mid-1990s, so older records aren’t included. Circuits are re-profiled over the years, so a record may have been set on a different layout. Tap a time for that race.') +
+    '<label class="small"><input type="checkbox" id="reccur" checked> Only circuits raced on since ' + (CUR - 3) + '</label><div id="rectab" style="margin-top:8px"></div></div>' +
+    '<div class="card"><div class="cardtitle">Who holds the most lap records</div>' + chart('hbar', { items: H.map(h => ({ label: dlast(h.D), value: h.race + h.pole, color: 'var(--red)', tip: dname(h.D) + ': ' + h.race + ' race lap, ' + h.pole + ' pole lap records', href: '#/driver/' + h.D.driverId })) }) + '<p class="explain">Race lap records plus pole lap records, across every circuit.</p></div>');
+  h += sec('greats', 'All-time greats', 'trophy', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Most…</b>' + seg('gr', [['w', 'Wins'], ['p', 'Poles'], ['f', 'Fastest laps'], ['t', 'Team wins']], 'w') + '</div><div id="grc"></div><div id="grt"></div></div>');
+  $('#recload').remove(); $('#recout').innerHTML = h;
+  setChips([['laprec', 'Lap records'], ['greats', 'All-time greats']]);
+  const drawTab = () => {
+    const only = $('#reccur').checked; const rows = C.filter(c => !only || c.last >= CUR - 3).sort(by(c => c.C.circuitName));
+    $('#rectab').innerHTML = table([
+      { k: 'nm', label: 'Circuit', cls: 'nm', val: c => c.C.circuitName, fmt: c => '<a href="#/track/' + c.C.circuitId + '">' + esc(mobile() ? c.C.Location.locality : c.C.circuitName) + '</a>' },
+      { k: 'rs', label: abbr('Lap record', 'Race lap'), n: 1, val: c => c.race?.s, fmt: c => c.race ? '<a href="' + raceHref(c.race.r) + '">' + fmtLap(c.race.s) + '</a>' : '—' },
+      { k: 'rd', label: 'Set by', cls: 'nm', val: c => c.race?.D.familyName, fmt: c => c.race ? sw(tc(c.race.Cn)) + esc(dlast(c.race.D)) + ' <span class="muted">' + c.race.y + '</span>' : '' },
+      { k: 'ps', label: abbr('Pole time', 'Pole lap'), n: 1, val: c => c.pole?.s, fmt: c => c.pole ? '<a href="' + raceHref(c.pole.r) + '">' + fmtLap(c.pole.s) + '</a>' : '—' },
+      { k: 'pd', label: 'Set by', cls: 'nm', val: c => c.pole?.D.familyName, fmt: c => c.pole ? sw(tc(c.pole.Cn)) + esc(dlast(c.pole.D)) + ' <span class="muted">' + c.pole.y + '</span>' : '' }
+    ], rows, { sort: 'nm', dir: 1, sticky: !mobile() });
+  };
+  drawTab(); $('#reccur').onchange = drawTab;
+  const drawG = m => {
+    const L = m === 'w' ? WL : m === 'p' ? PL : m === 'f' ? flc : TW;
+    const items = L.slice(0, 15).map(o => m === 't' ? { label: o.C.name, value: o.n, color: tc(o.C), href: '#/team/' + o.C.constructorId, tip: o.C.name + ': ' + o.n + ' wins' } : { label: dlast(o.D), value: o.n, color: tc(o.C), href: '#/driver/' + o.D.driverId, tip: dname(o.D) + ': ' + o.n + (o.first ? ' (' + o.first + '–' + o.last + ')' : '') });
+    $('#grc').innerHTML = chart('hbar', { items }) + (m === 'f' ? '<p class="explain">Fastest laps are counted from 2004, when the data begins.</p>' : m === 'p' ? '<p class="explain">Counted as starting from the front of the grid, which is almost always pole.</p>' : '');
+    $('#grt').innerHTML = table(m === 't' ? [{ k: 'i', label: '#', n: 1, val: o => L.indexOf(o) + 1, fmt: o => L.indexOf(o) + 1 }, { k: 'nm', label: 'Team', cls: 'nm', val: o => o.C.name, fmt: o => sw(tc(o.C)) + clink(o.C) }, { k: 'n', label: 'Wins', n: 1 }] :
+      [{ k: 'i', label: '#', n: 1, val: o => L.indexOf(o) + 1, fmt: o => L.indexOf(o) + 1 }, { k: 'nm', label: 'Driver', cls: 'nm', val: o => o.D.familyName, fmt: o => sw(tc(o.C)) + dlink(o.D) }, { k: 'n', label: m === 'w' ? 'Wins' : m === 'p' ? 'Poles' : 'Fastest laps', n: 1 }].concat(m === 'f' ? [] : [{ k: 'first', label: 'Span', fmt: o => o.first + '–' + o.last }]), L.slice(0, 50), { sort: 'n', dir: -1 });
+    drawCharts($('#grc'));
+  };
+  drawG('w'); onSeg($('#recout'), 'gr', drawG);
+  drawCharts($('#recout'));
+}
+
+/* ---------- GLOSSARY ---------- */
+route(/^\/glossary$/, async (p, q) => {
+  const s = q.get('q') || '';
+  const keys = Object.keys(GLOSS).sort((a, b) => a.localeCompare(b));
+  return '<h1 class="page">Glossary</h1><p class="sub">Every abbreviation and term used on the site. Tap any dotted-underlined word to see its meaning.</p><div class="card"><input type="search" id="gq" placeholder="Search terms" value="' + esc(s) + '"><dl id="gl" style="margin:12px 0 0">' + keys.map(k => '<div class="gterm" data-k="' + esc(fold(k + ' ' + GLOSS[k])) + '" style="padding:9px 0;border-bottom:1px solid var(--line)"><dt style="font-weight:800">' + esc(k) + '</dt><dd style="margin:2px 0 0" class="muted">' + esc(GLOSS[k]) + '</dd></div>').join('') + '</dl></div>';
+}, 'more');
+ROUTES[ROUTES.length - 1].fn.after = () => { const f = () => { const s = fold($('#gq').value.trim()); $$('.gterm').forEach(g => g.style.display = !s || g.dataset.k.includes(s) ? '' : 'none'); }; $('#gq').addEventListener('input', f); f(); };
+
+/* ---------- GUIDE ---------- */
+route(/^\/guide$/, async () => {
+  const q = (t, b) => '<div class="card"><div class="cardtitle">' + t + '</div><div class="small">' + b + '</div></div>';
+  return '<h1 class="page">How it works</h1><p class="sub">Where the numbers come from, how far back they go, and how to get around.</p>' +
+    sec('data', 'Where the data comes from', 'info', q('Two free, community-run sources', '<p><b>Jolpica F1</b> (the successor to the long-running Ergast database) supplies seasons, results, qualifying, standings, lap times and pit stops back to 1950. <b>OpenF1</b> adds tyre strategy for races from 2023 on.</p><p>Your browser asks these services directly; there’s no Pit Wall server in between. Results usually appear within a few hours of a race.</p>') +
+      q('How far back each kind of data goes', '<div class="tscroll"><table class="t"><tbody><tr><td>Results, standings, grid</td><td class="n">1950 on</td></tr><tr><td>Constructors’ championship</td><td class="n">1958 on</td></tr><tr><td>Qualifying times</td><td class="n">patchy before 2003</td></tr><tr><td>Lap-by-lap positions and times</td><td class="n">1996 on</td></tr><tr><td>Fastest lap of each race</td><td class="n">2004 on</td></tr><tr><td>Pit stops</td><td class="n">2011 on</td></tr><tr><td>Sprints</td><td class="n">2021 on</td></tr><tr><td>Tyre stints</td><td class="n">2023 on</td></tr></tbody></table></div>')) +
+    sec('speed', 'Speed and storage', 'bolt', q('Why the first visit to a page can take a moment', '<p>The data services are free and ask visitors to go easy, so Pit Wall spaces out its requests and saves every answer on your device. Past seasons are kept for 30 days and the current season is refreshed every 20 minutes or so. The Records page gathers about 80 pieces the first time, which can take a minute; after that it opens almost instantly.</p><p>You can clear the saved data in <a href="#/settings">Settings</a>.</p>')) +
+    sec('caveats', 'Reading the numbers', 'chart', q('Points across eras', '<p>The points system has changed many times (a win was worth 8, 9, 10 and now 25 points), so compare championship positions, wins and podiums across eras rather than points.</p>') +
+      q('Lap records', '<p>A circuit’s lap record here is the fastest race lap in the data, from 2004 on. Tracks get re-profiled, so a record can belong to an older layout. Pole records use the fastest qualifying lap of whoever took pole.</p>') +
+      q('Poles', '<p>Career pole counts use starting first on the grid, which matches pole in almost every case. Grid penalties can occasionally move the pole sitter back.</p>')) +
+    sec('use', 'Getting around', 'grid', q('Tips', '<ul><li>Tap any chart point or bar for details; many open the race, driver or team.</li><li>Tap a table heading to sort (biggest first, tap again to flip).</li><li>Dotted-underlined words explain themselves when tapped.</li><li>Use the chips under the menu to jump around long pages.</li><li>Settings has dark mode, larger text and vibration.</li></ul>')) +
+    '<div class="card small muted">Pit Wall is an unofficial fan project. It stores only your settings and cached race data, on your device. Nothing personal is collected.</div>';
+}, 'more');
+
+/* ---------- SETTINGS ---------- */
+route(/^\/settings$/, async () => {
+  let n = 0; try { const db = await Cache.open(); if (db) n = await new Promise(r => { const q = db.transaction('c').objectStore('c').count(); q.onsuccess = () => r(q.result); q.onerror = () => r(0); }); } catch (e) { }
+  return '<h1 class="page">Settings</h1><p class="sub">Saved on this device only.</p><div class="card">' +
+    '<div class="settings-row"><div><b>Appearance</b><div class="small muted">System follows your device</div></div>' + seg('th', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], Settings.theme) + '</div>' +
+    '<div class="settings-row"><div><b>Text size</b></div>' + seg('sz', [['normal', 'Normal'], ['large', 'Large']], Settings.size) + '</div>' +
+    '<div class="settings-row"><div><b>Vibration</b><div class="small muted">A light tick when you tap</div></div>' + seg('vb', [['on', 'On'], ['off', 'Off']], Settings.vib ? 'on' : 'off') + '</div>' +
+    '<div class="settings-row"><div><b>Saved race data</b><div class="small muted" id="cachen">' + n + ' items stored</div></div><button class="btn" id="clr">Clear</button></div></div>' +
+    '<p class="small muted">Version ' + BUILD + '</p>';
+}, 'set');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  onSeg(main, 'th', v => Settings.save('theme', v)); onSeg(main, 'sz', v => { Settings.save('size', v); drawCharts(); });
+  onSeg(main, 'vb', v => { Settings.save('vib', v === 'on'); tick(); });
+  $('#clr').onclick = async () => { await Cache.clear(); $('#cachen').textContent = 'Cleared'; };
+};
+
+/* ---------- LIGHTS OUT (hidden) ---------- */
+route(/^\/lights$/, async () => {
+  const best = store.get('bestReact', null);
+  return '<div class="lightsgame"><h1 class="page">Lights out</h1><p class="sub">You found the start line. Wait for the five red lights to go out, then tap as fast as you can.</p><div class="lights"><i></i><i></i><i></i><i></i><i></i></div><button class="pad" id="pad">Tap to get ready</button><div class="res" id="res">&nbsp;</div><div class="small muted" id="best">' + (best ? 'Your best: ' + best + ' ms' : 'No best time yet') + '</div><p class="small muted" style="margin-top:18px">Top drivers react in about 200 ms.</p></div>';
+}, 'home');
+ROUTES[ROUTES.length - 1].fn.after = () => {
+  const L = $$('.lightsgame .lights i'), pad = $('#pad'), res = $('#res'); let state = 'idle', timers = [], t0 = 0;
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  pad.onclick = () => {
+    if (state === 'idle') {
+      state = 'arming'; pad.textContent = 'Wait for it…'; res.innerHTML = '&nbsp;'; L.forEach(l => l.classList.remove('on'));
+      L.forEach((l, i) => timers.push(setTimeout(() => l.classList.add('on'), 700 + i * 900)));
+      timers.push(setTimeout(() => { L.forEach(l => l.classList.remove('on')); t0 = performance.now(); state = 'go'; pad.textContent = 'GO!'; }, 700 + 4 * 900 + 400 + Math.random() * 2600));
+    } else if (state === 'arming') { clear(); L.forEach(l => l.classList.remove('on')); res.textContent = 'Jump start!'; pad.textContent = 'Tap to try again'; state = 'idle'; if (navigator.vibrate && Settings.vib) navigator.vibrate([40, 40, 40]); }
+    else if (state === 'go') {
+      const ms = Math.round(performance.now() - t0); res.textContent = ms + ' ms'; state = 'idle'; pad.textContent = 'Tap to go again';
+      const b = store.get('bestReact', null); if (!b || ms < b) { store.set('bestReact', ms); $('#best').textContent = 'New best: ' + ms + ' ms'; }
+    }
+  };
+};
