@@ -6,8 +6,8 @@ Unofficial Formula One stats site for f1.kvpv.com.au (Cloudflare Pages).
 
     node build.mjs --site https://f1.kvpv.com.au
 
-Writes `../dist/`: `index.html` (single self-contained page), `version.json`, `_headers`, `og.png`, `apple-touch-icon.png`.
-Upload the contents of `dist` to Cloudflare Pages. A new build changes `version.json`, which shows visitors the "New version available" notice.
+Writes `../public/`: `index.html` (single self-contained page), `version.json`, `_headers`, `og.png`, `apple-touch-icon.png`.
+Upload the contents of `public` to Cloudflare Pages. A new build changes `version.json`, which shows visitors the "New version available" notice.
 
 ## Source (`src/`)
 
@@ -27,7 +27,7 @@ Upload the contents of `dist` to Cloudflare Pages. A new build changes `version.
 
 ## Testing
 
-`test/run.mjs` serves `dist` and answers every API call from `test/mock.mjs` (synthetic data, not real results), then screenshots each page at 390px and 1280px and reports overflow and console errors:
+`test/run.mjs` serves `public` and answers every API call from `test/mock.mjs` (synthetic data, not real results), then screenshots each page at 390px and 1280px and reports overflow and console errors:
 
     cd test && node run.mjs                      # all pages, 390 + 1280
     DARK=1 node run.mjs "/,/race/2025/5" 390     # dark mode, chosen pages

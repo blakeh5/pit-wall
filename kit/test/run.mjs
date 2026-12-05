@@ -1,7 +1,7 @@
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 import { jolpica, openf1 } from './mock.mjs';
 const require = createRequire(import.meta.url); const { chromium } = require('/opt/npm-tools/node_modules/playwright');
-const dist = path.resolve('../../dist'), shots = path.resolve('../../shots'); fs.mkdirSync(shots, { recursive: true });
+const dist = path.resolve('../../public'), shots = path.resolve('../../shots'); fs.mkdirSync(shots, { recursive: true });
 const srv = http.createServer((q, s) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0]) === '/' ? 'index.html' : decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': f.endsWith('.html') ? 'text/html' : f.endsWith('.json') ? 'application/json' : 'image/png' }); s.end(fs.readFileSync(f)); }).listen(8765);
 const pages = (process.argv[2] || '/,/season,/season/2024,/race/2026/12,/race/2025/5,/drivers,/driver/norris,/teams,/team/mclaren,/tracks,/track/monza,/records,/glossary,/guide,/settings,/lights,/race/2026/24,/season/1965').split(',');
 const widths = (process.argv[3] || '390,1280').split(',').map(Number);
