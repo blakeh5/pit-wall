@@ -22,10 +22,35 @@ ROUTES[ROUTES.length - 1].fn.after = () => {
 };
 
 /* ---------- TRACK ---------- */
-let TRACK = null;
+let TRACK = null, MAPS = null;
+async function trackMaps() {
+  if (MAPS) return MAPS;
+  try { const r = await fetch('tracks.json?v=' + BUILD); MAPS = r.ok ? await r.json() : {}; } catch (e) { MAPS = {}; }
+  return MAPS;
+}
+function mapFor(C) {
+  const M = MAPS || {}; if (M[C.circuitId]) return M[C.circuitId];
+  const loc = fold(C.Location.locality); return Object.values(M).find(t => fold(t.loc || '') === loc) || null;
+}
+function mapSection(C) {
+  const t = mapFor(C); if (!t) return '';
+  const named = t.corners.filter(c => c.name);
+  let h = '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>' + (t.corners.length ? t.corners.filter(c => !/[A-Z]$/.test(c.n)).length + ' corners' : 'Layout') + ' \u00b7 ' + (t.len / 1000).toFixed(3) + ' km</b>' + (named.length ? seg('tmn', [['on', 'Names'], ['off', 'Numbers only']], 'on') : '') + '</div><div id="tmapc">' + chart('trackmap', { track: t }, 'Map of ' + C.circuitName + ' with corner numbers') + '</div>' +
+    '<p class="explain">' + (t.corners.length ? 'Tap a number for the corner\u2019s name and how far it is from the start line. Red line: start and finish; arrow: race direction.' : 'Official corner numbers haven\u2019t been published for this layout yet.') + ' Layout as raced at the ' + esc(t.src) + '; older races here may have used a different layout.</p>';
+  if (named.length) {
+    const runs = []; t.corners.forEach(c => { const l = runs[runs.length - 1]; if (c.name && l && l.name === c.name && l.last === t.corners.indexOf(c) - 1) { l.to = c.n; l.last++; } else if (c.name) runs.push({ name: c.name, aka: c.aka, from: c.n, to: c.n, d: c.d, last: t.corners.indexOf(c) }); });
+    h += subh('Named corners', 'flag') + table([
+      { k: 'from', label: 'Turn', n: 1, val: r => parseInt(r.from), fmt: r => r.from === r.to ? esc(r.from) : esc(r.from) + '\u2013' + esc(r.to) },
+      { k: 'name', label: 'Name', cls: 'wrapcell', fmt: r => '<b>' + esc(r.name) + '</b>' + (r.aka ? ' <span class="muted">(' + esc(r.aka) + ')</span>' : '') },
+      { k: 'd', label: 'From the line', n: 1, fmt: r => r.d.toLocaleString() + ' m' }], runs, { sort: 'from', dir: 1 });
+  }
+  h += '<p class="small muted" style="margin-top:8px">Layout and official corner numbers: F1 timing data via TracingInsights. Corner names: track-atlas, from OpenStreetMap contributors (ODbL) and Lovely Sim Racing (CC BY-NC-SA 4.0).</p></div>';
+  return sec('map', 'Track map', 'track', h);
+}
+
 route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   if (!CUR) await loadCurrent();
-  const [info, held, wins, fast, pq] = await Promise.all([J('circuits/' + id + '.json', { single: true }), races('circuits/' + id + '/races.json'), races('circuits/' + id + '/results/1.json'), races('circuits/' + id + '/fastest/1/results.json').catch(() => []), races('circuits/' + id + '/qualifying/1.json').catch(() => [])]);
+  const [, info, held, wins, fast, pq] = await Promise.all([trackMaps(), J('circuits/' + id + '.json', { single: true }), races('circuits/' + id + '/races.json'), races('circuits/' + id + '/results/1.json'), races('circuits/' + id + '/fastest/1/results.json').catch(() => []), races('circuits/' + id + '/qualifying/1.json').catch(() => [])]);
   if (stale(tok)) return;
   const C = info.Circuits?.[0]; if (!C) return '<h1 class="page">Track not found</h1>';
   const H = held.sort(by(r => +r.season)), W = wins.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season));
@@ -42,6 +67,7 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
     tile(abbr('Pole time', 'Fastest pole'), recP ? fmtLap(recP.s) : '—', recP ? esc(dname(recP.x.Driver)) + ', ' + recP.r.season : 'no qualifying times', Pq.length > 1 ? sparkSVG(Pq.map(o => -o.s), 'var(--grey)') : '') +
     tile('Most wins', byD[0] ? byD[0].n : 0, byD[0] ? esc(dname(byD[0].D)) : '') + '</div>';
   const secs = [];
+  const ms = mapSection(C); if (ms) { h += ms; secs.push(['map', 'Track map']); }
   if (F.length || Pq.length) {
     h += sec('speed', 'How the pace has changed', 'timer', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Best lap each year</b>' + seg('tk', [['race', 'Fastest race lap'], ['pole', 'Pole lap']], F.length ? 'race' : 'pole') + '</div><div id="tkc"></div>' + collapsible('Lower is faster. Tap a dot for the race.', 'Circuits are re-profiled from time to time, and cars and rules change, so a jump up or down can be a new layout rather than slower cars. Race laps are recorded from 2004; qualifying times are patchy before 2003.') + '</div>');
     secs.push(['speed', 'Lap times']);
@@ -60,11 +86,12 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
     ], W, { sort: 'y', dir: -1 }) + '</div>');
     secs.push(['history', 'Every winner']);
   }
-  TRACK = { F, Pq, secs };
+  TRACK = { F, Pq, secs, C };
   return h;
 }, 'tracks');
 ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!TRACK) return; setChips(TRACK.secs);
+  if ($('#tmapc')) onSeg(main, 'tmn', v => { const t = mapFor(TRACK.C); $('#tmapc').innerHTML = chart('trackmap', { track: t, names: v === 'on' }); drawCharts($('#tmapc')); });
   const draw = m => {
     const A = m === 'race' ? TRACK.F : TRACK.Pq, best = Math.min(...A.map(o => o.s));
     $('#tkc').innerHTML = A.length ? chart('line', { series: [{ name: m, color: 'var(--red)', bold: true, pts: A.map(o => [+o.r.season, o.s, o.r.season + ': ' + fmtLap(o.s) + ' by ' + dname(o.x.Driver) + (o.s === best ? ' (record)' : ''), raceHref(o.r)]) }], yFmt: v => fmtLap(v, 1), yW: 54, pad: .08, alt: 'Best lap by year' }) : '<div class="empty">No times recorded.</div>';

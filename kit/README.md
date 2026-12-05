@@ -31,3 +31,14 @@ Upload the contents of `public` to Cloudflare Pages. A new build changes `versio
 
     cd test && node run.mjs                      # all pages, 390 + 1280
     DARK=1 node run.mjs "/,/race/2025/5" 390     # dark mode, chosen pages
+
+## Track maps (`public/tracks.json`)
+
+Built by `data/build_tracks.py` and copied into `public/` by `build.mjs`. The site loads it only on track pages.
+
+- Outline and official corner numbers/positions: F1 timing data via TracingInsights season repos (Apache-2.0), latest season each layout was raced. The script picks the lap trace that passes closest to every corner, which avoids tunnel/GPS drop-outs (Monaco).
+- Corner names: tobi/track-atlas (MIT), whose names come from OpenStreetMap (ODbL) and Lovely Sim Racing (CC BY-NC-SA 4.0, non-commercial). Matched by turn number where counts agree, otherwise by lap position; placeholder names (T5, Curva 4, Chicane) are dropped.
+- Madrid and Mugello have no published corner data yet, so they show the outline only.
+
+To rebuild: clone (blob-less) TracingInsights/2019, 2020, 2021, 2025, 2026 as ti2019 … ti2026 in one folder, check out the `corners.json` and `*_tel.json` files the script reads, then run
+`python3 -I data/build_tracks.py <folder> <track-atlas>/tracks.jsonl data/tracks.json`.

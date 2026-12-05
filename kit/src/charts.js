@@ -182,3 +182,60 @@ function posColour(p, finished = true) {
   if (p <= 10) return 'hsl(' + (150 - (p - 4) * 6) + ',48%,40%)';
   return 'hsl(' + Math.max(0, 25 - (p - 11)) + ',45%,' + (48 - Math.min(14, p - 11)) + '%)';
 }
+/* Track map: outline, start line, direction arrow, official corner numbers, corner-name labels */
+DRAW.trackmap = function (s, W) {
+  const t = s.track, m = mobile(), pad = m ? 26 : 56, Hmax = s.hmax || (m ? 460 : 560);
+  const k = Math.min((W - 2 * pad) / t.w, (Hmax - 2 * pad) / t.h);
+  const H = Math.round(t.h * k + 2 * pad), ox = (W - t.w * k) / 2, oy = pad;
+  const P = (x, y) => [ox + x * k, oy + y * k];
+  const d = t.path.map((p, i) => (i ? 'L' : 'M') + P(p[0], p[1]).map(v => v.toFixed(1)).join(' ')).join('') + 'Z';
+  let o = svgOpen(W, H).replace('class="chart"', 'class="chart trackmap"');
+  o += '<path d="' + d + '" fill="none" stroke="var(--line)" stroke-width="' + (m ? 11 : 14) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  o += '<path d="' + d + '" fill="none" stroke="var(--text)" stroke-width="' + (m ? 4 : 5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  /* start / finish line and direction arrow */
+  const [sx, sy] = P(t.sf[0], t.sf[1]), dl = Math.hypot(t.dir[0], t.dir[1]) || 1, ux = t.dir[0] / dl, uy = t.dir[1] / dl, nx = -uy, ny = ux;
+  o += '<line x1="' + (sx - nx * 11) + '" y1="' + (sy - ny * 11) + '" x2="' + (sx + nx * 11) + '" y2="' + (sy + ny * 11) + '" stroke="var(--red)" stroke-width="4" data-tip="Start / finish line"/>';
+  const ax = sx + nx * 22 + ux * 6, ay = sy + ny * 22 + uy * 6;
+  o += '<path d="M' + (ax - ux * 10) + ' ' + (ay - uy * 10) + 'L' + (ax + ux * 10) + ' ' + (ay + uy * 10) + 'M' + (ax + ux * 10 - ux * 6 + nx * 5) + ' ' + (ay + uy * 10 - uy * 6 + ny * 5) + 'L' + (ax + ux * 10) + ' ' + (ay + uy * 10) + 'L' + (ax + ux * 10 - ux * 6 - nx * 5) + ' ' + (ay + uy * 10 - uy * 6 - ny * 5) + '" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-tip="Race direction"/>';
+  /* corner badges, pushed clear of the track */
+  const r = m ? 9.5 : 10.5, boxes = [];
+  const B = t.corners.map(c => {
+    const [cx, cy] = P(c.x, c.y); let [bx, by] = P(c.lx, c.ly);
+    let vx = bx - cx, vy = by - cy, vl = Math.hypot(vx, vy) || 1; vx /= vl; vy /= vl;
+    const dist = Math.max(vl, r + 9); bx = cx + vx * dist; by = cy + vy * dist;
+    boxes.push([bx - r, by - r, bx + r, by + r]);
+    return { c, cx, cy, bx, by, vx, vy };
+  });
+  B.forEach(b => {
+    const tip = 'Turn ' + b.c.n + (b.c.name ? ': ' + b.c.name : '') + (b.c.aka ? ' (also ' + b.c.aka + ')' : '') + ' · ' + b.c.d.toLocaleString() + ' m from the line';
+    o += '<g' + tipA(tip) + '><line x1="' + b.cx.toFixed(1) + '" y1="' + b.cy.toFixed(1) + '" x2="' + b.bx.toFixed(1) + '" y2="' + b.by.toFixed(1) + '" stroke="var(--grey)" stroke-width="1"/>' +
+      '<circle cx="' + b.bx.toFixed(1) + '" cy="' + b.by.toFixed(1) + '" r="' + r + '" fill="var(--card)" stroke="var(--red)" stroke-width="1.6"/>' +
+      '<text x="' + b.bx.toFixed(1) + '" y="' + (b.by + 3.8).toFixed(1) + '" text-anchor="middle" class="lbl-strong" style="font-size:' + (b.c.n.length > 2 ? 8.5 : 10.5) + 'px;fill:var(--text)">' + esc(b.c.n) + '</text></g>';
+  });
+  /* corner-name labels: one per run of consecutive corners sharing a name, placed where they don't collide */
+  if (s.names !== false) {
+    const runs = []; B.forEach(b => { const last = runs[runs.length - 1]; if (b.c.name && last && last.name === b.c.name && last.items[last.items.length - 1] === B.indexOf(b) - 1) last.items.push(B.indexOf(b)); else if (b.c.name) runs.push({ name: b.c.name, items: [B.indexOf(b)] }); });
+    const fs = m ? 9.5 : 11.5, cw = fs * .56, hit = (a, q) => a[0] < q[2] && a[2] > q[0] && a[1] < q[3] && a[3] > q[1];
+    const dense = []; t.path.forEach((p, i) => { const q = t.path[(i + 1) % t.path.length], [x1, y1] = P(p[0], p[1]), [x2, y2] = P(q[0], q[1]), n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 5)); for (let j = 0; j < n; j++) dense.push([x1 + (x2 - x1) * j / n, y1 + (y2 - y1) * j / n]); });
+    const near = (x1, y1, x2, y2) => dense.some(([px, py]) => px > x1 - 5 && px < x2 + 5 && py > y1 - 5 && py < y2 + 5);
+    runs.forEach(run => {
+      const it = run.items.map(i => B[i]);
+      let mx = sum(it.map(b => b.bx)) / it.length, my = sum(it.map(b => b.by)) / it.length, vx = sum(it.map(b => b.vx)), vy = sum(it.map(b => b.vy)); const vl = Math.hypot(vx, vy) || 1; vx /= vl; vy /= vl;
+      const w = run.name.length * cw, h = fs + 2;
+      const cands = []; for (const dd of [r + 4, r + 14, r + 26, r + 40]) for (const a of [0, .45, -.45, .9, -.9, 1.35, -1.35, 1.8, -1.8, Math.PI]) cands.push([dd, a]);
+      for (const [dd, rotA] of cands) {
+        const ca = Math.cos(rotA), sa = Math.sin(rotA), ux2 = vx * ca - vy * sa, uy2 = vx * sa + vy * ca;
+        const px = mx + ux2 * dd, py = my + uy2 * dd, anchor = ux2 > .35 ? 'start' : ux2 < -.35 ? 'end' : 'middle';
+        let x1 = anchor === 'start' ? px : anchor === 'end' ? px - w : px - w / 2, y1 = py - h / 2 + (uy2 > .35 ? h * .4 : uy2 < -.35 ? -h * .4 : 0);
+        if (x1 < 2 || x1 + w > W - 2 || y1 < 2 || y1 + h > H - 2) continue;
+        const bb = [x1, y1, x1 + w, y1 + h];
+        if (boxes.some(q => hit(bb, q)) || near(...bb)) continue;
+        boxes.push(bb);
+        o += '<text x="' + (anchor === 'start' ? x1 : anchor === 'end' ? x1 + w : x1 + w / 2).toFixed(1) + '" y="' + (y1 + h - 3).toFixed(1) + '" text-anchor="' + anchor + '" style="font-size:' + fs + 'px;fill:var(--muted);font-style:italic"' + tipA('Turn' + (it.length > 1 ? 's ' + it[0].c.n + '–' + it[it.length - 1].c.n : ' ' + it[0].c.n) + ': ' + run.name) + '>' + esc(run.name) + '</text>';
+        run.placed = true; break;
+      }
+    });
+    s.unplaced = runs.filter(r => !r.placed).length;
+  }
+  return o + '</svg>';
+};
