@@ -129,8 +129,68 @@ def best_lap(files, C):
         if bs is None or score < bs: best, bs = T, score
     return best
 
+def med(v):
+    v = sorted(v); n = len(v)
+    return None if not n else (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2)
+
+def corner_stats(files, C, lap):
+    """Per-corner apex speed / gear / average speed, plus first braking point, as medians over every usable lap."""
+    ds = C.get('Distance') or []
+    acc = [{'v': [], 'a': [], 'g': [], 'ga': [], 'in': [], 'out': []} for _ in ds]
+    brk = []
+    for f in files:
+        try:
+            T = json.load(open(f, encoding='utf-8'))['tel']
+            D = [float(v) for v in T['distance']]; V = [float(v) for v in T['speed']]; G = [float(v) for v in T['gear']]; B = T.get('brake') or []
+        except Exception: continue
+        n = min(len(D), len(V), len(G))
+        if n < 200 or abs(max(D[:n]) - lap) > lap * .03: continue
+        sc = lap / max(D[:n]); D = [d * sc for d in D[:n]]  # telemetry distance is integrated speed, so it drifts; pin each lap to the reference length
+        for k, dc in enumerate(ds):
+            w = [i for i in range(n) if abs(D[i] - dc) <= 45]
+            if len(w) < 3: continue
+            i0 = min(w, key=lambda i: V[i])
+            acc[k]['v'].append(V[i0]); acc[k]['g'].append(G[i0])
+            acc[k]['a'].append(sum(V[i] for i in w) / len(w)); acc[k]['ga'].append(sum(G[i] for i in w) / len(w))
+        if ds and B and len(B) >= n:  # start of the braking zone that leads into turn 1 (none if the corner is flat out)
+            w = [i for i in range(n) if abs(D[i] - ds[0]) <= 45]
+            if w:
+                i = min(w, key=lambda i: V[i]); j = i
+                while j > 0 and D[i] - D[j] < 350 and not B[j]: j -= 1
+                if B[j]:
+                    while j > 0 and B[j - 1]: j -= 1
+                    if 5 < D[j] < ds[0] and ds[0] - D[j] < 280: brk.append(D[j])
+    res = []
+    for a in acc:
+        res.append({'v': round(med(a['v'])), 'a': round(med(a['a'])), 'g': round(med(a['g'])), 'ga': round(med(a['ga']), 1) } if a['v'] else None)
+    return res, (round(med(brk)) if brk else None)
+
+import bisect
+def laps_of(files, lap):
+    L = []
+    for f in files:
+        try:
+            T = json.load(open(f, encoding='utf-8'))['tel']
+            D = [float(v) for v in T['distance']]; V = [float(v) for v in T['speed']]; G = [float(v) for v in T['gear']]
+        except Exception: continue
+        n = min(len(D), len(V), len(G))
+        if n < 200 or abs(max(D[:n]) - lap) > lap * .03: continue
+        sc = lap / max(D[:n]); L.append(([d * sc for d in D[:n]], V[:n], G[:n]))
+    return L
+
+def trace(laps, dists):
+    """Median speed (km/h) and gear at each distance along the lap, across all usable laps."""
+    sp, gr = [], []
+    for dc in dists:
+        v, g = [], []
+        for D, V, G in laps:
+            i = min(max(bisect.bisect_left(D, dc), 0), len(D) - 1); v.append(V[i]); g.append(G[i])
+        sp.append(round(med(v)) if v else 0); gr.append(round(med(g)) if g else 0)
+    return sp, gr
+
 out = {}
 for season, gp, ids in SOURCES:
+    TF = []
     C = T = None
     for ssn in [season] + (['2025'] if season == '2026' and gp != 'Spanish Grand Prix' else []):
         base = os.path.join(ROOT, 'ti' + ssn, gp)
@@ -138,7 +198,7 @@ for season, gp, ids in SOURCES:
         good = [p for p in cf if json.load(open(p, encoding='utf-8')).get('CornerNumber')]
         tf = (sorted(glob.glob(os.path.join(base, 'Race', '*', '*_tel.json'))) + sorted(glob.glob(os.path.join(base, 'Qualifying', '*', '*_tel.json'))))[:80]
         if tf and (good or cf):
-            C = json.load(open((good or cf)[0], encoding='utf-8')); T = best_lap(tf, C); season = ssn
+            C = json.load(open((good or cf)[0], encoding='utf-8')); T = best_lap(tf, C); season = ssn; TF = tf
             if good: break
     if not T: print('missing', season, gp); continue
     C['CornerNumber'] = C.get('CornerNumber') or []
@@ -165,9 +225,22 @@ for season, gp, ids in SOURCES:
         if k in names: c['name'] = names[k]
         if k in alt: c['aka'] = alt[k]
         corners.append(c)
+    cs, brake1 = corner_stats(TF, C, lap) if nums else ([], None)
+    ix = {}
+    for i, p in enumerate(pts): ix.setdefault(norm(*p), i)
+    dist_of = [T['distance'][ix[q]] if q in ix else None for q in simple]
+    if None not in dist_of and nums:
+        _l = laps_of(TF, lap)
+        if _l: rec_sp, rec_gr = trace(_l, dist_of)
+        else: rec_sp = rec_gr = None
+    else: rec_sp = rec_gr = None
+    for c, st in zip(corners, cs):
+        if st: c.update(st)
     sx, sy = simple[0]; nx, ny = next(p for p in simple[1:] if math.hypot(p[0] - sx, p[1] - sy) > 15)
     rec = {'src': season + ' ' + gp.replace(' Grand Prix', ' GP'), 'len': round(lap), 'w': round((max(xs) - minx) * S, 1), 'h': round((max(ys) - miny) * S, 1),
            'path': simple, 'sf': [sx, sy], 'dir': [round(nx - sx, 1), round(ny - sy, 1)], 'corners': corners}
+    if brake1: rec['b1'] = brake1
+    if rec_sp: rec['sp'], rec['gr'] = rec_sp, rec_gr
     if 'madring' in ids: rec['loc'] = 'Madrid'
     for i in ids: out[i] = rec
     named = sum(1 for c in corners if 'name' in c)

@@ -42,3 +42,7 @@ Built by `data/build_tracks.py` and copied into `public/` by `build.mjs`. The si
 
 To rebuild: clone (blob-less) TracingInsights/2019, 2020, 2021, 2025, 2026 as ti2019 … ti2026 in one folder, check out the `corners.json` and `*_tel.json` files the script reads, then run
 `python3 -I data/build_tracks.py <folder> <track-atlas>/tracks.jsonl data/tracks.json`.
+
+## Corner speed and gear data
+
+`build_tracks.py` also adds, per corner, the median slowest-point speed (`v`), average speed over ~90 m (`a`), gear at the slowest point (`g`) and average gear (`ga`), plus `b1` (braking point into turn 1, m from the line) and per-path-point speed/gear traces (`sp`, `gr`). They come from the median of up to ~36 race laps per Grand Prix. To fetch those laps, check out `Race/*/*_tel.json` files from the TracingInsights repos (two laps per driver is plenty), then re-run the builder as above.

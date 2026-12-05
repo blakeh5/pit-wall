@@ -22,6 +22,7 @@ for (const W of widths) {
     if (p === '/records') await page.waitForSelector('#rectab table', { timeout: 120000 }).catch(() => errs.push('records timeout'));
     if (p.startsWith('/race/') && await page.$('#lblgo')) { await page.click('#lblgo'); await page.waitForSelector('#lchart svg', { timeout: 60000 }).catch(() => errs.push('laps timeout')); }
     if (await page.$('#tyrego')) { await page.click('#tyrego'); await page.waitForSelector('#tyrebox svg', { timeout: 30000 }).catch(() => errs.push('tyres timeout')); }
+    for (const kv of (process.env.SEG || '').split(',').filter(Boolean)) { const [n, v] = kv.split('='); const b = await page.$('[data-seg="' + n + '"] [data-v="' + v + '"]'); if (b) await b.click(); }
     await page.waitForTimeout(700);
     const info = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, err: !!document.querySelector('#main .err'), h1: document.querySelector('h1')?.textContent, empty: [...document.querySelectorAll('.chartbox')].filter(b => !b.innerHTML).length, wide: [...document.querySelectorAll('#main *')].filter(e => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 && !e.closest('.tscroll,#chiplist,[style*="overflow-x"]'); }).slice(0, 4).map(e => e.tagName + '.' + e.className) }));
     const bad = info.sw > info.iw || info.err || errs.length || info.empty || info.wide.length;

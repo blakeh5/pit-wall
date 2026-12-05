@@ -223,3 +223,10 @@ abbr[data-g]{text-decoration:underline dotted;text-underline-offset:3px;cursor:h
 .chart.trackmap{display:block;margin:0 auto}
 .chart.trackmap text{font-family:var(--font)}
 table.t td.wrapcell{white-space:normal;min-width:150px}
+
+.tmleg{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin:8px 0 0;flex-wrap:wrap}
+.tmleg i{display:block;flex:1;min-width:120px;max-width:260px;height:10px;border-radius:5px}
+.tmleg em{font-style:normal}
+.tmleg.gear{gap:3px}.tmleg.gear b{display:inline-flex;width:24px;height:22px;border-radius:5px;align-items:center;justify-content:center;font-size:.78rem}
+.tmleg.gear em{margin-left:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}

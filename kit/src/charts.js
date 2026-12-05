@@ -183,6 +183,15 @@ function posColour(p, finished = true) {
   return 'hsl(' + Math.max(0, 25 - (p - 11)) + ',45%,' + (48 - Math.min(14, p - 11)) + '%)';
 }
 /* Track map: outline, start line, direction arrow, official corner numbers, corner-name labels */
+/* corner-speed and gear colour scales (fixed ranges so colours mean the same thing on every circuit) */
+const SPD_STOPS = [[50, [214, 63, 52]], [130, [240, 150, 50]], [210, [244, 200, 66]], [330, [58, 164, 98]]];
+function spdCol(v) {
+  if (v == null) return '#999'; const S = SPD_STOPS; if (v <= S[0][0]) return 'rgb(' + S[0][1] + ')'; if (v >= S[S.length - 1][0]) return 'rgb(' + S[S.length - 1][1] + ')';
+  for (let i = 1; i < S.length; i++) if (v <= S[i][0]) { const f = (v - S[i - 1][0]) / (S[i][0] - S[i - 1][0]); return 'rgb(' + S[i][1].map((c, k) => Math.round(S[i - 1][1][k] + (c - S[i - 1][1][k]) * f)).join(',') + ')'; }
+}
+const GEAR_COLS = ['#f6e34b', '#c7dc3c', '#84cc52', '#38b37a', '#1f98a0', '#2b78a8', '#3e53a0', '#5a2d82'];
+const gearCol = g => GEAR_COLS[Math.max(0, Math.min(7, Math.round(g) - 1))];
+const darkFill = c => { const m = c.match(/\d+/g); if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) < 130; } return m ? (m[0] * .3 + m[1] * .59 + m[2] * .11) < 130 : false; };
 DRAW.trackmap = function (s, W) {
   const t = s.track, m = mobile(), pad = m ? 26 : 56, Hmax = s.hmax || (m ? 460 : 560);
   const k = Math.min((W - 2 * pad) / t.w, (Hmax - 2 * pad) / t.h);
@@ -191,7 +200,14 @@ DRAW.trackmap = function (s, W) {
   const d = t.path.map((p, i) => (i ? 'L' : 'M') + P(p[0], p[1]).map(v => v.toFixed(1)).join(' ')).join('') + 'Z';
   let o = svgOpen(W, H).replace('class="chart"', 'class="chart trackmap"');
   o += '<path d="' + d + '" fill="none" stroke="var(--line)" stroke-width="' + (m ? 11 : 14) + '" stroke-linejoin="round" stroke-linecap="round"/>';
-  o += '<path d="' + d + '" fill="none" stroke="var(--text)" stroke-width="' + (m ? 4 : 5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  const layer = s.layer || 'name', paint = (layer === 'spd' || layer === 'gear') && t.sp && t.gr, metric = s.metric || 'v', pv = layer === 'gear' ? gearCol : spdCol;
+  if (paint) {
+    const vals = layer === 'gear' ? t.gr : t.sp; let defs = '', segs = '';
+    t.path.forEach((p, i) => { const j = (i + 1) % t.path.length, q = t.path[j], [x1, y1] = P(p[0], p[1]), [x2, y2] = P(q[0], q[1]);
+      defs += '<linearGradient id="tg' + i + '" gradientUnits="userSpaceOnUse" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"><stop offset="0" stop-color="' + pv(vals[i]) + '"/><stop offset="1" stop-color="' + pv(vals[j]) + '"/></linearGradient>';
+      segs += '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" stroke="url(#tg' + i + ')"' + tipA(layer === 'gear' ? 'Gear ' + vals[i] + '\u2013' + vals[j] : vals[i] + '\u2013' + vals[j] + ' km/h along this stretch') + '/>'; });
+    o += '<defs>' + defs + '</defs><g fill="none" stroke-width="' + (m ? 6 : 8) + '" stroke-linecap="round" stroke-linejoin="round">' + segs + '</g>';
+  } else o += '<path d="' + d + '" fill="none" stroke="var(--text)" stroke-width="' + (m ? 4 : 5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
   /* start / finish line and direction arrow */
   const [sx, sy] = P(t.sf[0], t.sf[1]), dl = Math.hypot(t.dir[0], t.dir[1]) || 1, ux = t.dir[0] / dl, uy = t.dir[1] / dl, nx = -uy, ny = ux;
   o += '<line x1="' + (sx - nx * 11) + '" y1="' + (sy - ny * 11) + '" x2="' + (sx + nx * 11) + '" y2="' + (sy + ny * 11) + '" stroke="var(--red)" stroke-width="4" data-tip="Start / finish line"/>';
@@ -207,13 +223,14 @@ DRAW.trackmap = function (s, W) {
     return { c, cx, cy, bx, by, vx, vy };
   });
   B.forEach(b => {
-    const tip = 'Turn ' + b.c.n + (b.c.name ? ': ' + b.c.name : '') + (b.c.aka ? ' (also ' + b.c.aka + ')' : '') + ' · ' + b.c.d.toLocaleString() + ' m from the line';
+    const c = b.c, has = c.v != null, tip = 'Turn ' + c.n + (c.name ? ': ' + c.name : '') + (c.aka ? ' (also ' + c.aka + ')' : '') + ' · ' + c.d.toLocaleString() + ' m from the line' + (has ? ' · slowest point ' + c.v + ' km/h, average ' + c.a + ' km/h, gear ' + c.g + ' (average gear ' + c.ga.toFixed(1) + ')' : ''),
+      fill = paint && has ? (layer === 'gear' ? gearCol(c.ga) : spdCol(c[metric])) : 'var(--card)', ink = paint && has ? (darkFill(fill) ? '#fff' : '#111') : 'var(--text)';
     o += '<g' + tipA(tip) + '><line x1="' + b.cx.toFixed(1) + '" y1="' + b.cy.toFixed(1) + '" x2="' + b.bx.toFixed(1) + '" y2="' + b.by.toFixed(1) + '" stroke="var(--grey)" stroke-width="1"/>' +
-      '<circle cx="' + b.bx.toFixed(1) + '" cy="' + b.by.toFixed(1) + '" r="' + r + '" fill="var(--card)" stroke="var(--red)" stroke-width="1.6"/>' +
-      '<text x="' + b.bx.toFixed(1) + '" y="' + (b.by + 3.8).toFixed(1) + '" text-anchor="middle" class="lbl-strong" style="font-size:' + (b.c.n.length > 2 ? 8.5 : 10.5) + 'px;fill:var(--text)">' + esc(b.c.n) + '</text></g>';
+      '<circle cx="' + b.bx.toFixed(1) + '" cy="' + b.by.toFixed(1) + '" r="' + r + '" fill="' + fill + '" stroke="' + (paint ? 'var(--text)' : 'var(--red)') + '" stroke-width="1.6"/>' +
+      '<text x="' + b.bx.toFixed(1) + '" y="' + (b.by + 3.8).toFixed(1) + '" text-anchor="middle" class="lbl-strong" style="font-size:' + (b.c.n.length > 2 ? 8.5 : 10.5) + 'px;fill:' + ink + '">' + esc(b.c.n) + '</text></g>';
   });
   /* corner-name labels: one per run of consecutive corners sharing a name, placed where they don't collide */
-  if (s.names !== false) {
+  if (layer === 'name' && s.names !== false) {
     const runs = []; B.forEach(b => { const last = runs[runs.length - 1]; if (b.c.name && last && last.name === b.c.name && last.items[last.items.length - 1] === B.indexOf(b) - 1) last.items.push(B.indexOf(b)); else if (b.c.name) runs.push({ name: b.c.name, items: [B.indexOf(b)] }); });
     const fs = m ? 9.5 : 11.5, cw = fs * .56, hit = (a, q) => a[0] < q[2] && a[2] > q[0] && a[1] < q[3] && a[3] > q[1];
     const dense = []; t.path.forEach((p, i) => { const q = t.path[(i + 1) % t.path.length], [x1, y1] = P(p[0], p[1]), [x2, y2] = P(q[0], q[1]), n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 5)); for (let j = 0; j < n; j++) dense.push([x1 + (x2 - x1) * j / n, y1 + (y2 - y1) * j / n]); });

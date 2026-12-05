@@ -32,19 +32,59 @@ function mapFor(C) {
   const M = MAPS || {}; if (M[C.circuitId]) return M[C.circuitId];
   const loc = fold(C.Location.locality); return Object.values(M).find(t => fold(t.loc || '') === loc) || null;
 }
+const TM = { layer: 'spd', metric: 'v' };
+function tmLegend(layer, hasMetric) {
+  if (layer === 'spd') return '<div class="tmleg"><span>50 km/h</span><i style="background:linear-gradient(90deg,' + [50, 90, 130, 170, 210, 270, 330].map(spdCol).join(',') + ')"></i><span>330 km/h</span><em>Slow corner → flat out</em></div>';
+  if (layer === 'gear') return '<div class="tmleg gear">' + GEAR_COLS.map((c, i) => '<b style="background:' + c + ';color:' + (darkFill(c) ? '#fff' : '#111') + '">' + (i + 1) + '</b>').join('') + '<em>Gear (median across laps)</em></div>';
+  return '';
+}
+function tmDraw(t, C) {
+  const lay = TM.layer;
+  $('#tmapc').innerHTML = chart('trackmap', { track: t, layer: lay, metric: TM.metric }, 'Map of ' + C.circuitName + (lay === 'spd' ? ', coloured by corner speed' : lay === 'gear' ? ', coloured by gear' : ' with corner numbers')) + tmLegend(lay);
+  drawCharts($('#tmapc'));
+  const mb = $('#tmmet'); if (mb) mb.style.display = lay === 'spd' ? '' : 'none';
+}
+function cornerStats(C, t) {
+  const cs = t.corners.filter(c => c.v != null); if (!cs.length) return '';
+  const slow = cs.reduce((a, c) => c.v < a.v ? c : a), fast = cs.reduce((a, c) => c.v > a.v ? c : a), avg = Math.round(sum(cs.map(c => c.a)) / cs.length), c1 = t.corners[0];
+  const low = cs.filter(c => c.g <= 3).length;
+  let h = '<div class="grid g4" style="margin:12px 0">' + tile('Start line to Turn 1', c1.d.toLocaleString() + ' m', t.b1 ? 'braking starts about ' + t.b1.toLocaleString() + ' m from the line' : 'no heavy braking zone') +
+    tile('Slowest corner', slow.v + ' km/h', 'Turn ' + esc(slow.n) + (slow.name ? ', ' + esc(slow.name) : '') + ' · gear ' + slow.g) +
+    tile('Quickest corner', fast.v + ' km/h', 'Turn ' + esc(fast.n) + (fast.name ? ', ' + esc(fast.name) : '') + ' · gear ' + fast.g) +
+    tile('Average corner speed', avg + ' km/h', low + ' of ' + cs.length + ' corners taken in 3rd gear or lower') + '</div>';
+  return h;
+}
+function cornerSpeeds(t) {
+  const cs = t.corners.filter(c => c.v != null); if (!cs.length) return '';
+  let h = subh('Corner by corner', 'timer') + '<div class="card"><div class="cardtitle">Slowest point of each corner (km/h)</div>' + chart('vbar', { items: cs.map(c => ({ label: c.n, value: c.v, color: spdCol(c.v), tip: 'Turn ' + c.n + (c.name ? ' (' + c.name + ')' : '') + ': ' + c.v + ' km/h at the slowest point, ' + c.a + ' km/h on average, gear ' + c.g })) }, 'Slowest speed in each corner') + '</div>';
+  h += table([
+    { k: 'n', label: 'Turn', n: 1, val: c => parseInt(c.n) + (/[A-Z]$/.test(c.n) ? .5 : 0), fmt: c => esc(c.n) },
+    { k: 'name', label: 'Name', cls: 'wrapcell hide-m', val: c => c.name || '', fmt: c => esc(c.name || '') },
+    { k: 'd', label: 'From the line', n: 1, val: c => c.d, fmt: c => c.d.toLocaleString() + ' m' },
+    { k: 'v', label: 'Slowest', n: 1, val: c => c.v, fmt: c => '<span class="dot" style="background:' + spdCol(c.v) + '"></span>' + c.v + ' km/h' },
+    { k: 'a', label: 'Average', n: 1, val: c => c.a, fmt: c => c.a + ' km/h' },
+    { k: 'g', label: 'Gear', n: 1, val: c => c.g, fmt: c => c.g },
+    { k: 'ga', label: 'Avg gear', n: 1, cls: 'hide-m', val: c => c.ga, fmt: c => c.ga.toFixed(1) }], cs, { sort: 'n', dir: 1 });
+  return h;
+}
 function mapSection(C) {
   const t = mapFor(C); if (!t) return '';
-  const named = t.corners.filter(c => c.name);
-  let h = '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>' + (t.corners.length ? t.corners.filter(c => !/[A-Z]$/.test(c.n)).length + ' corners' : 'Layout') + ' \u00b7 ' + (t.len / 1000).toFixed(3) + ' km</b>' + (named.length ? seg('tmn', [['on', 'Names'], ['off', 'Numbers only']], 'on') : '') + '</div><div id="tmapc">' + chart('trackmap', { track: t }, 'Map of ' + C.circuitName + ' with corner numbers') + '</div>' +
-    '<p class="explain">' + (t.corners.length ? 'Tap a number for the corner\u2019s name and how far it is from the start line. Red line: start and finish; arrow: race direction.' : 'Official corner numbers haven\u2019t been published for this layout yet.') + ' Layout as raced at the ' + esc(t.src) + '; older races here may have used a different layout.</p>';
+  const named = t.corners.filter(c => c.name), hasSp = !!(t.sp && t.corners.some(c => c.v != null));
+  const layers = [].concat(hasSp ? [['spd', 'Speed'], ['gear', 'Gear']] : [], named.length ? [['name', 'Names']] : [], [['num', 'Numbers']]);
+  TM.layer = layers[0][0];
+  let h = (hasSp ? cornerStats(C, t) : '') + '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px;gap:8px"><b>' + (t.corners.length ? t.corners.filter(c => !/[A-Z]$/.test(c.n)).length + ' corners' : 'Layout') + ' · ' + (t.len / 1000).toFixed(3) + ' km</b>' + (layers.length > 1 ? seg('tml', layers, TM.layer) : '') + '</div>' +
+    (hasSp ? '<div id="tmmet" class="row" style="margin-bottom:6px"><span class="small muted">Corner colour:</span>' + seg('tmm', [['v', 'Slowest point'], ['a', 'Average']], TM.metric) + '</div>' : '') +
+    '<div id="tmapc">' + chart('trackmap', { track: t, layer: TM.layer, metric: TM.metric }, 'Map of ' + C.circuitName) + (hasSp ? tmLegend(TM.layer) : '') + '</div>' +
+    '<p class="explain">' + (t.corners.length ? 'Tap a corner for its name, distance from the start line, speed and gear. Red line: start and finish; arrow: race direction. ' + (hasSp ? 'The track is coloured by speed along the lap, and each corner badge by its speed. Speeds and gears are the median of several 2019–2026 race laps (' + esc(t.src) + ' layout), so they show typical race pace rather than a single flying lap. Slowest is the minimum speed in the corner, Average is the mean over about 90 m of track around it, and Gear is the gear at the slowest point.' : '') : 'Official corner numbers haven’t been published for this layout yet.') + ' Older races here may have used a different layout.</p>';
+  if (hasSp) h += cornerSpeeds(t);
   if (named.length) {
     const runs = []; t.corners.forEach(c => { const l = runs[runs.length - 1]; if (c.name && l && l.name === c.name && l.last === t.corners.indexOf(c) - 1) { l.to = c.n; l.last++; } else if (c.name) runs.push({ name: c.name, aka: c.aka, from: c.n, to: c.n, d: c.d, last: t.corners.indexOf(c) }); });
     h += subh('Named corners', 'flag') + table([
-      { k: 'from', label: 'Turn', n: 1, val: r => parseInt(r.from), fmt: r => r.from === r.to ? esc(r.from) : esc(r.from) + '\u2013' + esc(r.to) },
+      { k: 'from', label: 'Turn', n: 1, val: r => parseInt(r.from), fmt: r => r.from === r.to ? esc(r.from) : esc(r.from) + '–' + esc(r.to) },
       { k: 'name', label: 'Name', cls: 'wrapcell', fmt: r => '<b>' + esc(r.name) + '</b>' + (r.aka ? ' <span class="muted">(' + esc(r.aka) + ')</span>' : '') },
       { k: 'd', label: 'From the line', n: 1, fmt: r => r.d.toLocaleString() + ' m' }], runs, { sort: 'from', dir: 1 });
   }
-  h += '<p class="small muted" style="margin-top:8px">Layout and official corner numbers: F1 timing data via TracingInsights. Corner names: track-atlas, from OpenStreetMap contributors (ODbL) and Lovely Sim Racing (CC BY-NC-SA 4.0).</p></div>';
+  h += '<p class="small muted" style="margin-top:8px">Layout, corner numbers, speed and gear: F1 timing data via TracingInsights. Corner names: track-atlas, from OpenStreetMap contributors (ODbL) and Lovely Sim Racing (CC BY-NC-SA 4.0). Distances are measured from the start/finish line; the front row starts a few metres behind it.</p></div>';
   return sec('map', 'Track map', 'track', h);
 }
 
@@ -91,7 +131,13 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
 }, 'tracks');
 ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!TRACK) return; setChips(TRACK.secs);
-  if ($('#tmapc')) onSeg(main, 'tmn', v => { const t = mapFor(TRACK.C); $('#tmapc').innerHTML = chart('trackmap', { track: t, names: v === 'on' }); drawCharts($('#tmapc')); });
+  if ($('#tmapc')) {
+    const t = mapFor(TRACK.C), redraw = () => tmDraw(t, TRACK.C);
+    onSeg(main, 'tml', v => { TM.layer = v; redraw(); });
+    onSeg(main, 'tmm', v => { TM.metric = v; redraw(); });
+    if ($('#tmmet')) $('#tmmet').style.display = TM.layer === 'spd' ? '' : 'none';
+    drawCharts($('#tmapc'));
+  }
   const draw = m => {
     const A = m === 'race' ? TRACK.F : TRACK.Pq, best = Math.min(...A.map(o => o.s));
     $('#tkc').innerHTML = A.length ? chart('line', { series: [{ name: m, color: 'var(--red)', bold: true, pts: A.map(o => [+o.r.season, o.s, o.r.season + ': ' + fmtLap(o.s) + ' by ' + dname(o.x.Driver) + (o.s === best ? ' (record)' : ''), raceHref(o.r)]) }], yFmt: v => fmtLap(v, 1), yW: 54, pad: .08, alt: 'Best lap by year' }) : '<div class="empty">No times recorded.</div>';
