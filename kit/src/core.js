@@ -114,7 +114,7 @@ const qState = {};
 function queued(host, fn) {
   const st = qState[host] || (qState[host] = { chain: Promise.resolve(), last: 0 });
   const p = st.chain.then(async () => {
-    const wait = st.last + HOSTS[host].gap - Date.now(); if (wait > 0) await sleep(wait);
+    const wait = Math.max(st.last + HOSTS[host].gap, st.pause || 0) - Date.now(); if (wait > 0) await sleep(wait);
     st.last = Date.now(); return fn();
   });
   st.chain = p.catch(() => { }); return p;
@@ -127,18 +127,21 @@ async function getJSON(host, path, ttl = 20 * MIN) {
   if (hit && Date.now() - hit.t < ttl) return hit.d;
   if (inflight.has(key)) return inflight.get(key);
   const p = (async () => {
-    for (let attempt = 0; attempt < 4; attempt++) {
+    const st = () => qState[host] || (qState[host] = { chain: Promise.resolve(), last: 0 });
+    const backoff = [1200, 3000], N = 3;
+    for (let attempt = 0; attempt < N; attempt++) {
       try {
         const res = await queued(host, () => fetch(url, { headers: { Accept: 'application/json' } }));
-        if (res.status === 429 || res.status >= 500) { await sleep(1500 * (attempt + 1)); continue; }
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (res.status === 429 || res.status >= 500) { if (attempt === N - 1) break; st().pause = Date.now() + backoff[attempt]; await sleep(backoff[attempt]); continue; }
+        if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { hard: true });
         const d = await res.json(); await Cache.set(key, { t: Date.now(), d }); return d;
       } catch (e) {
-        if (attempt === 3) { if (hit) return hit.d; throw e; }
-        await sleep(900 * (attempt + 1));
+        /* a blocked or rate-limited response shows up as a network error in the browser */
+        if (e.hard || attempt === N - 1) { if (hit) return hit.d; if (!e.hard) e.busy = true; throw e; }
+        await sleep(backoff[attempt]);
       }
     }
-    if (hit) return hit.d; throw new Error('Data service busy');
+    if (hit) return hit.d; throw Object.assign(new Error('Data service busy'), { busy: true });
   })();
   inflight.set(key, p);
   try { return await p; } finally { inflight.delete(key); }
@@ -150,7 +153,7 @@ function ttlFor(path) {
   const m = path.match(/^(\d{4})\//) || path.match(/^(\d{4})\.json/);
   if (m && CUR && +m[1] < CUR) return 30 * DAYMS;
   if (/^(drivers|constructors|circuits)(\.json|\/[a-z_0-9]+\.json)/.test(path)) return 3 * DAYMS;
-  if (/^(drivers|constructors|circuits)\//.test(path)) return 3 * HOUR;
+  if (/^(drivers|constructors|circuits)\//.test(path)) return 12 * HOUR;
   return 20 * MIN;
 }
 function mergeRaces(all) {
@@ -355,7 +358,8 @@ const band = (title, ic, id, rlink) => '<h2 class="band"' + (id ? ' id="h-' + id
 const sec = (id, title, ic, body, rlink) => '<section class="sec" id="' + id + '">' + band(title, ic, null, rlink) + body + '</section>';
 const subh = (t, ic) => '<h3 class="subh">' + (ic ? icon(ic) : '') + t + '</h3>';
 const loading = (t = 'Loading data…') => '<div class="loading"><span class="spin"></span>' + esc(t) + '</div>';
-const errBox = e => '<div class="err"><b>Couldn’t load this data.</b><br>' + esc(e && e.message || e) + '<br><span class="small muted">The free data service may be busy. Try again in a minute.</span> <button class="btn" onclick="Router.go()">Try again</button></div>';
+const errBox = e => { const busy = e && (e.busy || /NetworkError|Failed to fetch|Load failed|HTTP 429/i.test(e.message || ''));
+  return '<div class="err"><b>' + (busy ? 'The free F1 data service is busy or limiting requests.' : 'Couldn’t load this data.') + '</b><br>' + (busy ? 'It allows about 500 requests an hour from each device. Pages you’ve already opened still work from your device, and this one should load again in a few minutes.' : esc(e && e.message || e)) + '<br><button class="btn" style="margin-top:8px" onclick="Router.go()">Try again</button></div>'; };
 const dlink = D => '<a href="#/driver/' + esc(D.driverId) + '">' + esc(dname(D)) + '</a>';
 const clink = C => '<a href="#/team/' + esc(C.constructorId) + '">' + esc(C.name) + '</a>';
 const sw = c => '<span class="sw" style="--tc:' + c + '"></span>';

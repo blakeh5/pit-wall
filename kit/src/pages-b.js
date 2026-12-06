@@ -129,13 +129,14 @@ async function mateBattle(y) {
 /* ---------- TEAMS ---------- */
 route(/^\/teams$/, async () => {
   if (!CUR) await loadCurrent();
-  let y = CUR, st = await J(y + '/constructorstandings.json', { single: true }), list = st.StandingsLists?.[0]?.ConstructorStandings || [];
-  if (!list.length) { y = CUR - 1; st = await J(y + '/constructorstandings.json', { single: true }); list = st.StandingsLists?.[0]?.ConstructorStandings || []; }
+  let y = CUR, st = await J(y + '/constructorstandings.json', { single: true }).catch(() => ({})), list = st.StandingsLists?.[0]?.ConstructorStandings || [];
+  if (!list.length) { y = CUR - 1; st = await J(y + '/constructorstandings.json', { single: true }).catch(() => ({})); list = st.StandingsLists?.[0]?.ConstructorStandings || []; }
   const ds = await J(y + '/driverstandings.json', { single: true }).catch(() => ({})), byTeam = {};
   (ds.StandingsLists?.[0]?.DriverStandings || []).forEach(s => { const c = s.Constructors?.[s.Constructors.length - 1]; if (c) (byTeam[c.constructorId] = byTeam[c.constructorId] || []).push(dlast(s.Driver)); });
   const max = num(list[0]?.points) || 1;
   let h = '<h1 class="page">Teams</h1><p class="sub">This year’s ' + abbr('Constructor', 'constructors') + ', and every team since 1950. Tap a team to see it in its own colours, with every line-up year by year.</p>';
-  h += sec('now', y + ' grid', 'car', '<div class="tcards">' + list.map(s => teamCard(s.Constructor, { pos: s.position, pts: fmtPts(s.points), sub: s.wins + ' win' + (s.wins === '1' ? '' : 's') + ' · ' + s.Constructor.nationality, drivers: (byTeam[s.Constructor.constructorId] || []).slice(0, 3).join(' · '), bar: Math.round(num(s.points) / max * 100) })).join('') + '</div>');
+  if (!list.length) h += '<div class="err" style="margin:12px 0">The team standings didn’t load (the free data service is busy). You can still search for any team below. <a href="#" onclick="event.preventDefault();Router.go()">Try again</a></div>';
+  else h += sec('now', y + ' grid', 'car', '<div class="tcards">' + list.map(s => teamCard(s.Constructor, { pos: s.position, pts: fmtPts(s.points), sub: s.wins + ' win' + (s.wins === '1' ? '' : 's') + ' · ' + s.Constructor.nationality, drivers: (byTeam[s.Constructor.constructorId] || []).slice(0, 3).join(' · '), bar: Math.round(num(s.points) / max * 100) })).join('') + '</div>');
   h += sec('find', 'Find any team', 'search', searchBox('tsearch', 'Search, e.g. Lotus, Tyrrell, Brawn'));
   return h;
 }, 'teams');
@@ -146,7 +147,8 @@ ROUTES[ROUTES.length - 1].fn.after = () => wireSearch('tsearch', () => J('constr
 let TEAM = null;
 route(/^\/team\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   if (!CUR) await loadCurrent();
-  const [info, st, wr, pr, dr, ss] = await Promise.all([J('constructors/' + id + '.json', { single: true }), J('constructors/' + id + '/constructorstandings.json'), races('constructors/' + id + '/results/1.json'), races('constructors/' + id + '/grid/1/results.json').catch(() => []), J('constructors/' + id + '/drivers.json').catch(() => ({})), J('constructors/' + id + '/seasons.json').catch(() => ({}))]);
+  const soft = (p, d) => p.catch(e => { console.warn(e); PARTIAL = true; return d; }); let PARTIAL = false;
+  const [info, st, wr, pr, dr, ss] = await Promise.all([J('constructors/' + id + '.json', { single: true }), soft(J('constructors/' + id + '/constructorstandings.json'), {}), soft(races('constructors/' + id + '/results/1.json'), []), soft(races('constructors/' + id + '/grid/1/results.json'), []), soft(J('constructors/' + id + '/drivers.json'), {}), soft(J('constructors/' + id + '/seasons.json'), {})]);
   if (stale(tok)) return;
   const C = info.Constructors?.[0]; if (!C) return '<h1 class="page">Team not found</h1>';
   setTheme(id);
@@ -155,19 +157,21 @@ route(/^\/team\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const titles = S.filter(o => o.s.position === '1' && seasonDone(o.y));
   const W = wr.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season * 100 + +o.r.round));
   const P = pr.map(r => ({ r, x: r.Results[0] })).filter(o => o.x);
-  const years = uniq((ss.SeasonTable?.Seasons || []).map(s => +s.season).concat(S.map(o => o.y))).filter(y => y <= CUR).sort((a, b) => b - a);
+  let years = uniq((ss.SeasonTable?.Seasons || []).map(s => +s.season).concat(S.map(o => o.y), W.map(o => +o.r.season))).filter(y => y <= CUR).sort((a, b) => b - a);
+  if (!years.length && PARTIAL) years = [CUR];
   const drivers = dr.Drivers || [];
   const ghost = C.name.split(/\s+/)[0].replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase();
   let h = xhero({ eyebrow: icon('car', '', 13) + ' ' + esc(C.nationality) + ' constructor' + (years.length ? ' · ' + years[years.length - 1] + '–' + years[0] : ''), title: esc(C.name), ghost, sw: [ca, cb],
     sub: titles.length ? 'Champions in ' + titles.map(t => t.y).slice(-8).join(', ') + (titles.length > 8 ? ' and more' : '') : W.length ? 'Latest win: ' + esc(W[W.length - 1].r.raceName) + ' ' + W[W.length - 1].r.season : 'Still chasing a first win',
     stats: [[titles.length, abbr('WCC', 'Titles')], [W.length, 'Wins'], [P.length, abbr('Pole', 'Poles')], [drivers.length, 'Drivers']] });
   const secs = [];
+  if (PARTIAL) h += '<div class="err" style="margin-bottom:12px"><b>Some of this team’s history didn’t load.</b> The free data service is busy; <a href="#" onclick="event.preventDefault();Router.go()">try again</a> in a few minutes for the full picture.</div>';
   if (years.length) {
     const ttl = new Set(titles.map(t => t.y)), y0 = +(q.get('y') || years[0]);
     h += sec('lineup', 'The line-up, year by year', 'helmet', '<div class="yearbar" id="ybar">' + years.map(y => '<button data-y="' + y + '" class="' + (ttl.has(y) ? 'ttl ' : '') + (y === y0 ? 'on' : '') + '">' + y + '</button>').join('') + '</div><div id="lineupbox"></div>');
     secs.push(['lineup', 'Line-up']); TEAM_Y = y0;
   }
-  if (!S.length && !W.length) h += '<div class="card empty">This team has no championship standings or wins on record (the constructors’ title began in 1958).</div>';
+  if (!S.length && !W.length && !PARTIAL) h += '<div class="card empty">This team has no championship standings or wins on record (the constructors’ title began in 1958).</div>';
   if (S.length) { h += sec('hist', 'Championship history', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Season by season</b>' + seg('tv', [['pos', 'Position'], ['pts', 'Points'], ['wins', 'Wins']], 'pos') + '</div><div id="tvc"></div><p class="explain">Points systems have changed many times, so compare positions across eras rather than points. Tap a season to open it.</p></div>'); secs.push(['hist', 'History']); }
   if (W.length) {
     const byD = Object.values(groupBy(W, o => o.x.Driver.driverId)).map(a => ({ D: a[0].x.Driver, n: a.length })).sort(by(o => -o.n));
@@ -187,7 +191,7 @@ async function loadLineup(y) {
   box.innerHTML = loading(); const id = TEAM.C.constructorId;
   let res, qual, spr;
   try {
-    [res, qual, spr] = await Promise.all([races(y + '/constructors/' + id + '/results.json'), y >= 1994 ? races(y + '/constructors/' + id + '/qualifying.json').catch(() => []) : [], y >= 2021 ? races(y + '/constructors/' + id + '/sprint.json').catch(() => []) : []]);
+    [res, qual, spr] = await Promise.all([races(y + '/constructors/' + id + '/results.json'), y >= 2003 ? races(y + '/constructors/' + id + '/qualifying.json').catch(() => []) : [], y >= 2021 ? races(y + '/constructors/' + id + '/sprint.json').catch(() => []) : []]);
   } catch (e) { if (TEAM_Y === y) box.innerHTML = errBox(e); return; }
   if (TEAM_Y !== y || !document.body.contains(box)) return;
   const R = res.slice().sort(by(r => +r.round)), M = {};
