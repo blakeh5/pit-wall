@@ -405,7 +405,7 @@ const Router = {
     const h = location.hash.replace(/^#/, '') || '/';
     const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || '');
     const tok = ++this.token; const main = $('#main');
-    setChips(null); setTheme(null);
+    setChips(null); ERA = null; setTheme(null);
     for (const r of ROUTES) {
       const m = path.match(r.re); if (!m) continue;
       const args = m.slice(1).map(x => x == null ? undefined : decodeURIComponent(x));
@@ -420,6 +420,7 @@ const Router = {
         drawCharts(main);
         r.fn.after && r.fn.after(main, args, q);
         countUp(main);
+        if ($('#wxb')) fillWeather();
         const hashSec = q.get('s'); if (hashSec) { const el = document.getElementById(hashSec); if (el) el.scrollIntoView(); }
       } catch (e) { console.warn(e); if (tok === this.token) main.innerHTML = '<div class="wrap"><h1 class="page">Something went wrong</h1>' + errBox(e) + footer() + '</div>'; }
       return;
@@ -429,7 +430,7 @@ const Router = {
 };
 const stale = tok => tok !== Router.token;
 function footer() {
-  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
+  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
 }
 
 /* ---------- Header behaviour ---------- */

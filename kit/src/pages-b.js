@@ -50,7 +50,7 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const teams = []; R.forEach(o => { const c = o.x.Constructor, t = teams[teams.length - 1]; if (t && t.C.constructorId === c.constructorId) { t.to = +o.r.season; t.n++; } else teams.push({ C: c, from: +o.r.season, to: +o.r.season, n: 1 }); });
   const lastC = R.length ? R[R.length - 1].x.Constructor : null;
   const subTxt = [D.nationality, D.dateOfBirth ? 'born ' + fmtDate(new Date(D.dateOfBirth + 'T12:00:00'), false) + (seasonDone(S[S.length - 1]?.y || 0) ? '' : ' (age ' + age(D.dateOfBirth) + ')') : '', D.permanentNumber ? 'car #' + D.permanentNumber : '', D.code].filter(Boolean).map(esc).join(' · ');
-  if (lastC) setTheme(lastC.constructorId);
+  if (lastC) setTheme(lastC.constructorId, +R[R.length - 1].r.season);
   const seasonsN = uniq(R.map(o => o.r.season)).length;
   let h = xhero({ eyebrow: icon('helmet', '', 13) + ' ' + (lastC ? esc(lastC.name) : 'Driver'), title: '<small>' + esc(D.givenName) + ' </small>' + esc(D.familyName), ghost: D.permanentNumber || D.code || '', sw: lastC ? themeOf(lastC.constructorId).slice(0, 2) : null, sub: subTxt,
     stats: [[R.length, 'Races'], [seasonsN, 'Seasons'], [teams.length ? uniq(teams.map(t => t.C.constructorId)).length : 0, 'Teams'], [Math.round(pts), 'Points']] });
@@ -203,8 +203,9 @@ async function loadLineup(y) {
   if (!L.length) { box.innerHTML = '<div class="card empty">No race results for ' + y + '.</div>'; return; }
   const sprR = {}; spr.forEach(r => (r.SprintResults || []).forEach(x => { sprR[x.Driver.driverId + '|' + r.round] = num(x.points); }));
   L.forEach(d => { let c = 0; d.cum = R.map(r => (c += (d.res[r.round] ? num(d.res[r.round].points) : 0) + (sprR[d.D.driverId + '|' + r.round] || 0))); });
-  const S = TEAM.S.find(o => o.y === y), cols = [TEAM.ca, TEAM.cb, '#8A8F98', '#B4B8BE', '#6B7079', '#C9CDD2'];
-  let h = '<div class="lsum">' + (S ? '<b>' + ordinal(S.s.position) + '</b> in the constructors’ championship · <b>' + fmtPts(S.s.points) + '</b> pts · <b>' + S.s.wins + '</b> win' + (S.s.wins === '1' ? '' : 's') : y < 1958 ? 'No constructors’ championship before 1958' : 'Season in progress') + ' · ' + R.length + ' race' + (R.length === 1 ? '' : 's') + ' · <a href="#/season/' + y + '">' + y + ' season ›</a></div>';
+  ERA = y; setTheme(id, y); const [ea, eb] = themeOf(id, y), era = eraOf(id, y) && eraOf(id, CUR) !== eraOf(id, y);
+  const S = TEAM.S.find(o => o.y === y), cols = [ea, eb, '#8A8F98', '#B4B8BE', '#6B7079', '#C9CDD2'];
+  let h = '<div class="lsum">' + (S ? '<b>' + ordinal(S.s.position) + '</b> in the constructors’ championship · <b>' + fmtPts(S.s.points) + '</b> pts · <b>' + S.s.wins + '</b> win' + (S.s.wins === '1' ? '' : 's') : y < 1958 ? 'No constructors’ championship before 1958' : 'Season in progress') + ' · ' + R.length + ' race' + (R.length === 1 ? '' : 's') + ' · <a href="#/season/' + y + '">' + y + ' season ›</a>' + (era ? '<span class="eratag"><i style="background:' + ea + '"></i><i style="background:' + eb + '"></i>' + y + ' livery colours</span>' : '') + '</div>';
   h += '<div class="dcards">' + L.map((d, i) => '<a class="dcard' + (i === 1 ? ' alt' : i > 1 ? ' res' : '') + '" href="#/driver/' + d.D.driverId + '">' + (d.num ? '<div class="no">' + esc(d.num) + '</div>' : '') +
     '<div class="code">' + esc(dshort(d.D)) + (d.D.nationality ? '<span class="flagc">' + esc(d.D.nationality) + '</span>' : '') + '</div><div class="fn">' + esc(d.D.givenName) + '</div><div class="ln">' + esc(d.D.familyName) + '</div>' +
     '<div class="ds"><div><b>' + cnt(Math.round(d.pts) === d.pts ? d.pts : fmtPts(d.pts)) + '</b><span>Points</span></div><div><b>' + cnt(d.wins) + '</b><span>Wins</span></div><div><b>' + cnt(d.pods) + '</b><span>Podiums</span></div><div><b>' + (d.best < 99 ? ordinal(d.best) : '—') + '</b><span>Best</span></div></div>' +

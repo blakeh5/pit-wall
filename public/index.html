@@ -478,6 +478,54 @@ a.champ .hsub{opacity:.9}
 @media(max-width:600px){.xhero .hart,.xhero.trackh .hart{width:62%;right:0;top:4%;bottom:4%;opacity:.35}}
 .xhero .swatches~.eyebrow,.xhero .eyebrow{padding-right:52px}
 .nh-art{top:8%;bottom:8%;height:auto;transform:none;right:3%;width:46%}.nh-art svg{height:100%;width:100%}@media(max-width:440px){.nh-art{width:70%;right:0;opacity:.5}}
+
+/* ---------- title calculator ---------- */
+.tcalc-head{display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,var(--acc-dark),color-mix(in srgb,var(--acc) 70%,var(--acc-dark)));color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 12px;box-shadow:0 10px 26px color-mix(in srgb,var(--acc) 25%,rgba(0,0,0,.2))}
+.tcalc-head .big{font-size:3rem;font-weight:900;font-style:italic;line-height:1;min-width:48px;text-align:center;color:#FFD54A}
+.tcalc-head .big svg{width:40px;height:40px}
+.tcalc-head b{display:block;font-size:1.15rem;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.1}
+.tcalc-head>div>span{font-size:.84rem;opacity:.88}
+.reach{display:grid;gap:8px}
+a.rrow{display:grid;grid-template-columns:64px 1fr 74px;gap:10px;align-items:center;text-decoration:none}
+.rrow .rn b{display:block;font-weight:900;font-style:italic;letter-spacing:.06em}
+.rrow .rn small,.rrow .rv small{display:block;font-size:.68rem;color:var(--muted);font-weight:600;font-style:normal}
+.rrow .rb{position:relative;height:22px;border-radius:6px;background:var(--card2);display:flex;overflow:visible}
+.rrow .rb .now{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 70%,#000),var(--tc));border-radius:6px 0 0 6px;animation:growx .9s var(--ease) both;transform-origin:0 50%}
+.rrow .rb .can{display:block;height:100%;background:repeating-linear-gradient(115deg,color-mix(in srgb,var(--tc) 35%,transparent) 0 5px,transparent 5px 9px);border-radius:0 6px 6px 0;animation:fadein 1.2s .5s both}
+.rrow .rb .lead{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);border-radius:1px}
+.rrow .rv{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.scen{display:grid;gap:4px}
+.srow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;font-size:.86rem;padding:6px 10px;border-radius:9px;background:var(--card2)}
+.srow b{font-style:italic}
+.srow .ok{color:var(--muted)}.srow .win{color:var(--good);font-weight:800}
+a.tstrip{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;padding:10px 14px;margin:0 0 12px;box-shadow:var(--shadow)}
+a.tstrip b{font-size:1.6rem;font-weight:900;font-style:italic;color:var(--acc-text)}
+a.tstrip span{font-size:.88rem;flex:1}
+a.tstrip em{font-style:normal;font-weight:800;color:var(--acc-text);font-size:.82rem;white-space:nowrap}
+.tcalc-head.done .big{color:#FFD54A}
+
+/* ---------- calendar + weather ---------- */
+.nxextra{margin-bottom:12px}.nxextra .card{margin:0}
+.calx .row{gap:8px}
+.wx{background:linear-gradient(160deg,#16222F,#22364A);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.15);height:100%}
+.wxh{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85;display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.wx .loading{color:#fff;padding:12px 0}.wx .explain{color:rgba(255,255,255,.7)}.wx .explain a{color:#fff}
+.wxdays{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.wxd{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 6px;text-align:center;min-width:0}
+.wxd.race{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35)}
+.wxd .wd{font-weight:900;font-size:.82rem;font-style:italic;text-transform:uppercase}
+.wxd .ws{font-size:.62rem;opacity:.75;min-height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxd .we{font-size:2rem;line-height:1.2;margin:2px 0}
+.wxd .wt{font-size:.82rem;opacity:.85}.wxd .wt b{font-size:1.1rem;opacity:1}
+.wxd .wr{height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin:6px 4px 4px;overflow:hidden}.wxd .wr i{display:block;height:100%;background:#5DB7FF}
+.wxd .wl{font-size:.64rem;opacity:.75}
+.wxtyp{display:flex;gap:14px;margin-bottom:8px}
+.wxbig b{display:block;font-size:2rem;font-weight:900;font-style:italic;line-height:1}.wxbig b small{font-size:.5em;opacity:.7}
+.wxbig span{font-size:.72rem;opacity:.75}
+.wxdays.yrs .we{font-size:1.5rem}
+.eratag{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-size:.74rem;font-weight:700;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:1px 8px 1px 5px}
+.eratag i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tcalc-head .big span{font-size:inherit;opacity:1}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem('pw.theme')||'"system"');var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.size=JSON.parse(localStorage.getItem('pw.size')||'"normal"')}catch(e){}</script>
 </head>
@@ -493,7 +541,7 @@ a.champ .hsub{opacity:.9}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261206.1138';
+const BUILD='20261206.1144';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -901,7 +949,7 @@ const Router = {
     const h = location.hash.replace(/^#/, '') || '/';
     const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || '');
     const tok = ++this.token; const main = $('#main');
-    setChips(null); setTheme(null);
+    setChips(null); ERA = null; setTheme(null);
     for (const r of ROUTES) {
       const m = path.match(r.re); if (!m) continue;
       const args = m.slice(1).map(x => x == null ? undefined : decodeURIComponent(x));
@@ -916,6 +964,7 @@ const Router = {
         drawCharts(main);
         r.fn.after && r.fn.after(main, args, q);
         countUp(main);
+        if ($('#wxb')) fillWeather();
         const hashSec = q.get('s'); if (hashSec) { const el = document.getElementById(hashSec); if (el) el.scrollIntoView(); }
       } catch (e) { console.warn(e); if (tok === this.token) main.innerHTML = '<div class="wrap"><h1 class="page">Something went wrong</h1>' + errBox(e) + footer() + '</div>'; }
       return;
@@ -925,7 +974,7 @@ const Router = {
 };
 const stale = tok => tok !== Router.token;
 function footer() {
-  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
+  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
 }
 
 /* ---------- Header behaviour ---------- */
@@ -1259,16 +1308,17 @@ const hexRGB = h => { h = String(h).replace('#', ''); if (h.length === 3) h = h.
 const rgbHex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 const mixC = (a, b, t) => { const x = hexRGB(a), y = hexRGB(b); return rgbHex(x.map((v, i) => v + (y[i] - v) * t)); };
 const lumC = h => { const [r, g, b] = hexRGB(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
-function themeOf(id) {
+function themeOf(id, y) {
+  const e = eraOf(id, y === undefined ? ERA : y); if (e) return e;
   if (THEMES[id]) return THEMES[id];
-  const p = teamColour(id); return [p, mixC(p, '#8A8F98', .5), mixC(p, '#000000', .84)];
+  const p = baseTeamColour(id); return [p, mixC(p, '#8A8F98', .5), mixC(p, '#000000', .84)];
 }
 const inkOn = c => lumC(c) > .42 ? '#111' : '#fff';
-function setTheme(id) {
+function setTheme(id, y) {
   const r = document.documentElement.style, meta = document.querySelector('meta[name=theme-color]');
   const keys = ['--acc', '--acc2', '--acc-dark', '--acc-ink', '--acc-text-l', '--acc-text-d', '--acc2-ink'];
   if (!id) { keys.forEach(k => r.removeProperty(k)); if (meta) meta.content = '#1B1E24'; document.body.removeAttribute('data-team'); return; }
-  const [a, b, d] = themeOf(id), L = lumC(a);
+  const [a, b, d] = themeOf(id, y), L = lumC(a);
   r.setProperty('--acc', a); r.setProperty('--acc2', b); r.setProperty('--acc-dark', d);
   r.setProperty('--acc-ink', inkOn(a)); r.setProperty('--acc2-ink', inkOn(b));
   r.setProperty('--acc-text-l', L > .3 ? mixC(a, '#000000', L > .55 ? .55 : .38) : a);
@@ -1364,6 +1414,184 @@ function teamCard(C, o = {}) {
     (o.pts != null ? '<span class="tpts">' + o.pts + '<small>PTS</small></span>' : '') + (o.bar != null ? '<span class="tbar"><i style="width:' + o.bar + '%"></i></span>' : '') + '</a>';
 }
 
+/* ===== Era liveries, title calculator, calendar export, race-weekend weather ===== */
+
+/* ---------- Liveries by era: [from, to, [primary, secondary, deep base]] ---------- */
+const LIVERY = {
+  mclaren: [[1968, 1973, ['#F58220', '#3A3F44', '#1C1006']], [1974, 1996, ['#E10600', '#C8CCD0', '#2A0303']], [1997, 2005, ['#9AA4AA', '#1E1E1E', '#121416']],
+    [2006, 2014, ['#B8BEC3', '#E10600', '#14171A']], [2015, 2016, ['#4A5056', '#E10600', '#111317']], [2017, 2017, ['#FF8000', '#3A3F44', '#1A1C20']]],
+  williams: [[1977, 1983, ['#2E8B57', '#1E5AA8', '#06200F']], [1984, 1993, ['#1E3A8A', '#F2C200', '#08122E']], [1994, 1997, ['#1B2A6B', '#C8102E', '#08102A']],
+    [1998, 1999, ['#C8102E', '#1B2A6B', '#200508']], [2000, 2005, ['#1C4FA0', '#9AA4AA', '#08142E']], [2006, 2013, ['#13294B', '#9AA4AA', '#060E1C']], [2014, 2018, ['#1F4FA0', '#D7192B', '#0B1A33']]],
+  team_lotus: [[1958, 1967, ['#2E6B3A', '#E8B800', '#0A1C0F']], [1968, 1971, ['#C8102E', '#C9A227', '#200508']], [1972, 1978, ['#1A1A1A', '#C9A227', '#0A0A0A']],
+    [1979, 1980, ['#2E6B3A', '#C8102E', '#0A1C0F']], [1981, 1986, ['#1A1A1A', '#C9A227', '#0A0A0A']], [1987, 1990, ['#F2C200', '#1E5AA8', '#1C1800']], [1991, 1994, ['#2E6B3A', '#C8CCD0', '#0A1C0F']]],
+  benetton: [[1986, 1993, ['#12A36E', '#2B5BD7', '#06200F']], [1994, 2001, ['#2B6CD7', '#12A36E', '#08142E']]],
+  brabham: [[1962, 1975, ['#1E5A3A', '#C9A227', '#06180F']], [1976, 1981, ['#C8102E', '#C8CCD0', '#200508']], [1982, 1987, ['#1E3A8A', '#C8CCD0', '#08122E']], [1988, 1992, ['#1E5AA8', '#C8CCD0', '#081A33']]],
+  renault: [[1977, 1985, ['#F2C200', '#1E1E1E', '#1C1800']], [2002, 2007, ['#1E5AA8', '#F2C200', '#08142E']], [2008, 2009, ['#F58220', '#1E5AA8', '#1C0F04']], [2010, 2011, ['#F2C200', '#1E1E1E', '#1C1800']], [2016, 2020, ['#FFD800', '#1E1E1E', '#1C1800']]],
+  jordan: [[1991, 1991, ['#2E8B57', '#1E5AA8', '#06200F']], [1992, 1992, ['#1E5AA8', '#C8CCD0', '#081A33']], [1993, 1995, ['#2EA8A0', '#F2C200', '#06201E']], [1996, 2005, ['#F0C400', '#1E1E1E', '#1C1800']]],
+  mercedes: [[1954, 1955, ['#C0C6CC', '#1E1E1E', '#16181A']], [2020, 2021, ['#00D2BE', '#3A3F44', '#050505']], [2022, 2023, ['#00D2BE', '#9AA4AA', '#0A0C0D']], [2024, 2025, ['#00D7B6', '#3A3F44', '#050505']]],
+  sauber: [[1993, 1996, ['#2A2A2A', '#9AA4AA', '#0A0A0A']], [1997, 2005, ['#1F4E9C', '#2EA8A0', '#081A33']], [2010, 2018, ['#4A5056', '#9AA4AA', '#111317']]],
+  tyrrell: [[1970, 1998, ['#1F3E8F', '#4FA3E0', '#0A1430']]],
+  ferrari: [[1950, 2100, ['#E8002D', '#FFCE00', '#2A0109']]]
+};
+LIVERY.lotus = LIVERY.team_lotus;
+let ERA = null; /* season the page is about; null = today */
+function eraOf(id, y) { const L = LIVERY[id]; if (!L || !y) return null; const m = L.find(([a, b]) => y >= a && y <= b); return m ? m[2] : null; }
+const baseTeamColour = teamColour;
+teamColour = function (id) { return eraOf(id, ERA) ? eraOf(id, ERA)[0] : baseTeamColour(id); };
+
+/* ---------- Title calculator ---------- */
+const GP_PTS = y => y >= 2010 ? [25, 18, 15, 12, 10, 8, 6, 4, 2, 1] : y >= 2003 ? [10, 8, 6, 5, 4, 3, 2, 1] : [10, 6, 4, 3, 2, 1];
+function maxRace(y, r, last) { if (y === 2014 && last) return 50; return y >= 2019 && y <= 2024 ? 26 : y >= 2010 ? 25 : 10; }
+const maxSprint = y => y === 2021 ? 3 : y >= 2022 ? 8 : 0;
+const hasSprint = r => !!(r.Sprint || (r.SprintResults && r.SprintResults.length));
+/* points still available after the first k scheduled rounds have been run */
+function leftAfter(y, sched, k) { return sum(sched.slice(k).map((r, i) => maxRace(y, r, k + i === sched.length - 1) + (hasSprint(r) ? maxSprint(y) : 0))); }
+
+function titleCalc(y, sched, rcs, prog, dsl) {
+  if (y < 1991 || !dsl.length || !sched.length) return null;
+  const S = sched.slice().sort(by(r => +r.round)), done = rcs.length, live = done < S.length;
+  const left = leftAfter(y, S, done), L = dsl[0], Lp = num(L.points);
+  const alive = dsl.filter(s => num(s.points) + left >= Lp);
+  /* when it was settled: first round after which the leader's lead beat everything still available */
+  let clinch = null;
+  const ids = Object.keys(prog);
+  for (let i = 0; i < done; i++) {
+    const order = ids.slice().sort((a, b) => prog[b].cum[i] - prog[a].cum[i]); const a = prog[order[0]], b = prog[order[1]]; if (!a || !b) continue;
+    if (a.cum[i] - b.cum[i] > leftAfter(y, S, i + 1)) { clinch = { i, D: a.D, C: a.C, r: rcs[i], spare: S.length - (i + 1) }; break; }
+  }
+  return { y, S, done, live, left, L, Lp, alive, clinch };
+}
+function titleSection(t, prog) {
+  if (!t) return '';
+  const { y, S, done, live, left, L, Lp, alive, clinch } = t;
+  let h = '';
+  if (live && alive.length > 1) {
+    const rem = S.length - done, nxt = S[done], spr = S.slice(done).filter(hasSprint).length;
+    h += '<div class="tcalc-head"><div class="big">' + cnt(alive.length) + '</div><div><b>drivers can still win the ' + y + ' title</b><span>' + rem + ' race' + (rem === 1 ? '' : 's') + (spr ? ' and ' + spr + ' sprint' + (spr === 1 ? '' : 's') : '') + ' left · up to ' + left + ' points still available</span></div></div>';
+    const top = Math.max(...alive.map(s => num(s.points) + left));
+    h += '<div class="card"><div class="cardtitle">Where each contender can get to</div><div class="reach">' + alive.map((s, i) => {
+      const p = num(s.points), C = s.Constructors?.[s.Constructors.length - 1], gap = Lp - p;
+      return '<a class="rrow" href="#/driver/' + s.Driver.driverId + '" style="--tc:' + tc(C) + '"><span class="rn"><b>' + esc(dshort(s.Driver)) + '</b><small>' + (i ? gap + ' behind' : 'leads') + '</small></span><span class="rb"><i class="now" style="width:' + (p / top * 100) + '%"></i><i class="can" style="width:' + (left / top * 100) + '%"></i><em class="lead" style="left:' + (Lp / top * 100) + '%"></em></span><span class="rv">' + fmtPts(p) + '<small>max ' + fmtPts(p + left) + '</small></span></a>';
+    }).join('') + '</div><div class="legend"><span><i style="--c:var(--acc)"></i>Points now</span><span><i style="--c:repeating-linear-gradient(90deg,var(--grey) 0 3px,transparent 3px 6px)"></i>Still available</span><span><i style="--c:var(--text);width:2px;height:12px"></i>Leader’s total</span></div>' +
+      '<p class="explain">' + alive.slice(1).map(s => esc(dlast(s.Driver)) + ' needs ' + fmtPts(Lp - num(s.points) + 1) + ' more points than ' + esc(dlast(L.Driver))).join('; ') + ' over the remaining rounds to finish ahead (level on points goes to countback: most wins, then most second places).</p></div>';
+    /* next-race clinch scenarios against the nearest rival */
+    const R = alive[1], Rp = num(R.points), P = GP_PTS(y);
+    if (nxt) {
+      const after = leftAfter(y, S, done + 1), nSpr = hasSprint(nxt);
+      const rows = P.map((pl, k) => { const need = Lp + pl - Rp - after - (nSpr ? maxSprint(y) : 0); return { k, need }; }).concat([{ k: 'DNF', need: Lp - Rp - after - (nSpr ? maxSprint(y) : 0) }]);
+      const can = rows.some(r => r.need > 0);
+      h += '<div class="card"><div class="cardtitle">Could it be settled at the ' + esc(shortRace(nxt)) + '?</div>';
+      if (!can) h += '<p class="explain" style="margin:0">No. Whatever happens at the ' + esc(shortRace(nxt)) + ', ' + esc(dlast(R.Driver)) + ' will still be in the fight' + (rem > 1 ? '.' : ' until the end.') + '</p>';
+      else h += '<p class="explain">' + esc(dlast(L.Driver)) + ' is champion after the ' + esc(shortRace(nxt)) + ' if ' + esc(dlast(R.Driver)) + ' finishes outside the positions below' + (nSpr ? ' (this assumes ' + esc(dlast(R.Driver)) + ' also wins the sprint)' : '') + '.</p><div class="scen">' + (() => {
+        const outOf = r => { if (r.need <= 0) return '<span class="ok">Title still open</span>'; const pos = P.findIndex(v => v < r.need); return pos === 0 ? '<span class="win">Champion whatever ' + esc(dlast(R.Driver)) + ' does</span>' : '<span>' + esc(dlast(R.Driver)) + ' must finish <b>' + ordinal(pos === -1 ? P.length : pos) + '</b> or better</span>'; };
+        const lab = k => k === 'DNF' ? 'no points' : ordinal(k + 1), g = [];
+        rows.forEach(r => { const o = outOf(r), last = g[g.length - 1]; if (last && last.o === o && r.k !== 'DNF') last.to = r.k; else g.push({ from: r.k, to: r.k, o }); });
+        return g.map(x => '<div class="srow"><b>' + esc(dshort(L.Driver)) + ' ' + (x.from === x.to ? lab(x.from) : lab(x.from) + '–' + lab(x.to)) + '</b>' + x.o + '</div>').join('');
+      })() + '</div><p class="explain">Uses the ' + y + ' points for a Grand Prix (' + P.slice(0, 3).join(', ') + '…). Ties are settled on countback.</p>';
+      h += '</div>';
+    }
+  } else if (clinch || !live) {
+    const ch = clinch || { D: L.Driver, r: S[S.length - 1], spare: 0 };
+    h += '<div class="tcalc-head done"><div class="big">' + icon('trophy', '', 30) + '</div><div><b>' + esc(dname(ch.D)) + (live ? ' has clinched the ' : ' won the ') + y + ' title</b><span>' + (clinch ? 'Settled at the ' + esc(shortRace(ch.r)) + (ch.spare ? ', with ' + ch.spare + ' race' + (ch.spare === 1 ? '' : 's') + ' to spare' : ', the final round') : 'Decided at the final round') + '</span></div></div>';
+  }
+  /* chart: leader against the runner-up's best possible total */
+  const ids = Object.keys(prog); if (done > 1 && ids.length > 1) {
+    const fin = ids.slice().sort((a, b) => prog[b].cum[done - 1] - prog[a].cum[done - 1]), A = prog[fin[0]], B = prog[fin[1]];
+    const best = B.cum.map((v, i) => v + leftAfter(y, S, i + 1)), xt = t.S.slice(0, done).map((r, i) => [i + 1, String(r.round)]);
+    h += '<div class="card"><div class="cardtitle">When ' + (t.live && alive.length > 1 ? 'it could be' : 'it was') + ' settled</div>' + chart('line', { alt: 'Leader’s points against the runner-up’s best possible total', series: [
+      { name: dlast(A.D), label: dshort(A.D), color: tc(A.C), bold: true, w: 3.5, pts: A.cum.map((v, i) => [i + 1, v, dname(A.D) + ' after ' + shortRace(t.S[i] || {}) + ': ' + fmtPts(v)]) },
+      { name: dlast(B.D), label: dshort(B.D), color: 'var(--grey)', w: 2, pts: B.cum.map((v, i) => [i + 1, v, dname(B.D) + ': ' + fmtPts(v)]) },
+      { name: dlast(B.D) + ' best case', label: 'MAX', color: 'var(--grey)', dash: '4 4', w: 2, pts: best.map((v, i) => [i + 1, v, dname(B.D) + ' could still reach ' + fmtPts(v)]) }], xTicks: xt, yMin: 0, endLabels: true }) +
+      '<p class="explain">The dashed line is the most ' + esc(dlast(B.D)) + ' could still finish with after each round. Once ' + esc(dlast(A.D)) + '’s line passes it, the title is settled.</p></div>';
+  }
+  return h;
+}
+
+/* ---------- Add to calendar ---------- */
+const SESS = [['FirstPractice', 'Practice 1', 60], ['SecondPractice', 'Practice 2', 60], ['ThirdPractice', 'Practice 3', 60], ['SprintShootout', 'Sprint Shootout', 45], ['SprintQualifying', 'Sprint Qualifying', 45], ['Sprint', 'Sprint', 60], ['Qualifying', 'Qualifying', 60]];
+function sessionsOf(r, all = true) {
+  const out = [];
+  const mk = (o, name, mins, main) => { if (!o || !o.date) return; const timed = !!o.time; const d = new Date(o.date + 'T' + (o.time || '12:00:00Z').replace(/Z?$/, 'Z')); out.push({ name, d, mins, timed, main }); };
+  if (all) SESS.forEach(([k, n, m]) => mk(r[k], n, m, k === 'Qualifying'));
+  mk({ date: r.date, time: r.time }, 'Race', 120, true);
+  return out.sort((a, b) => a.d - b.d);
+}
+const icsTime = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
+function icsFold(l) { const o = []; while (l.length > 74) { o.push(l.slice(0, 74)); l = ' ' + l.slice(74); } o.push(l); return o.join('\r\n'); }
+function icsFor(list, all, name) {
+  const now = icsTime(new Date()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pit Wall//f1.kvpv.com.au//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(name)];
+  list.forEach(r => sessionsOf(r, all).forEach(s => {
+    const C = r.Circuit, url = 'https://f1.kvpv.com.au/#/race/' + r.season + '/' + r.round;
+    L.push('BEGIN:VEVENT', 'UID:pitwall-' + r.season + '-' + r.round + '-' + s.name.toLowerCase().replace(/\s+/g, '') + '@f1.kvpv.com.au', 'DTSTAMP:' + now);
+    if (s.timed) L.push('DTSTART:' + icsTime(s.d), 'DTEND:' + icsTime(new Date(s.d.getTime() + s.mins * 60e3)));
+    else { const ds = (s.d.toISOString().slice(0, 10)).replace(/-/g, ''); L.push('DTSTART;VALUE=DATE:' + ds); }
+    L.push('SUMMARY:' + icsEsc('F1 ' + shortRace(r) + ' · ' + s.name), 'LOCATION:' + icsEsc(C.circuitName + ', ' + C.Location.locality + ', ' + C.Location.country),
+      'DESCRIPTION:' + icsEsc('Round ' + r.round + ' of the ' + r.season + ' Formula One season.\nStats and results: ' + url), 'URL:' + url);
+    if (s.main && s.timed) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(shortRace(r) + ' ' + s.name + ' starts in 30 minutes'), 'TRIGGER:-PT30M', 'END:VALARM');
+    L.push('END:VEVENT');
+  }));
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n') + '\r\n';
+}
+let CALS = {};
+function calButtons(key, list, o = {}) {
+  CALS[key] = { list, name: o.name || 'Formula One' };
+  const one = list.length === 1 ? list[0] : null;
+  let g = '';
+  if (one) { const s = sessionsOf(one, false)[0]; if (s && s.timed) { const e = new Date(s.d.getTime() + 120 * 60e3); g = '<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('F1 ' + shortRace(one) + ' · Race') + '&dates=' + icsTime(s.d) + '/' + icsTime(e) + '&location=' + encodeURIComponent(one.Circuit.circuitName + ', ' + one.Circuit.Location.country) + '&details=' + encodeURIComponent('https://f1.kvpv.com.au/#/race/' + one.season + '/' + one.round) + '">' + icon('cal', '', 15) + ' Google Calendar</a>'; } }
+  return '<div class="calx"><div class="row"><button class="btn pri" data-cal="' + key + '" data-all="1">' + icon('cal', '', 15) + ' ' + (o.label || 'Add to calendar') + '</button>' + (o.racesOnly ? '<button class="btn" data-cal="' + key + '" data-all="0">Races only</button>' : '') + g + '</div>' +
+    (o.note === false ? '' : '<p class="explain" style="margin:6px 0 0">' + (one ? 'Every session that weekend' : 'Every session of every remaining weekend') + ', in your own time zone, with a 30-minute reminder before qualifying and the race. On iPhone, tap the file and choose Add All.</p>') + '</div>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cal]'); if (!b) return; const c = CALS[b.dataset.cal]; if (!c) return; tick();
+  const all = b.dataset.all === '1', txt = icsFor(c.list, all, c.name), fn = (c.name.replace(/[^A-Za-z0-9 ]+/g, '').trim().replace(/\s+/g, '-') || 'F1') + (all ? '' : '-races') + '.ics';
+  const url = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a');
+  a.href = url; a.download = fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+});
+
+/* ---------- Race-weekend weather (Open-Meteo, no key needed) ---------- */
+async function wxJSON(url, ttl) {
+  const key = 'wx:' + url, hit = await Cache.get(key);
+  if (hit && Date.now() - hit.t < ttl) return hit.d;
+  const r = await fetch(url); if (!r.ok) throw new Error('Weather HTTP ' + r.status);
+  const d = await r.json(); await Cache.set(key, { t: Date.now(), d }); return d;
+}
+function wxIcon(c) {
+  if (c == null) return ['❔', 'No data'];
+  if (c === 0) return ['☀️', 'Sunny']; if (c <= 2) return ['🌤️', 'Partly cloudy']; if (c === 3) return ['☁️', 'Cloudy']; if (c <= 48) return ['🌫️', 'Fog'];
+  if (c <= 57) return ['🌦️', 'Drizzle']; if (c <= 67) return ['🌧️', 'Rain']; if (c <= 77) return ['🌨️', 'Snow']; if (c <= 82) return ['🌦️', 'Showers']; if (c <= 86) return ['🌨️', 'Snow showers']; return ['⛈️', 'Thunderstorms'];
+}
+let WXR = null;
+function wxBox(r) { WXR = r; return '<div class="wx" id="wx"><div class="wxh">' + icon('globe', '', 15) + ' Weekend weather at ' + esc(r.Circuit.Location.locality) + '</div><div id="wxb">' + loading('Checking the forecast…') + '</div></div>'; }
+const ymd = d => d.toISOString().slice(0, 10);
+async function fillWeather() {
+  const box = $('#wxb'), r = WXR; if (!box || !r) return;
+  const lat = r.Circuit.Location.lat, lon = r.Circuit.Location.long, race = new Date(r.date + 'T12:00:00Z');
+  const first = r.FirstPractice?.date ? new Date(r.FirstPractice.date + 'T12:00:00Z') : new Date(race.getTime() - 2 * DAYMS);
+  const daysOut = (race - Date.now()) / DAYMS, sess = sessionsOf(r, true);
+  try {
+    if (daysOut <= 15 && daysOut > -1) {
+      const d = await wxJSON('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=auto&start_date=' + ymd(first) + '&end_date=' + ymd(race), 2 * HOUR);
+      const D = d.daily || {}; if (!D.time) throw new Error('no forecast');
+      box.innerHTML = '<div class="wxdays">' + D.time.map((t, i) => {
+        const [em, tx] = wxIcon(D.weather_code[i]), rain = D.precipitation_probability_max?.[i] ?? 0, dt = new Date(t + 'T12:00:00Z');
+        const ss = sess.filter(s => ymd(s.d) === t).map(s => s.name.replace('Practice ', 'FP').replace('Qualifying', 'Quali'));
+        return '<div class="wxd' + (t === r.date ? ' race' : '') + '"><div class="wd">' + DAY[dt.getUTCDay()] + ' ' + dt.getUTCDate() + '</div><div class="ws">' + (ss.join(' · ') || '&nbsp;') + '</div><div class="we" title="' + tx + '">' + em + '</div><div class="wt"><b>' + Math.round(D.temperature_2m_max[i]) + '°</b> ' + Math.round(D.temperature_2m_min[i]) + '°</div><div class="wr"><i style="width:' + rain + '%"></i></div><div class="wl">' + rain + '% rain · ' + Math.round(D.wind_speed_10m_max[i]) + ' km/h</div></div>';
+      }).join('') + '</div><p class="explain" style="margin:8px 0 0">Forecast by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, local track time. It firms up closer to the weekend.</p>';
+    } else if (daysOut > 15) {
+      const md = r.date.slice(5), yNow = new Date().getUTCFullYear(), yrs = [1, 2, 3, 4, 5].map(k => yNow - k);
+      const res = await Promise.all(yrs.map(yy => wxJSON('https://archive-api.open-meteo.com/v1/archive?latitude=' + lat + '&longitude=' + lon + '&start_date=' + yy + '-' + md + '&end_date=' + yy + '-' + md + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto', 30 * DAYMS).catch(() => null)));
+      const ok = res.map((d, i) => d && d.daily && d.daily.time ? { y: yrs[i], c: d.daily.weather_code[0], hi: d.daily.temperature_2m_max[0], lo: d.daily.temperature_2m_min[0], rain: d.daily.precipitation_sum[0] } : null).filter(Boolean);
+      if (!ok.length) throw new Error('no history');
+      const wet = ok.filter(o => o.rain >= 1).length, hi = Math.round(sum(ok.map(o => o.hi)) / ok.length), lo = Math.round(sum(ok.map(o => o.lo)) / ok.length);
+      box.innerHTML = '<div class="wxtyp"><div class="wxbig"><b>' + hi + '°</b><span>typical high · low ' + lo + '°</span></div><div class="wxbig"><b>' + wet + '<small>/' + ok.length + '</small></b><span>recent years wet on ' + fmtDate(race, false).replace(/,? \d{4}$/, '') + '</span></div></div><div class="wxdays yrs">' +
+        ok.map(o => { const [em, tx] = wxIcon(o.c); return '<div class="wxd"><div class="wd">' + o.y + '</div><div class="we" title="' + tx + '">' + em + '</div><div class="wt"><b>' + Math.round(o.hi) + '°</b> ' + Math.round(o.lo) + '°</div><div class="wl">' + (o.rain >= 1 ? o.rain.toFixed(0) + ' mm rain' : 'dry') + '</div></div>'; }).join('') +
+        '</div><p class="explain" style="margin:8px 0 0">The forecast opens about two weeks before the race. Until then, this is what race day looked like at the track in recent years (<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> history).</p>';
+    } else box.closest('.wx').remove();
+  } catch (e) { console.warn(e); box.innerHTML = '<p class="explain" style="margin:0">The weather service didn’t answer. Try again later.</p>'; }
+}
+
 /* ===== Home, Season, Race ===== */
 function mergeSprint(res, spr) {
   const m = new Map(spr.map(r => [r.round, r.SprintResults || []]));
@@ -1429,6 +1657,9 @@ route(/^\/$/, async (p, q, tok) => {
   if (!nx) { try { const ns = await races((season + 1) + '.json', { single: true, ttl: 6 * HOUR }); nx = ns.find(r => raceDate(r).getTime() > now); } catch (e) { } }
   const prog = progress(rcs), tprog = teamProgress(rcs), last = rcs[rcs.length - 1];
   let h = '<h1 class="sr">Pit Wall: ' + y + ' season at a glance</h1>' + nextHero(nx);
+  if (nx) h += '<div class="grid g2 nxextra"><div>' + wxBox(nx) + '</div><div class="card">' + calButtons('next', [nx], { label: 'Add this weekend', name: 'F1 ' + shortRace(nx) }) + '</div></div>';
+  const tcHome = y === season ? titleCalc(y, sched, rcs, prog, dsl) : null;
+  if (tcHome && tcHome.live && tcHome.alive.length > 1) h += '<a class="tstrip" href="#/season/' + y + '?s=calc"><b>' + tcHome.alive.length + '</b><span>drivers can still win the title · ' + tcHome.left + ' points left</span><em>Title calculator ›</em></a>';
   if (!nx && dsl[0] && seasonDone(y)) { const ch = dsl[0], cc = ch.Constructors?.[ch.Constructors.length - 1];
     h += '<a class="champ" href="#/driver/' + ch.Driver.driverId + '" style="--c:' + themeOf(cc?.constructorId)[0] + ';--c2:' + themeOf(cc?.constructorId)[1] + ';--d:' + themeOf(cc?.constructorId)[2] + '"><div class="ghost">' + esc(ch.Driver.permanentNumber || dshort(ch.Driver)) + '</div><div class="eyebrow">' + icon('trophy', '', 14) + ' ' + y + ' World Champion</div><h2><small>' + esc(ch.Driver.givenName) + '</small>' + esc(ch.Driver.familyName) + '</h2><div class="hsub">' + esc(cc?.name || '') + ' · ' + fmtPts(ch.points) + ' points · ' + ch.wins + ' wins</div></a>'; }
   if (last) {
@@ -1478,12 +1709,13 @@ route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
   const [ds, cs] = await Promise.all([J(y + '/driverstandings.json', { single: true }), y >= 1958 ? J(y + '/constructorstandings.json', { single: true }) : Promise.resolve({})]);
   const dsl = ds.StandingsLists?.[0]?.DriverStandings || [], csl = cs.StandingsLists?.[0]?.ConstructorStandings || [];
   const prog = progress(rcs);
+  ERA = y; if (dsl[0]?.Constructors?.length) setTheme(dsl[0].Constructors[dsl[0].Constructors.length - 1].constructorId, y);
   const years = []; for (let i = CUR; i >= 1950; i--) years.push(i);
   let h = '<h1 class="page">' + y + ' season</h1><div class="picker">' + (y > 1950 ? '<a class="btn" href="#/season/' + (y - 1) + '">‹</a>' : '') +
     '<select id="ysel" aria-label="Season">' + years.map(v => '<option' + (v === y ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>' + (y < CUR ? '<a class="btn" href="#/season/' + (y + 1) + '">›</a>' : '') + '</div>';
   if (!rcs.length) {
     h += '<p class="sub" style="margin-top:12px">No races have been run yet this season.</p>';
-    h += sec('calendar', 'Calendar', 'cal', calendar(sched, []));
+    h += sec('calendar', 'Calendar', 'cal', '<div class="card">' + calButtons('season' + y, sched.filter(r => raceDate(r).getTime() > Date.now()), { label: 'Add the ' + y + ' season', name: 'F1 ' + y, racesOnly: true }) + '</div>' + calendar(sched, []));
     SEAS = null; return h;
   }
   const poles = rcs.map(r => r.Results.find(x => x.grid === '1')).filter(Boolean);
@@ -1494,6 +1726,8 @@ route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
     tile('Winners', uniq(rcs.map(r => r.Results[0].Driver.driverId)).length, 'different drivers') +
     tile(abbr('Conversion', 'Pole to win'), (poles.length ? Math.round(conv / rcs.length * 100) : 0) + '%', conv + ' of ' + rcs.length + ' races') +
     tile('Avg winner start', (sum(rcs.map(r => +r.Results[0].grid || 0)) / rcs.length).toFixed(1), 'grid position') + '</div>';
+  const tcS = titleCalc(y, sched, rcs, prog, dsl), tcH = tcS ? titleSection(tcS, prog) : '';
+  if (tcH) h += sec('calc', tcS.live && tcS.alive.length > 1 ? 'Title calculator' : 'How the title was won', 'trophy', tcH);
   h += sec('title', 'The title race', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small muted">Top 10 by points, round by round. Tap a dot for the race.</span>' + seg('sp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="spc">' + progressChart(prog, rcs.length, 'pts', rcs, 10) + '</div>' +
     collapsible('Points include sprints.', 'Some older seasons only counted a driver’s best results, so these running totals can differ from the official standings in the table below.') + '</div>');
   const podiums = id => rcs.filter(r => r.Results.slice(0, 3).some(x => x.Driver.driverId === id)).length;
@@ -1509,7 +1743,8 @@ route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
   ], dsl, { sort: 'pos', dir: 1 }) + '</div>');
   if (csl.length) h += sec('teams', 'Constructors’ championship', 'car', '<div class="card">' + chart('hbar', { items: csl.map(c => ({ label: c.Constructor.name, value: num(c.points), color: tc(c.Constructor), href: '#/team/' + c.Constructor.constructorId, tip: c.Constructor.name + ': ' + fmtPts(c.points) + ' pts' })), fmt: v => fmtPts(v) }) +
     table([{ k: 'pos', label: abbr('Pos'), n: 1, val: r => +r.position, fmt: r => r.position }, { k: 'nm', label: 'Team', cls: 'nm', fmt: r => sw(tc(r.Constructor)) + clink(r.Constructor), val: r => r.Constructor.name }, { k: 'w', label: 'Wins', n: 1, val: r => +r.wins, fmt: r => r.wins }, { k: 'pts', label: abbr('Pts'), n: 1, val: r => num(r.points), fmt: r => '<b>' + fmtPts(r.points) + '</b>' }], csl, { sort: 'pos', dir: 1 }) + '</div>');
-  h += sec('calendar', 'Calendar and winners', 'cal', calendar(sched, rcs));
+  const futureR = sched.filter(r => raceDate(r).getTime() > Date.now());
+  h += sec('calendar', 'Calendar and winners', 'cal', (futureR.length ? '<div class="card">' + calButtons('season' + y, futureR, { label: 'Add the ' + y + ' season', name: 'F1 ' + y, racesOnly: true }) + '</div>' : '') + calendar(sched, rcs));
   const wd = Object.entries(groupBy(rcs, r => r.Results[0].Driver.driverId)).map(([id, a]) => ({ id, n: a.length, D: a[0].Results[0].Driver, C: a[a.length - 1].Results[0].Constructor })).sort(by(x => -x.n));
   const wt = Object.entries(groupBy(rcs, r => r.Results[0].Constructor.constructorId)).map(([id, a]) => ({ id, n: a.length, C: a[0].Results[0].Constructor })).sort(by(x => -x.n));
   h += sec('winners', 'Who won', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Wins by driver</div>' + chart('hbar', { items: wd.map(w => ({ label: dlast(w.D), value: w.n, color: tc(w.C), href: '#/driver/' + w.id, tip: dname(w.D) + ': ' + w.n + ' wins' })) }) + '</div><div class="card"><div class="cardtitle">Wins by team</div>' + chart('donut', { parts: wt.map(w => ({ label: w.C.name, value: w.n, color: tc(w.C), href: '#/team/' + w.id })), center: rcs.length, sub: 'races' }) + '</div></div>');
@@ -1530,7 +1765,7 @@ route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
 ROUTES[ROUTES.length - 1].fn.after = main => {
   const s = $('#ysel'); if (s) s.onchange = () => location.hash = '#/season/' + s.value;
   if (!SEAS) return;
-  setChips([['title', 'Title race'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid']].filter(([id]) => document.getElementById(id)));
+  setChips([['calc', 'Title maths'], ['title', 'Title race'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid']].filter(([id]) => document.getElementById(id)));
   onSeg(main, 'sp', v => { $('#spc').innerHTML = progressChart(SEAS.prog, SEAS.rcs.length, v, SEAS.rcs, 10); drawCharts($('#spc')); });
 };
 function calendar(sched, rcs) {
@@ -1554,18 +1789,18 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
   const info = race || qr[0] || sched;
   if (!info) return '<h1 class="page">Race not found</h1><p class="sub">There’s no round ' + rd + ' in ' + y + '.</p>';
   const C = info.Circuit, d = raceDate(info);
-  const tm = mapFor(C);
+  ERA = y; const tm = mapFor(C);
   let h = xhero({ cls: 'race', eyebrow: icon('flag', '', 13) + ' Round ' + rd + ' · ' + fmtDate(d) + (info.time ? ', ' + fmtTime(d) + ' your time' : ''), title: '<small>' + y + ' </small>' + esc(info.raceName.replace(/ Grand Prix$/, ' GP')),
     sub: '<a href="#/track/' + C.circuitId + '">' + esc(C.circuitName) + '</a>, ' + esc(C.Location.locality) + ', ' + esc(C.Location.country), art: tm ? '<div class="hart">' + trackArt(tm, { col: '#fff', sw: 12, draw: true }) + '</div>' : '' });
   const secs = [];
   if (!race) {
     h += '<div class="card"><b>This race hasn’t been run yet.</b><p class="small muted">Results appear here a little while after the chequered flag.</p><a class="btn" href="#/track/' + C.circuitId + '">' + icon('track', '', 16) + ' Past winners at this track</a></div>';
-    if (d.getTime() > Date.now()) h += countdownBlock(info);
+    if (d.getTime() > Date.now()) h += countdownBlock(info) + '<div class="grid g2 nxextra"><div>' + wxBox(info) + '</div><div class="card">' + calButtons('race', [info], { label: 'Add this weekend', name: 'F1 ' + shortRace(info) }) + '</div></div>';
   } else {
     const R = race.Results, fin = x => /^\d+$/.test(x.positionText), n = R.length;
     const fl = R.find(x => x.FastestLap?.rank === '1');
     const pod = [R[1], R[0], R[2]].filter(Boolean);
-    setTheme(R[0].Constructor.constructorId);
+    setTheme(R[0].Constructor.constructorId, y);
     h += '<div class="hero"><div class="when">' + esc(R[0].Time?.time ? 'Won in ' + R[0].Time.time + ' over ' + R[0].laps + ' laps' : R[0].laps + ' laps') + '</div>' + podiumBlocks(R) + '</div>';
     const gained = R.filter(x => fin(x) && +x.grid > 0).map(x => ({ x, g: +x.grid - +x.position })).sort(by(o => -o.g))[0];
     h += '<div class="grid g4">' + tile(abbr('Pole'), esc(dlast(R.find(x => x.grid === '1')?.Driver) || '—'), (R.find(x => x.grid === '1')?.position ? 'finished ' + ordinal(R.find(x => x.grid === '1').position) : '')) +
@@ -1763,7 +1998,7 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const teams = []; R.forEach(o => { const c = o.x.Constructor, t = teams[teams.length - 1]; if (t && t.C.constructorId === c.constructorId) { t.to = +o.r.season; t.n++; } else teams.push({ C: c, from: +o.r.season, to: +o.r.season, n: 1 }); });
   const lastC = R.length ? R[R.length - 1].x.Constructor : null;
   const subTxt = [D.nationality, D.dateOfBirth ? 'born ' + fmtDate(new Date(D.dateOfBirth + 'T12:00:00'), false) + (seasonDone(S[S.length - 1]?.y || 0) ? '' : ' (age ' + age(D.dateOfBirth) + ')') : '', D.permanentNumber ? 'car #' + D.permanentNumber : '', D.code].filter(Boolean).map(esc).join(' · ');
-  if (lastC) setTheme(lastC.constructorId);
+  if (lastC) setTheme(lastC.constructorId, +R[R.length - 1].r.season);
   const seasonsN = uniq(R.map(o => o.r.season)).length;
   let h = xhero({ eyebrow: icon('helmet', '', 13) + ' ' + (lastC ? esc(lastC.name) : 'Driver'), title: '<small>' + esc(D.givenName) + ' </small>' + esc(D.familyName), ghost: D.permanentNumber || D.code || '', sw: lastC ? themeOf(lastC.constructorId).slice(0, 2) : null, sub: subTxt,
     stats: [[R.length, 'Races'], [seasonsN, 'Seasons'], [teams.length ? uniq(teams.map(t => t.C.constructorId)).length : 0, 'Teams'], [Math.round(pts), 'Points']] });
@@ -1916,8 +2151,9 @@ async function loadLineup(y) {
   if (!L.length) { box.innerHTML = '<div class="card empty">No race results for ' + y + '.</div>'; return; }
   const sprR = {}; spr.forEach(r => (r.SprintResults || []).forEach(x => { sprR[x.Driver.driverId + '|' + r.round] = num(x.points); }));
   L.forEach(d => { let c = 0; d.cum = R.map(r => (c += (d.res[r.round] ? num(d.res[r.round].points) : 0) + (sprR[d.D.driverId + '|' + r.round] || 0))); });
-  const S = TEAM.S.find(o => o.y === y), cols = [TEAM.ca, TEAM.cb, '#8A8F98', '#B4B8BE', '#6B7079', '#C9CDD2'];
-  let h = '<div class="lsum">' + (S ? '<b>' + ordinal(S.s.position) + '</b> in the constructors’ championship · <b>' + fmtPts(S.s.points) + '</b> pts · <b>' + S.s.wins + '</b> win' + (S.s.wins === '1' ? '' : 's') : y < 1958 ? 'No constructors’ championship before 1958' : 'Season in progress') + ' · ' + R.length + ' race' + (R.length === 1 ? '' : 's') + ' · <a href="#/season/' + y + '">' + y + ' season ›</a></div>';
+  ERA = y; setTheme(id, y); const [ea, eb] = themeOf(id, y), era = eraOf(id, y) && eraOf(id, CUR) !== eraOf(id, y);
+  const S = TEAM.S.find(o => o.y === y), cols = [ea, eb, '#8A8F98', '#B4B8BE', '#6B7079', '#C9CDD2'];
+  let h = '<div class="lsum">' + (S ? '<b>' + ordinal(S.s.position) + '</b> in the constructors’ championship · <b>' + fmtPts(S.s.points) + '</b> pts · <b>' + S.s.wins + '</b> win' + (S.s.wins === '1' ? '' : 's') : y < 1958 ? 'No constructors’ championship before 1958' : 'Season in progress') + ' · ' + R.length + ' race' + (R.length === 1 ? '' : 's') + ' · <a href="#/season/' + y + '">' + y + ' season ›</a>' + (era ? '<span class="eratag"><i style="background:' + ea + '"></i><i style="background:' + eb + '"></i>' + y + ' livery colours</span>' : '') + '</div>';
   h += '<div class="dcards">' + L.map((d, i) => '<a class="dcard' + (i === 1 ? ' alt' : i > 1 ? ' res' : '') + '" href="#/driver/' + d.D.driverId + '">' + (d.num ? '<div class="no">' + esc(d.num) + '</div>' : '') +
     '<div class="code">' + esc(dshort(d.D)) + (d.D.nationality ? '<span class="flagc">' + esc(d.D.nationality) + '</span>' : '') + '</div><div class="fn">' + esc(d.D.givenName) + '</div><div class="ln">' + esc(d.D.familyName) + '</div>' +
     '<div class="ds"><div><b>' + cnt(Math.round(d.pts) === d.pts ? d.pts : fmtPts(d.pts)) + '</b><span>Points</span></div><div><b>' + cnt(d.wins) + '</b><span>Wins</span></div><div><b>' + cnt(d.pods) + '</b><span>Podiums</span></div><div><b>' + (d.best < 99 ? ordinal(d.best) : '—') + '</b><span>Best</span></div></div>' +

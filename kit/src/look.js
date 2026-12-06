@@ -26,16 +26,17 @@ const hexRGB = h => { h = String(h).replace('#', ''); if (h.length === 3) h = h.
 const rgbHex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 const mixC = (a, b, t) => { const x = hexRGB(a), y = hexRGB(b); return rgbHex(x.map((v, i) => v + (y[i] - v) * t)); };
 const lumC = h => { const [r, g, b] = hexRGB(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
-function themeOf(id) {
+function themeOf(id, y) {
+  const e = eraOf(id, y === undefined ? ERA : y); if (e) return e;
   if (THEMES[id]) return THEMES[id];
-  const p = teamColour(id); return [p, mixC(p, '#8A8F98', .5), mixC(p, '#000000', .84)];
+  const p = baseTeamColour(id); return [p, mixC(p, '#8A8F98', .5), mixC(p, '#000000', .84)];
 }
 const inkOn = c => lumC(c) > .42 ? '#111' : '#fff';
-function setTheme(id) {
+function setTheme(id, y) {
   const r = document.documentElement.style, meta = document.querySelector('meta[name=theme-color]');
   const keys = ['--acc', '--acc2', '--acc-dark', '--acc-ink', '--acc-text-l', '--acc-text-d', '--acc2-ink'];
   if (!id) { keys.forEach(k => r.removeProperty(k)); if (meta) meta.content = '#1B1E24'; document.body.removeAttribute('data-team'); return; }
-  const [a, b, d] = themeOf(id), L = lumC(a);
+  const [a, b, d] = themeOf(id, y), L = lumC(a);
   r.setProperty('--acc', a); r.setProperty('--acc2', b); r.setProperty('--acc-dark', d);
   r.setProperty('--acc-ink', inkOn(a)); r.setProperty('--acc2-ink', inkOn(b));
   r.setProperty('--acc-text-l', L > .3 ? mixC(a, '#000000', L > .55 ? .55 : .38) : a);

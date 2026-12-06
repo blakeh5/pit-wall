@@ -460,3 +460,51 @@ a.champ .hsub{opacity:.9}
 @media(max-width:600px){.xhero .hart,.xhero.trackh .hart{width:62%;right:0;top:4%;bottom:4%;opacity:.35}}
 .xhero .swatches~.eyebrow,.xhero .eyebrow{padding-right:52px}
 .nh-art{top:8%;bottom:8%;height:auto;transform:none;right:3%;width:46%}.nh-art svg{height:100%;width:100%}@media(max-width:440px){.nh-art{width:70%;right:0;opacity:.5}}
+
+/* ---------- title calculator ---------- */
+.tcalc-head{display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,var(--acc-dark),color-mix(in srgb,var(--acc) 70%,var(--acc-dark)));color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 12px;box-shadow:0 10px 26px color-mix(in srgb,var(--acc) 25%,rgba(0,0,0,.2))}
+.tcalc-head .big{font-size:3rem;font-weight:900;font-style:italic;line-height:1;min-width:48px;text-align:center;color:#FFD54A}
+.tcalc-head .big svg{width:40px;height:40px}
+.tcalc-head b{display:block;font-size:1.15rem;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.1}
+.tcalc-head>div>span{font-size:.84rem;opacity:.88}
+.reach{display:grid;gap:8px}
+a.rrow{display:grid;grid-template-columns:64px 1fr 74px;gap:10px;align-items:center;text-decoration:none}
+.rrow .rn b{display:block;font-weight:900;font-style:italic;letter-spacing:.06em}
+.rrow .rn small,.rrow .rv small{display:block;font-size:.68rem;color:var(--muted);font-weight:600;font-style:normal}
+.rrow .rb{position:relative;height:22px;border-radius:6px;background:var(--card2);display:flex;overflow:visible}
+.rrow .rb .now{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 70%,#000),var(--tc));border-radius:6px 0 0 6px;animation:growx .9s var(--ease) both;transform-origin:0 50%}
+.rrow .rb .can{display:block;height:100%;background:repeating-linear-gradient(115deg,color-mix(in srgb,var(--tc) 35%,transparent) 0 5px,transparent 5px 9px);border-radius:0 6px 6px 0;animation:fadein 1.2s .5s both}
+.rrow .rb .lead{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);border-radius:1px}
+.rrow .rv{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.scen{display:grid;gap:4px}
+.srow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;font-size:.86rem;padding:6px 10px;border-radius:9px;background:var(--card2)}
+.srow b{font-style:italic}
+.srow .ok{color:var(--muted)}.srow .win{color:var(--good);font-weight:800}
+a.tstrip{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;padding:10px 14px;margin:0 0 12px;box-shadow:var(--shadow)}
+a.tstrip b{font-size:1.6rem;font-weight:900;font-style:italic;color:var(--acc-text)}
+a.tstrip span{font-size:.88rem;flex:1}
+a.tstrip em{font-style:normal;font-weight:800;color:var(--acc-text);font-size:.82rem;white-space:nowrap}
+.tcalc-head.done .big{color:#FFD54A}
+
+/* ---------- calendar + weather ---------- */
+.nxextra{margin-bottom:12px}.nxextra .card{margin:0}
+.calx .row{gap:8px}
+.wx{background:linear-gradient(160deg,#16222F,#22364A);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.15);height:100%}
+.wxh{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85;display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.wx .loading{color:#fff;padding:12px 0}.wx .explain{color:rgba(255,255,255,.7)}.wx .explain a{color:#fff}
+.wxdays{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.wxd{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 6px;text-align:center;min-width:0}
+.wxd.race{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35)}
+.wxd .wd{font-weight:900;font-size:.82rem;font-style:italic;text-transform:uppercase}
+.wxd .ws{font-size:.62rem;opacity:.75;min-height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxd .we{font-size:2rem;line-height:1.2;margin:2px 0}
+.wxd .wt{font-size:.82rem;opacity:.85}.wxd .wt b{font-size:1.1rem;opacity:1}
+.wxd .wr{height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin:6px 4px 4px;overflow:hidden}.wxd .wr i{display:block;height:100%;background:#5DB7FF}
+.wxd .wl{font-size:.64rem;opacity:.75}
+.wxtyp{display:flex;gap:14px;margin-bottom:8px}
+.wxbig b{display:block;font-size:2rem;font-weight:900;font-style:italic;line-height:1}.wxbig b small{font-size:.5em;opacity:.7}
+.wxbig span{font-size:.72rem;opacity:.75}
+.wxdays.yrs .we{font-size:1.5rem}
+.eratag{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-size:.74rem;font-weight:700;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:1px 8px 1px 5px}
+.eratag i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tcalc-head .big span{font-size:inherit;opacity:1}
