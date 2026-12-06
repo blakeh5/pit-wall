@@ -508,3 +508,27 @@ a.tstrip em{font-style:normal;font-weight:800;color:var(--acc-text);font-size:.8
 .eratag{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-size:.74rem;font-weight:700;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:1px 8px 1px 5px}
 .eratag i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .tcalc-head .big span{font-size:inherit;opacity:1}
+/* ---------- Tyre guide ---------- */
+.cmpd{display:flex;gap:6px;justify-content:space-between;margin:6px 0 2px}
+.cmpd .cp{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.cmpd .ring{width:52px;height:52px;max-width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#1b1d22;border:6px solid var(--tc,#555);box-shadow:inset 0 0 0 3px #2b2e35}
+.cmpd .ring b{color:#fff;font-size:.85rem;letter-spacing:.02em}
+.cmpd .cp small{font-size:.72rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.cmpd .cp.off{opacity:.35}
+.cmpd .cp.off .ring{border-color:#777}
+.asph{display:grid;gap:8px}
+.asph>div{display:grid;grid-template-columns:76px auto 1fr;align-items:center;gap:10px}
+.asph>div>span{font-size:.85rem;color:var(--muted);font-weight:700}
+.asph>div>b{font-size:.9rem}
+.lvl{display:inline-flex;gap:3px}
+.lvl i{width:22px;height:10px;border-radius:3px;background:var(--line)}
+.lvl i.on{background:var(--acc,var(--red))}
+.tyb{padding:8px 0;border-bottom:1px solid var(--line)}
+.tyb:last-of-type{border-bottom:0}
+.tyb-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tyb-h span{font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.tyb-h small{font-weight:600;color:var(--muted);font-size:.75rem}
+.tyb-bar{position:relative;height:10px;border-radius:5px;background:var(--line);margin:6px 0 4px}
+.tyb-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--acc,var(--red));transition:width .8s ease}
+.tyb-bar em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--text);opacity:.55}
+.tyb-s{font-size:.78rem;color:var(--muted)}

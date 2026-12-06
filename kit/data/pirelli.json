@@ -1,0 +1,29 @@
+{
+  "year": 2026,
+  "_note": "Compounds are Pirelli's 2026 nominations (hard, medium, soft). Asphalt levels are read from the surface descriptions in Pirelli's 2026 race previews (or the latest one that describes the surface); null where Pirelli didn't describe it. 1 = low, 2 = medium, 3 = high.",
+  "tracks": {
+    "albert_park": {"compounds": ["C3","C4","C5"], "abrasion": 1, "grip": null, "note": "Smooth asphalt with high lateral loads, so the softer compounds can grain in cool conditions."},
+    "shanghai": {"compounds": ["C2","C3","C4"], "abrasion": 1, "grip": 3, "note": "Resurfaced in August 2024, which raised grip a lot; the newer, smoother surface makes graining the main risk."},
+    "suzuka": {"compounds": ["C1","C2","C3"], "abrasion": 1, "grip": 1, "note": "New asphalt for 2026 that started smooth and dirty with fairly low grip, on one of the toughest layouts for tyres."},
+    "miami": {"compounds": ["C3","C4","C5"], "abrasion": 1, "grip": 1, "note": "Low-roughness surface relaid in 2023; grip builds quickly through the weekend and wear comes mostly from heat."},
+    "villeneuve": {"compounds": ["C3","C4","C5"], "abrasion": 1, "grip": 1, "note": "Resurfaced in 2024, smooth and low in abrasion, and rarely used outside the Grand Prix weekend."},
+    "monaco": {"compounds": ["C3","C4","C5"], "abrasion": 1, "grip": 1, "note": "Very smooth city streets with almost no tyre degradation; the softest range is chosen to find grip."},
+    "catalunya": {"compounds": ["C2","C3","C4"], "abrasion": 3, "grip": 1, "note": "Ageing surface that Pirelli rates among the roughest on the calendar, with relatively low grip; the fronts suffer most."},
+    "red_bull_ring": {"compounds": ["C3","C4","C5"], "abrasion": 3, "grip": null, "note": "Old, highly abrasive surface, but with only ten corners wear isn't a deciding factor."},
+    "silverstone": {"compounds": ["C1","C2","C3"], "abrasion": 1, "grip": 3, "note": "High-energy fast corners on a surface with low roughness and good grip from year-round racing."},
+    "spa": {"compounds": ["C2","C3","C4"], "abrasion": 1, "grip": 1, "note": "Resurfacing in 2024 lowered abrasion; grip starts relatively low and improves as rubber goes down."},
+    "hungaroring": {"compounds": ["C3","C4","C5"], "abrasion": null, "grip": null, "note": "Turns 1 and 12 were resurfaced for 2026; a slow, twisty lap where traction matters most."},
+    "zandvoort": {"compounds": ["C2","C3","C4"], "abrasion": null, "grip": 1, "note": "Low grip from patched asphalt and sand blown in from the beaches, which can change session to session."},
+    "monza": {"compounds": ["C3","C4","C5"], "abrasion": null, "grip": null, "note": "Resurfaced a couple of years ago and run with low-downforce set-ups."},
+    "madring": {"compounds": ["C2","C3","C4"], "abrasion": 1, "grip": 1, "note": "New circuit with very smooth asphalt and relatively low grip; Pirelli ranks it among the five highest-energy tracks."},
+    "baku": {"compounds": ["C3","C4","C5"], "abrasion": 1, "grip": 1, "note": "Street surface with low grip and low wear; parts of Turns 2 to 4 were resurfaced for 2026."},
+    "sepang": {"compounds": ["C2","C3","C4"], "abrasion": 3, "grip": null, "note": "Abrasive surface last relaid in 2017; medium energy, similar to Spa and Shanghai."},
+    "marina_bay": {"compounds": ["C3","C4","C5"], "abrasion": 2, "grip": null, "note": "Medium-to-high roughness for a street circuit; heat makes thermal stress the main cause of degradation."},
+    "americas": {"compounds": ["C2","C3","C4"], "abrasion": 1, "grip": 3, "note": "Not especially abrasive, and grip is generally good thanks to support-race rubber; bumps still work the tyres."},
+    "rodriguez": {"compounds": ["C3","C4","C5"], "abrasion": 1, "grip": 1, "note": "Historically one of the smoothest, lowest-grip surfaces; much of it was resurfaced for 2026."},
+    "interlagos": {"compounds": ["C3","C4","C5"], "abrasion": 1, "grip": null, "note": "Resurfaced in 2024 to a smoother, less abrasive but still bumpy surface; two more sections were relaid for 2026."},
+    "vegas": {"compounds": ["C3","C4","C5"], "abrasion": null, "grip": 1, "note": "Public roads with low grip and cold night temperatures, so warm-up and graining are the challenge."},
+    "losail": {"compounds": ["C1","C2","C3"], "abrasion": 1, "grip": null, "note": "Relatively smooth surface, but a run of high-speed corners keeps the tyres loaded for most of the lap."},
+    "yas_marina": {"compounds": ["C3","C4","C5"], "abrasion": 2, "grip": null, "note": "More abrasive than Qatar, which helps limit graining; Turn 9 loads the left-hand tyres hardest."}
+  }
+}

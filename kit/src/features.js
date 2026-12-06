@@ -53,7 +53,7 @@ function titleSection(t, prog) {
     const rem = S.length - done, nxt = S[done], spr = S.slice(done).filter(hasSprint).length;
     h += '<div class="tcalc-head"><div class="big">' + cnt(alive.length) + '</div><div><b>drivers can still win the ' + y + ' title</b><span>' + rem + ' race' + (rem === 1 ? '' : 's') + (spr ? ' and ' + spr + ' sprint' + (spr === 1 ? '' : 's') : '') + ' left · up to ' + left + ' points still available</span></div></div>';
     const top = Math.max(...alive.map(s => num(s.points) + left));
-    h += '<div class="card"><div class="cardtitle">Where each contender can get to</div><div class="reach">' + alive.map((s, i) => {
+    h += '<div class="card"><div class="cardtitle">Maximum possible points</div><div class="reach">' + alive.map((s, i) => {
       const p = num(s.points), C = s.Constructors?.[s.Constructors.length - 1], gap = Lp - p;
       return '<a class="rrow" href="#/driver/' + s.Driver.driverId + '" style="--tc:' + tc(C) + '"><span class="rn"><b>' + esc(dshort(s.Driver)) + '</b><small>' + (i ? gap + ' behind' : 'leads') + '</small></span><span class="rb"><i class="now" style="width:' + (p / top * 100) + '%"></i><i class="can" style="width:' + (left / top * 100) + '%"></i><em class="lead" style="left:' + (Lp / top * 100) + '%"></em></span><span class="rv">' + fmtPts(p) + '<small>max ' + fmtPts(p + left) + '</small></span></a>';
     }).join('') + '</div><div class="legend"><span><i style="--c:var(--acc)"></i>Points now</span><span><i style="--c:repeating-linear-gradient(90deg,var(--grey) 0 3px,transparent 3px 6px)"></i>Still available</span><span><i style="--c:var(--text);width:2px;height:12px"></i>Leader’s total</span></div>' +
@@ -64,7 +64,7 @@ function titleSection(t, prog) {
       const after = leftAfter(y, S, done + 1), nSpr = hasSprint(nxt);
       const rows = P.map((pl, k) => { const need = Lp + pl - Rp - after - (nSpr ? maxSprint(y) : 0); return { k, need }; }).concat([{ k: 'DNF', need: Lp - Rp - after - (nSpr ? maxSprint(y) : 0) }]);
       const can = rows.some(r => r.need > 0);
-      h += '<div class="card"><div class="cardtitle">Could it be settled at the ' + esc(shortRace(nxt)) + '?</div>';
+      h += '<div class="card"><div class="cardtitle">Clinch scenarios: ' + esc(shortRace(nxt)) + '</div>';
       if (!can) h += '<p class="explain" style="margin:0">No. Whatever happens at the ' + esc(shortRace(nxt)) + ', ' + esc(dlast(R.Driver)) + ' will still be in the fight' + (rem > 1 ? '.' : ' until the end.') + '</p>';
       else h += '<p class="explain">' + esc(dlast(L.Driver)) + ' is champion after the ' + esc(shortRace(nxt)) + ' if ' + esc(dlast(R.Driver)) + ' finishes outside the positions below' + (nSpr ? ' (this assumes ' + esc(dlast(R.Driver)) + ' also wins the sprint)' : '') + '.</p><div class="scen">' + (() => {
         const outOf = r => { if (r.need <= 0) return '<span class="ok">Title still open</span>'; const pos = P.findIndex(v => v < r.need); return pos === 0 ? '<span class="win">Champion whatever ' + esc(dlast(R.Driver)) + ' does</span>' : '<span>' + esc(dlast(R.Driver)) + ' must finish <b>' + ordinal(pos === -1 ? P.length : pos) + '</b> or better</span>'; };

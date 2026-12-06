@@ -134,7 +134,7 @@ route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
     tile('Avg winner start', (sum(rcs.map(r => +r.Results[0].grid || 0)) / rcs.length).toFixed(1), 'grid position') + '</div>';
   const tcS = titleCalc(y, sched, rcs, prog, dsl), tcH = tcS ? titleSection(tcS, prog) : '';
   if (tcH) h += sec('calc', tcS.live && tcS.alive.length > 1 ? 'Title calculator' : 'How the title was won', 'trophy', tcH);
-  h += sec('title', 'The title race', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small muted">Top 10 by points, round by round. Tap a dot for the race.</span>' + seg('sp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="spc">' + progressChart(prog, rcs.length, 'pts', rcs, 10) + '</div>' +
+  h += sec('title', 'Title fight', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="small muted">Top 10 by points, round by round. Tap a dot for the race.</span>' + seg('sp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="spc">' + progressChart(prog, rcs.length, 'pts', rcs, 10) + '</div>' +
     collapsible('Points include sprints.', 'Some older seasons only counted a driver’s best results, so these running totals can differ from the official standings in the table below.') + '</div>');
   const podiums = id => rcs.filter(r => r.Results.slice(0, 3).some(x => x.Driver.driverId === id)).length;
   const polesOf = id => rcs.filter(r => r.Results.some(x => x.grid === '1' && x.Driver.driverId === id)).length;
@@ -153,7 +153,7 @@ route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
   h += sec('calendar', 'Calendar and winners', 'cal', (futureR.length ? '<div class="card">' + calButtons('season' + y, futureR, { label: 'Add the ' + y + ' season', name: 'F1 ' + y, racesOnly: true }) + '</div>' : '') + calendar(sched, rcs));
   const wd = Object.entries(groupBy(rcs, r => r.Results[0].Driver.driverId)).map(([id, a]) => ({ id, n: a.length, D: a[0].Results[0].Driver, C: a[a.length - 1].Results[0].Constructor })).sort(by(x => -x.n));
   const wt = Object.entries(groupBy(rcs, r => r.Results[0].Constructor.constructorId)).map(([id, a]) => ({ id, n: a.length, C: a[0].Results[0].Constructor })).sort(by(x => -x.n));
-  h += sec('winners', 'Who won', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Wins by driver</div>' + chart('hbar', { items: wd.map(w => ({ label: dlast(w.D), value: w.n, color: tc(w.C), href: '#/driver/' + w.id, tip: dname(w.D) + ': ' + w.n + ' wins' })) }) + '</div><div class="card"><div class="cardtitle">Wins by team</div>' + chart('donut', { parts: wt.map(w => ({ label: w.C.name, value: w.n, color: tc(w.C), href: '#/team/' + w.id })), center: rcs.length, sub: 'races' }) + '</div></div>');
+  h += sec('winners', 'Winners', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Wins by driver</div>' + chart('hbar', { items: wd.map(w => ({ label: dlast(w.D), value: w.n, color: tc(w.C), href: '#/driver/' + w.id, tip: dname(w.D) + ': ' + w.n + ' wins' })) }) + '</div><div class="card"><div class="cardtitle">Wins by team</div>' + chart('donut', { parts: wt.map(w => ({ label: w.C.name, value: w.n, color: tc(w.C), href: '#/team/' + w.id })), center: rcs.length, sub: 'races' }) + '</div></div>');
   /* results grid */
   const order = dsl.length ? dsl.map(s => s.Driver.driverId) : Object.keys(prog);
   const rows = order.filter(id => prog[id]).map(id => ({
@@ -233,7 +233,7 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
     secs.push(['gained', 'Places gained']);
     /* fastest laps */
     const fls = R.filter(x => x.FastestLap?.Time?.time).map(x => ({ x, s: lapSecs(x.FastestLap.Time.time) })).filter(o => o.s).sort(by(o => o.s));
-    h += sec('laps', 'Fastest laps', 'bolt', fls.length ? '<div class="card"><div class="cardtitle">Each driver’s best lap, as a gap to the fastest</div>' + chart('hbar', { items: fls.map((o, i) => ({ label: dlast(o.x.Driver), value: i ? o.s - fls[0].s : 0.001, color: i ? tc(o.x.Constructor) : 'var(--red)', bold: !i, tip: dname(o.x.Driver) + ': ' + o.x.FastestLap.Time.time + ' on lap ' + o.x.FastestLap.lap + (o.x.FastestLap.AverageSpeed ? ' (' + o.x.FastestLap.AverageSpeed.speed + ' kph)' : ''), href: '#/driver/' + o.x.Driver.driverId })), fmt: (v, it) => it.bold ? fls[0].x.FastestLap.Time.time : '+' + v.toFixed(3) }) + '</div>' : '<div class="card empty">Lap-by-lap fastest laps are only recorded from 2004.</div>');
+    h += sec('laps', 'Fastest laps', 'bolt', fls.length ? '<div class="card"><div class="cardtitle">Best lap, gap to fastest</div>' + chart('hbar', { items: fls.map((o, i) => ({ label: dlast(o.x.Driver), value: i ? o.s - fls[0].s : 0.001, color: i ? tc(o.x.Constructor) : 'var(--red)', bold: !i, tip: dname(o.x.Driver) + ': ' + o.x.FastestLap.Time.time + ' on lap ' + o.x.FastestLap.lap + (o.x.FastestLap.AverageSpeed ? ' (' + o.x.FastestLap.AverageSpeed.speed + ' kph)' : ''), href: '#/driver/' + o.x.Driver.driverId })), fmt: (v, it) => it.bold ? fls[0].x.FastestLap.Time.time : '+' + v.toFixed(3) }) + '</div>' : '<div class="card empty">Lap-by-lap fastest laps are only recorded from 2004.</div>');
     secs.push(['laps', 'Fastest laps']);
   }
   /* qualifying */

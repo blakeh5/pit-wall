@@ -46,3 +46,13 @@ To rebuild: clone (blob-less) TracingInsights/2019, 2020, 2021, 2025, 2026 as ti
 ## Corner speed and gear data
 
 `build_tracks.py` also adds, per corner, the median slowest-point speed (`v`), average speed over ~90 m (`a`), gear at the slowest point (`g`) and average gear (`ga`), plus `b1` (braking point into turn 1, m from the line) and per-path-point speed/gear traces (`sp`, `gr`). They come from the median of up to ~36 race laps per Grand Prix. To fetch those laps, check out `Race/*/*_tel.json` files from the TracingInsights repos (two laps per driver is plenty), then re-run the builder as above.
+
+## Self-hosted history (public/data)
+- `kit/data/build_hist.py <csv dir> public` turns the TracingInsights RaceData CSVs (Ergast schema) into `public/data/core.json`, `public/data/laps/<year>-<round>.json` and `public/data/version.json`.
+- `.github/workflows/refresh-data.yml` runs this twice a day (06:17 and 18:17 UTC) and commits only when the data changed, which redeploys the site. It can also be run by hand from the Actions tab.
+- In the browser, `kit/src/local.js` (LOCAL.query) answers the same Ergast-style paths the site used to ask Jolpica for. Jolpica is still used for `current.json`, schedules of seasons with races to come, and any season where a finished race isn't in the hosted copy yet; if Jolpica fails, the hosted copy is used anyway.
+
+## Tyre guide (public/tyre.json)
+- `kit/data/build_tyre.py <tracing_insights_root> kit/data/pirelli.json public/tyre.json`
+- Telemetry scores (braking, traction, lateral, tyre stress, downforce, track evolution) are scaled 1-5 across the current calendar. Hungaroring uses 2025 laps because the 2026 position data is degraded.
+- `kit/data/pirelli.json` holds Pirelli's compound choices and the asphalt levels read from Pirelli's race-preview text. Update it each season.

@@ -5,7 +5,7 @@ const here = path.dirname(new URL(import.meta.url).pathname), src = p => fs.read
 const args = process.argv.slice(2), site = (args[args.indexOf('--site') + 1] && args.includes('--site')) ? args[args.indexOf('--site') + 1] : 'https://f1.kvpv.com.au';
 const out = path.join(here, '..', 'public'); fs.mkdirSync(out, { recursive: true });
 const d = new Date(), build = d.toISOString().slice(0, 10).replace(/-/g, '') + '.' + String(d.getUTCHours()).padStart(2, '0') + String(d.getUTCMinutes()).padStart(2, '0');
-const js = ['core.js', 'charts.js', 'look.js', 'features.js', 'pages-a.js', 'pages-b.js', 'pages-c.js'].map(src).join('\n');
+const js = ['core.js', 'local.js', 'charts.js', 'look.js', 'features.js', 'tyre.js', 'pages-a.js', 'pages-b.js', 'pages-c.js'].map(src).join('\n');
 const fav = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#1B1E24"/><g transform="skewX(-14) translate(5 0)"><rect x="6" y="5" width="20" height="20" rx="3" fill="#D7192B"/><rect x="10" y="9.5" width="12" height="2.6" rx="1.3" fill="#fff"/><rect x="13" y="14" width="9" height="2.6" rx="1.3" fill="#fff"/><rect x="16" y="18.5" width="6" height="2.6" rx="1.3" fill="#fff"/></g></svg>';
 let html = src('template.html')
   .replace('__CSS__', () => src('styles.css'))

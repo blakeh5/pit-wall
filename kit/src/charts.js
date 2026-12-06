@@ -132,7 +132,7 @@ const DRAW = {
   },
   heat(s, W) {
     const rows = s.rows; if (!rows.length) return '<div class="empty">No data for this chart</div>';
-    const LW = mobile() ? 50 : 120, n = s.cols.length, cw = Math.max(mobile() ? 20 : 22, Math.min(36, (W - LW) / n)), rh = mobile() ? 22 : 20;
+    const LW = s.labelW || (mobile() ? 50 : 120), n = s.cols.length, cw = Math.max(mobile() ? 20 : 22, Math.min(36, (W - LW) / n)), rh = mobile() ? 22 : 20;
     const Wd = LW + n * cw + 4, H = rows.length * rh + 22;
     let o = '<div style="overflow-x:auto">' + svgOpen(Wd, H).replace('class="chart"', 'class="chart heat"');
     s.cols.forEach((c, j) => o += txt(LW + j * cw + cw / 2, 13, c, { a: 'middle', extra: ' style="font-size:10px"' }));

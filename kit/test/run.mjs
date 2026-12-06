@@ -9,7 +9,8 @@ const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome'
 let problems = 0;
 for (const W of widths) {
   const ctx = await browser.newContext({ viewport: { width: W, height: W < 600 ? 844 : 900 }, deviceScaleFactor: 1, colorScheme: process.env.DARK ? 'dark' : 'light' });
-  await ctx.route('**/api.jolpi.ca/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(jolpica(r.request().url())) }));
+  let jolN = 0;
+  await ctx.route('**/api.jolpi.ca/**', r => { jolN++; if (process.env.NOLIVE) return r.fulfill({ status: 503, body: 'busy', headers: { 'access-control-allow-origin': '*' } }); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(jolpica(r.request().url())) }); });
   await ctx.route('**/api.openf1.org/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(openf1(r.request().url())) }));
   await ctx.route('**/*open-meteo.com/**', r => { const u = new URL(r.request().url()), a = u.searchParams.get('start_date'), b = u.searchParams.get('end_date'); const days = []; for (let d = new Date(a + 'T00:00:00Z'); d <= new Date(b + 'T00:00:00Z'); d = new Date(d.getTime() + 864e5)) days.push(d.toISOString().slice(0, 10)); const n = days.length; r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ daily: { time: days, weather_code: days.map((_, i) => [0, 2, 61, 3, 95][i % 5]), temperature_2m_max: days.map((_, i) => 24 + i), temperature_2m_min: days.map((_, i) => 15 + i), precipitation_probability_max: days.map((_, i) => [5, 30, 80][i % 3]), wind_speed_10m_max: days.map(() => 18), precipitation_sum: days.map((_, i) => i % 2 ? 4 : 0) } }) }); });
   const page = await ctx.newPage(); const errs = [];
@@ -27,7 +28,7 @@ for (const W of widths) {
     await page.waitForTimeout(700);
     const info = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, err: !!document.querySelector('#main .err'), h1: document.querySelector('h1')?.textContent, empty: [...document.querySelectorAll('.chartbox')].filter(b => !b.innerHTML).length, wide: [...document.querySelectorAll('#main *')].filter(e => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 && !e.closest('.tscroll,#chiplist,.rgrid,.yearbar,[style*="overflow-x"]'); }).slice(0, 4).map(e => e.tagName + '.' + e.className) }));
     const bad = info.sw > info.iw || info.err || errs.length || info.empty || info.wide.length;
-    if (bad) problems++;
+    if (bad) problems++; info.h1 = (info.h1 || '') + ' [live ' + jolN + ']'; jolN = 0;
     console.log((bad ? 'XX ' : 'ok ') + W + ' ' + p + ' | ' + info.h1 + (info.sw > info.iw ? ' OVERFLOW ' + info.sw : '') + (info.err ? ' ERRBOX' : '') + (info.empty ? ' emptyCharts=' + info.empty : '') + (info.wide.length ? ' wide=' + info.wide.join(',') : '') + (errs.length ? ' ERR: ' + errs.slice(0, 3).join(' || ') : ''));
     await page.screenshot({ path: path.join(shots, W + '_' + (p.replace(/\//g, '_') || 'home') + (process.env.DARK ? '_dark' : '') + '.png'), fullPage: true });
   }

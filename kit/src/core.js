@@ -173,6 +173,17 @@ function mergeRaces(all) {
 }
 /* Fetch every page of a query and merge into one MRData-like table. */
 async function J(path, opts = {}) {
+  if (!opts.live) {
+    try { const t = await LOCAL.query(path); if (t) return t; } catch (e) { }
+  }
+  try { return await Jlive(path, opts); }
+  catch (e) {
+    /* live service busy: fall back to the hosted copy even if it is a day behind */
+    const t = opts.live ? null : await LOCAL.query(path, true).catch(() => null);
+    if (t) return t; throw e;
+  }
+}
+async function Jlive(path, opts = {}) {
   const ttl = opts.ttl ?? ttlFor(path), limit = 100;
   const sep = path.includes('?') ? '&' : '?';
   const first = await getJSON('jol', path + sep + 'limit=' + limit + '&offset=0', ttl);
@@ -291,7 +302,15 @@ const GLOSS = {
   Laps: 'Number of laps completed.',
   Podium: 'A top-three finish.',
   'Pole time': 'The fastest qualifying lap of the session that set pole.',
-  'Conversion': 'How often a pole sitter went on to win.'
+  'Conversion': 'How often a pole sitter went on to win.',
+  Braking: 'Tyre guide: how hard and how often the cars brake over a lap, scored 1 (lightest on the calendar) to 5 (heaviest).',
+  Traction: 'Tyre guide: acceleration out of slow corners, where the rear tyres drive the car forward. Scored 1 to 5.',
+  Lateral: 'Tyre guide: sideways cornering load over a lap. Scored 1 to 5.',
+  'Tyre stress': 'Tyre guide: braking, acceleration and cornering loads combined. Scored 1 to 5.',
+  Downforce: 'Tyre guide: how much downforce the layout calls for, from the share of the lap spent off full throttle. Scored 1 to 5.',
+  'Track evolution': 'Tyre guide: how much quicker the cars get from first practice to qualifying as rubber builds up. Scored 1 to 5.',
+  'Asphalt abrasion': 'How rough the track surface is, and so how much it wears the tyres. From Pirelli’s race preview: Low, Medium or High.',
+  'Asphalt grip': 'How much grip the track surface itself offers. From Pirelli’s race preview: Low, Medium or High.'
 };
 const abbr = (k, label) => '<abbr data-g="' + esc(k) + '" tabindex="0">' + esc(label || k) + '</abbr>';
 
@@ -430,7 +449,7 @@ const Router = {
 };
 const stale = tok => tok !== Router.token;
 function footer() {
-  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
+  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/TracingInsights/RaceData" target="_blank" rel="noopener">TracingInsights RaceData</a>, <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
 }
 
 /* ---------- Header behaviour ---------- */
