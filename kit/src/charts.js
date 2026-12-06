@@ -43,7 +43,7 @@ const DRAW = {
       const pts = se.pts.filter(p => p[1] != null); if (!pts.length) return;
       let d = '', pen = false; se.pts.forEach(p => { if (p[1] == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); pen = true; });
       const w = se.w || (se.bold ? 3 : 2);
-      o += '<path d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' + (se.dash ? ' stroke-dasharray="' + se.dash + '"' : '') + (se.op ? ' opacity="' + se.op + '"' : '') + '/>';
+      o += '<path' + (se.dash ? '' : ' class="draw" pathLength="1"') + ' d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' + (se.dash ? ' stroke-dasharray="' + se.dash + '"' : '') + (se.op ? ' opacity="' + se.op + '"' : '') + '/>';
       if (se.dots !== false && pts.length <= 80) pts.forEach(p => o += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (pts.length > 16 ? 2.6 : mobile() ? 4.5 : 3.5) + '" fill="' + se.color + '" stroke="var(--card)" stroke-width="1.2"' + tipA(p[2]) + hrefA(p[3]) + '/>');
       if (s.endLabels && se.label !== false) { const p = pts[pts.length - 1]; ends.push({ y: Y(p[1]), t: se.label || se.name, c: se.color, bold: se.bold }); }
     });
@@ -170,7 +170,7 @@ function drawCharts(root = document) {
     const c = CH[b.dataset.chart]; if (!c) return;
     const W = Math.floor(b.clientWidth) || 320; if (lastW.get(b) === W && b.firstChild) return;
     lastW.set(b, W);
-    try { b.innerHTML = DRAW[c.type](c.spec, W); } catch (e) { console.warn(e); b.innerHTML = '<div class="empty">Chart unavailable</div>'; }
+    try { b.innerHTML = DRAW[c.type](c.spec, W); const sv = b.firstElementChild; if (sv && sv.classList) sv.classList.add('t-' + c.type); if (b.dataset.done) b.classList.add('noani'); b.dataset.done = 1; } catch (e) { console.warn(e); b.innerHTML = '<div class="empty">Chart unavailable</div>'; }
   });
 }
 let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => drawCharts(), 150); });

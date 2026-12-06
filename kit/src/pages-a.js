@@ -34,23 +34,8 @@ function teamProgress(rcs) {
 const shortRace = r => (r.raceName || '').replace(/ Grand Prix$/, ' GP');
 const raceHref = r => '#/race/' + r.season + '/' + r.round;
 let cdTimer = null;
-function startCountdown() {
-  clearInterval(cdTimer);
-  const el = $('#cd'); if (!el) return;
-  const t = +el.dataset.t;
-  const upd = () => {
-    if (!document.body.contains(el)) { clearInterval(cdTimer); return; }
-    let s = Math.max(0, Math.floor((t - Date.now()) / 1000)); const d = Math.floor(s / 86400); s %= 86400;
-    const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
-    el.textContent = (d ? d + 'd ' : '') + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
-  };
-  upd(); cdTimer = setInterval(upd, 1000);
-}
-function countdownBlock(nx) {
-  if (!nx) return '';
-  const d = raceDate(nx);
-  return '<a class="countdown" href="' + raceHref(nx) + '">' + icon('flag') + '<div><div class="sm">Next race · Round ' + nx.round + '</div><div class="nm">' + esc(nx.raceName) + '</div><div class="sm">' + DAY[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + ', ' + fmtTime(d) + ' your time</div></div><div class="cd" id="cd" data-t="' + d.getTime() + '">–</div></a>';
-}
+function startCountdown() { runCountdown(); }
+function countdownBlock(nx) { return nextHero(nx); }
 function progressChart(prog, n, mode, rcs, top = 8) {
   const list = Object.values(prog).sort((a, b) => b.cum[b.cum.length - 1] - a.cum[a.cum.length - 1]).slice(0, top);
   const xt = rcs.map((r, i) => [i + 1, String(r.round)]);
@@ -71,17 +56,18 @@ route(/^\/$/, async (p, q, tok) => {
   let y = season, rcs = await seasonResults(season), sched = SCHED;
   if (!rcs.length) { y = season - 1; rcs = await seasonResults(y); }
   if (stale(tok)) return;
-  const [ds, cs] = await Promise.all([J(y + '/driverstandings.json', { single: true }), J(y + '/constructorstandings.json', { single: true })]);
+  const [ds, cs] = await Promise.all([J(y + '/driverstandings.json', { single: true }), J(y + '/constructorstandings.json', { single: true }), trackMaps()]);
   const dsl = ds.StandingsLists?.[0]?.DriverStandings || [], csl = cs.StandingsLists?.[0]?.ConstructorStandings || [];
   const now = Date.now();
   let nx = sched.find(r => raceDate(r).getTime() > now);
   if (!nx) { try { const ns = await races((season + 1) + '.json', { single: true, ttl: 6 * HOUR }); nx = ns.find(r => raceDate(r).getTime() > now); } catch (e) { } }
   const prog = progress(rcs), tprog = teamProgress(rcs), last = rcs[rcs.length - 1];
-  let h = '<h1 class="sr">Pit Wall: ' + y + ' season at a glance</h1>' + countdownBlock(nx);
+  let h = '<h1 class="sr">Pit Wall: ' + y + ' season at a glance</h1>' + nextHero(nx);
+  if (!nx && dsl[0] && seasonDone(y)) { const ch = dsl[0], cc = ch.Constructors?.[ch.Constructors.length - 1];
+    h += '<a class="champ" href="#/driver/' + ch.Driver.driverId + '" style="--c:' + themeOf(cc?.constructorId)[0] + ';--c2:' + themeOf(cc?.constructorId)[1] + ';--d:' + themeOf(cc?.constructorId)[2] + '"><div class="ghost">' + esc(ch.Driver.permanentNumber || dshort(ch.Driver)) + '</div><div class="eyebrow">' + icon('trophy', '', 14) + ' ' + y + ' World Champion</div><h2><small>' + esc(ch.Driver.givenName) + '</small>' + esc(ch.Driver.familyName) + '</h2><div class="hsub">' + esc(cc?.name || '') + ' · ' + fmtPts(ch.points) + ' points · ' + ch.wins + ' wins</div></a>'; }
   if (last) {
-    const R = last.Results, pod = [R[1], R[0], R[2]].filter(Boolean), fl = R.find(x => x.FastestLap?.rank === '1');
-    h += '<div class="hero"><a class="toplink" href="' + raceHref(last) + '">Race report ›</a><div class="when">Latest race · Round ' + last.round + ' · ' + fmtDate(raceDate(last)) + '</div><h2>' + esc(last.raceName) + '</h2>' +
-      '<div class="podium">' + pod.map(x => '<div class="p' + (x.position === '1' ? ' p1' : '') + '" style="--tc:' + tc(x.Constructor) + '" data-href="#/driver/' + x.Driver.driverId + '"><div class="pos">' + x.position + '</div><div class="nm">' + esc(dlast(x.Driver)) + '</div><div class="tm">' + esc(x.Constructor.name) + '</div></div>').join('') + '</div>' +
+    const R = last.Results, fl = R.find(x => x.FastestLap?.rank === '1');
+    h += '<div class="hero"><a class="toplink" href="' + raceHref(last) + '">Race report ›</a><div class="when">Latest race · Round ' + last.round + ' · ' + fmtDate(raceDate(last)) + '</div><h2>' + esc(last.raceName) + '</h2>' + podiumBlocks(R) +
       (fl ? '<div class="small" style="margin-top:10px;opacity:.85">' + icon('bolt', '', 13) + ' ' + abbr('Fastest lap') + ': ' + esc(dname(fl.Driver)) + ', ' + esc(fl.FastestLap.Time?.time || '') + ' (lap ' + esc(fl.FastestLap.lap) + ')</div>' : '') + '</div>';
   }
   /* summary strip */
@@ -92,15 +78,18 @@ route(/^\/$/, async (p, q, tok) => {
     tile('Rounds', n + '<small>/' + (y === season ? sched.length : n) + '</small>', nx ? 'Next: ' + esc(shortRace(nx)) : 'Season complete', sparkSVG(rcs.map(r => r.Results.length), 'var(--grey)')) +
     tile('Different winners', winners.length, winners.slice(0, 4).map(id => esc(dlast(prog[id].D))).join(', ')) +
     (tlead ? tile(abbr('WCC', 'Teams') + ' leader', esc(tlead.Constructor.name), fmtPts(tlead.points) + ' pts', tl ? sparkSVG(tl.cum, tc(tlead.Constructor)) : '') : '') + '</div>';
-  /* leader cards */
+  /* drivers: timing tower beside the title fight */
+  const lp = num(dsl[0]?.points);
+  const rows = dsl.map((s, i) => { const P = prog[s.Driver.driverId]; const mv = P && P.rank.length > 1 ? P.rank[P.rank.length - 2] - P.rank[P.rank.length - 1] : 0;
+    return { pos: s.position, code: dshort(s.Driver), name: dname(s.Driver), col: tc(s.Constructors?.[0]), v: num(s.points), val: fmtPts(s.points), gap: i ? '−' + fmtPts(lp - num(s.points)) : 'LEADER', href: '#/driver/' + s.Driver.driverId, badge: mv ? moveBadge(mv) : '', hide: i >= 10 }; });
   h += band(y + ' drivers', 'helmet', null, '<a class="rlink" href="#/season/' + y + '">All standings ›</a>');
-  h += '<div class="grid g3">' + dsl.slice(0, 3).map(s => {
-    const P = prog[s.Driver.driverId]; const mv = P && P.rank.length > 1 ? P.rank[P.rank.length - 2] - P.rank[P.rank.length - 1] : 0;
-    return '<div class="card teamstripe" style="--tc:' + tc(s.Constructors?.[0]) + '"><a class="toplink" href="#/driver/' + s.Driver.driverId + '">Profile ›</a><div class="cardtitle">' + ordinal(s.position) + ' · ' + esc(dname(s.Driver)) + ' ' + moveBadge(mv) + '</div><div class="small muted">' + esc(s.Constructors?.[0]?.name || '') + '</div><div class="row" style="margin-top:6px;gap:16px"><div><div class="val num" style="font-size:1.4rem;font-weight:800">' + fmtPts(s.points) + '</div><div class="small muted">' + abbr('Pts', 'points') + '</div></div><div><div class="num" style="font-size:1.4rem;font-weight:800">' + s.wins + '</div><div class="small muted">wins</div></div><div style="flex:1">' + (P ? sparkSVG(P.pts, tc(s.Constructors?.[0])) : '') + '<div class="small muted">points per round</div></div></div></div>';
-  }).join('') + '</div>';
-  h += '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>The title fight</b>' + seg('hp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="hpc">' + progressChart(prog, n, 'pts', rcs) + '</div></div>';
-  h += band(y + ' teams', 'car', null, '<a class="rlink" href="#/season/' + y + '?s=teams">More ›</a>');
-  h += '<div class="card">' + chart('hbar', { alt: 'Constructor points', items: csl.map(c => ({ label: c.Constructor.name, value: num(c.points), color: tc(c.Constructor), tip: c.Constructor.name + ': ' + fmtPts(c.points) + ' pts, ' + c.wins + ' wins', href: '#/team/' + c.Constructor.constructorId })), fmt: v => fmtPts(v) }) + '</div>';
+  h += '<div class="grid g2">' + tower(rows, { title: 'Drivers’ championship', right: 'after round ' + n }) +
+    '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>The title fight</b>' + seg('hp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="hpc">' + progressChart(prog, n, 'pts', rcs) + '</div></div></div>';
+  /* teams: livery cards */
+  const byTeam = {}; dsl.forEach(s => { const c = s.Constructors?.[s.Constructors.length - 1]; if (c) (byTeam[c.constructorId] = byTeam[c.constructorId] || []).push(dshort(s.Driver)); });
+  const tmax = num(csl[0]?.points) || 1;
+  h += band(y + ' teams', 'car', null, '<a class="rlink" href="#/teams">All teams ›</a>');
+  h += '<div class="tcards">' + csl.map(c => teamCard(c.Constructor, { pos: c.position, pts: fmtPts(c.points), sub: c.wins + ' win' + (c.wins === '1' ? '' : 's'), drivers: (byTeam[c.Constructor.constructorId] || []).slice(0, 3).join(' · '), bar: Math.round(num(c.points) / tmax * 100) })).join('') + '</div>';
   h += band('Explore', 'globe') + '<div class="jumps" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
     [['#/records', 'Lap records', 'timer'], ['#/tracks', 'Every circuit', 'track'], ['#/drivers', 'Driver profiles', 'helmet'], ['#/teams', 'Team histories', 'car'], ['#/season/' + y, 'Season ' + y, 'cal'], ['#/guide', 'How it works', 'info']]
       .map(([hr, l, ic]) => '<a href="' + hr + '">' + icon(ic) + l + '</a>').join('') + '</div>';
@@ -192,14 +181,16 @@ let RACE = null;
 route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
   if (!CUR) await loadCurrent();
   const y = +ys, rd = +rs;
-  const [rr, qr, sr] = await Promise.all([races(y + '/' + rd + '/results.json', { single: true }), races(y + '/' + rd + '/qualifying.json', { single: true }), y >= 2021 ? races(y + '/' + rd + '/sprint.json', { single: true }) : Promise.resolve([])]);
+  const [rr, qr, sr] = await Promise.all([races(y + '/' + rd + '/results.json', { single: true }), races(y + '/' + rd + '/qualifying.json', { single: true }), y >= 2021 ? races(y + '/' + rd + '/sprint.json', { single: true }) : Promise.resolve([]), trackMaps()]);
   if (stale(tok)) return;
   let race = rr[0];
   const sched = race ? null : (await races(y + '.json', { single: true })).find(r => +r.round === rd);
   const info = race || qr[0] || sched;
   if (!info) return '<h1 class="page">Race not found</h1><p class="sub">There’s no round ' + rd + ' in ' + y + '.</p>';
   const C = info.Circuit, d = raceDate(info);
-  let h = '<h1 class="page">' + esc(info.raceName) + ' ' + y + '</h1><p class="sub">Round ' + rd + ' · ' + fmtDate(d) + (info.time ? ', ' + fmtTime(d) + ' your time' : '') + ' · <a href="#/track/' + C.circuitId + '">' + esc(C.circuitName) + '</a>, ' + esc(C.Location.locality) + ', ' + esc(C.Location.country) + '</p>';
+  const tm = mapFor(C);
+  let h = xhero({ cls: 'race', eyebrow: icon('flag', '', 13) + ' Round ' + rd + ' · ' + fmtDate(d) + (info.time ? ', ' + fmtTime(d) + ' your time' : ''), title: '<small>' + y + ' </small>' + esc(info.raceName.replace(/ Grand Prix$/, ' GP')),
+    sub: '<a href="#/track/' + C.circuitId + '">' + esc(C.circuitName) + '</a>, ' + esc(C.Location.locality) + ', ' + esc(C.Location.country), art: tm ? '<div class="hart">' + trackArt(tm, { col: '#fff', sw: 12, draw: true }) + '</div>' : '' });
   const secs = [];
   if (!race) {
     h += '<div class="card"><b>This race hasn’t been run yet.</b><p class="small muted">Results appear here a little while after the chequered flag.</p><a class="btn" href="#/track/' + C.circuitId + '">' + icon('track', '', 16) + ' Past winners at this track</a></div>';
@@ -208,7 +199,8 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
     const R = race.Results, fin = x => /^\d+$/.test(x.positionText), n = R.length;
     const fl = R.find(x => x.FastestLap?.rank === '1');
     const pod = [R[1], R[0], R[2]].filter(Boolean);
-    h += '<div class="hero"><div class="when">' + esc(R[0].Time?.time ? 'Won in ' + R[0].Time.time + ' over ' + R[0].laps + ' laps' : R[0].laps + ' laps') + '</div><div class="podium">' + pod.map(x => '<div class="p' + (x.position === '1' ? ' p1' : '') + '" style="--tc:' + tc(x.Constructor) + '" data-href="#/driver/' + x.Driver.driverId + '"><div class="pos">' + x.position + '</div><div class="nm">' + esc(dlast(x.Driver)) + '</div><div class="tm">' + esc(x.Constructor.name) + '</div></div>').join('') + '</div></div>';
+    setTheme(R[0].Constructor.constructorId);
+    h += '<div class="hero"><div class="when">' + esc(R[0].Time?.time ? 'Won in ' + R[0].Time.time + ' over ' + R[0].laps + ' laps' : R[0].laps + ' laps') + '</div>' + podiumBlocks(R) + '</div>';
     const gained = R.filter(x => fin(x) && +x.grid > 0).map(x => ({ x, g: +x.grid - +x.position })).sort(by(o => -o.g))[0];
     h += '<div class="grid g4">' + tile(abbr('Pole'), esc(dlast(R.find(x => x.grid === '1')?.Driver) || '—'), (R.find(x => x.grid === '1')?.position ? 'finished ' + ordinal(R.find(x => x.grid === '1').position) : '')) +
       tile(abbr('Fastest lap'), fl ? esc(fl.FastestLap.Time?.time || '') : '—', fl ? esc(dname(fl.Driver)) + ', lap ' + fl.FastestLap.lap : 'not recorded before 2004') +

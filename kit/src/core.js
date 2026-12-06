@@ -359,7 +359,7 @@ const errBox = e => '<div class="err"><b>Couldn’t load this data.</b><br>' + e
 const dlink = D => '<a href="#/driver/' + esc(D.driverId) + '">' + esc(dname(D)) + '</a>';
 const clink = C => '<a href="#/team/' + esc(C.constructorId) + '">' + esc(C.name) + '</a>';
 const sw = c => '<span class="sw" style="--tc:' + c + '"></span>';
-function tile(label, val, note, spark) { return '<div class="tile"><div class="lbl">' + label + '</div><div class="val">' + val + '</div>' + (note ? '<div class="note">' + note + '</div>' : '') + (spark || '') + '</div>'; }
+function tile(label, val, note, spark) { return '<div class="tile"><div class="lbl">' + label + '</div><div class="val">' + cnt(val) + '</div>' + (note ? '<div class="note">' + note + '</div>' : '') + (spark || '') + '</div>'; }
 function moveBadge(d) { if (!d) return '<span class="badge flat">–</span>'; return d > 0 ? '<span class="badge up">+' + d + '</span>' : '<span class="badge down">−' + (-d) + '</span>'; }
 function seg(name, opts, on) { return '<div class="seg" data-seg="' + name + '">' + opts.map(([v, l]) => '<button data-v="' + v + '" class="' + (v === on ? 'on' : '') + '">' + l + '</button>').join('') + '</div>'; }
 function onSeg(root, name, fn) {
@@ -401,7 +401,7 @@ const Router = {
     const h = location.hash.replace(/^#/, '') || '/';
     const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || '');
     const tok = ++this.token; const main = $('#main');
-    setChips(null);
+    setChips(null); setTheme(null);
     for (const r of ROUTES) {
       const m = path.match(r.re); if (!m) continue;
       const args = m.slice(1).map(x => x == null ? undefined : decodeURIComponent(x));
@@ -415,6 +415,7 @@ const Router = {
         if (!q.get('keep')) window.scrollTo(0, 0);
         drawCharts(main);
         r.fn.after && r.fn.after(main, args, q);
+        countUp(main);
         const hashSec = q.get('s'); if (hashSec) { const el = document.getElementById(hashSec); if (el) el.scrollIntoView(); }
       } catch (e) { console.warn(e); if (tok === this.token) main.innerHTML = '<div class="wrap"><h1 class="page">Something went wrong</h1>' + errBox(e) + footer() + '</div>'; }
       return;

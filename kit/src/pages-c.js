@@ -10,7 +10,8 @@ route(/^\/tracks$/, async (p, q, tok) => {
   const cur = new Map(SCHED.map(r => [r.Circuit.circuitId, r]));
   let h = '<h1 class="page">Tracks</h1><p class="sub">' + all.length + ' circuits have hosted a world championship race. ' + cur.size + ' are on the ' + CUR + ' calendar.</p>';
   h += sec('map', 'Where they race', 'globe', '<div class="card">' + chart('scatter', { geo: true, xDom: [-170, 180], yDom: [-50, 72], ratio: .46, areas: AREAS, pts: all.map(c => ({ x: +c.Location.long, y: +c.Location.lat, r: cur.has(c.circuitId) ? 6 : 4, bold: cur.has(c.circuitId), color: cur.has(c.circuitId) ? 'var(--red)' : 'var(--cmp)', op: cur.has(c.circuitId) ? 1 : .7, tip: c.circuitName + ', ' + c.Location.country + (cur.has(c.circuitId) ? ' (' + CUR + ' round ' + cur.get(c.circuitId).round + ')' : ''), href: '#/track/' + c.circuitId })) }, 'Map of every circuit') + legend([[CUR + ' calendar', 'var(--red)'], ['Past circuits', 'var(--cmp)']]) + '</div>');
-  h += sec('season', 'On the ' + CUR + ' calendar', 'cal', '<div class="cal">' + SCHED.map(r => { const d = raceDate(r); return '<a href="#/track/' + r.Circuit.circuitId + '"><div class="r">Round ' + r.round + ' · ' + d.getDate() + ' ' + MON[d.getMonth()] + '</div><b>' + esc(r.Circuit.circuitName) + '</b><span>' + esc(r.Circuit.Location.locality) + ', ' + esc(r.Circuit.Location.country) + '</span></a>'; }).join('') + '</div>');
+  await trackMaps(); const nowT = Date.now(), nxR = SCHED.find(r => raceDate(r).getTime() > nowT);
+  h += sec('season', 'On the ' + CUR + ' calendar', 'cal', '<div class="trks">' + SCHED.map(r => { const d = raceDate(r), t = mapFor(r.Circuit), past = d.getTime() < nowT; return '<a class="trk' + (r === nxR ? ' next' : past ? ' done' : '') + '" href="#/track/' + r.Circuit.circuitId + '"><div class="r">R' + r.round + ' · ' + d.getDate() + ' ' + MON[d.getMonth()] + (r === nxR ? ' · NEXT' : '') + '</div><div class="ta">' + (t ? trackArt(t, { col: '#fff', sw: 18, sf: true }) : icon('track', '', 40)) + '</div><b>' + esc(r.Circuit.Location.locality) + '</b><span>' + esc(r.Circuit.circuitName) + '</span></a>'; }).join('') + '</div>');
   h += sec('all', 'Every circuit', 'track', '<div class="card"><input type="search" id="csearch" placeholder="Filter by name or country" autocomplete="off" style="margin-bottom:8px"><div id="ctab"></div></div>');
   TRK = all;
   return h;
@@ -100,9 +101,13 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const byD = Object.values(groupBy(W, o => o.x.Driver.driverId)).map(a => ({ D: a[0].x.Driver, C: a[a.length - 1].x.Constructor, n: a.length, ys: a.map(o => o.r.season) })).sort(by(o => -o.n));
   const byT = Object.values(groupBy(W, o => o.x.Constructor.constructorId)).map(a => ({ C: a[0].x.Constructor, n: a.length })).sort(by(o => -o.n));
   const nextHere = SCHED.find(r => r.Circuit.circuitId === id && raceDate(r).getTime() > Date.now());
-  let h = '<h1 class="page">' + esc(C.circuitName) + '</h1><p class="sub">' + esc(C.Location.locality) + ', ' + esc(C.Location.country) + (H.length ? ' · ' + H.length + ' world championship race' + (H.length > 1 ? 's' : '') + ', ' + H[0].season + (H.length > 1 ? '–' + H[H.length - 1].season : '') : '') + '</p>';
+  const tmh = mapFor(C), ncorn = tmh ? tmh.corners.filter(c => !/[A-Z]$/.test(c.n)).length : 0;
+  let h = xhero({ cls: 'trackh', eyebrow: icon('track', '', 13) + ' ' + esc(C.Location.locality) + ', ' + esc(C.Location.country), title: esc(C.circuitName),
+    sub: H.length ? H.length + ' world championship race' + (H.length > 1 ? 's' : '') + ', ' + H[0].season + (H.length > 1 ? '–' + H[H.length - 1].season : '') : 'No world championship race yet',
+    art: tmh ? '<div class="hart">' + trackArt(tmh, { speed: !!tmh.sp, col: '#fff', sw: 13, car: true, glow: true }) + '</div>' : '',
+    stats: [[H.length, 'Races'], [tmh ? (tmh.len / 1000).toFixed(3) + '<small> km</small>' : '—', 'Lap length'], [ncorn || '—', 'Corners'], [tmh && tmh.corners[0] ? tmh.corners[0].d.toLocaleString() + '<small> m</small>' : '—', 'To Turn 1']] });
   if (nextHere) h += countdownBlock(nextHere);
-  h += '<div class="grid g4">' + tile('Races held', H.length, H.length ? 'first in ' + H[0].season : '') +
+  h += '<div class="grid g3">' +
     tile(abbr('Lap record', 'Race lap record'), recR ? fmtLap(recR.s) : '—', recR ? esc(dname(recR.x.Driver)) + ', ' + recR.r.season : 'no lap data (pre-2004)', F.length > 1 ? sparkSVG(F.map(o => -o.s)) : '') +
     tile(abbr('Pole time', 'Fastest pole'), recP ? fmtLap(recP.s) : '—', recP ? esc(dname(recP.x.Driver)) + ', ' + recP.r.season : 'no qualifying times', Pq.length > 1 ? sparkSVG(Pq.map(o => -o.s), 'var(--grey)') : '') +
     tile('Most wins', byD[0] ? byD[0].n : 0, byD[0] ? esc(dname(byD[0].D)) : '') + '</div>';

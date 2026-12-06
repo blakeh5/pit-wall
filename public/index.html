@@ -22,12 +22,13 @@
   --band:#1B1E24; --band-text:#FFFFFF; --cmp:#9AA0A9; --good:#1F9D55; --bad:#D7192B;
   --shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05);
   --bar-h:44px; --chip-h:34px; --radius:14px;
+  --acc:#D7192B; --acc2:#F25A67; --acc-ink:#fff; --acc-text-l:#D7192B; --acc-text-d:#FF4D5E; --acc-text:var(--acc-text-l); --acc-dark:#1B1E24; --acc2-ink:#fff;
   --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 [data-theme="dark"]{
   --bg:#0E0F12; --card:#17191E; --card2:#1D2026; --text:#ECEDEF; --muted:#A2A7B0; --line:#2A2D35;
   --band:#22252C; --band-text:#FFFFFF; --cmp:#6B717B; --grey:#7D838C; --red-soft:#FF6B77;
-  --shadow:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.4); --acc-text:var(--acc-text-d);
 }
 html{font-size:16px;-webkit-text-size-adjust:100%}
 html[data-size="large"]{font-size:18.5px}
@@ -41,7 +42,7 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 14px}
 
 /* ---------- Banner + sticky bar ---------- */
-#banner{background:linear-gradient(115deg,var(--carbon) 0%,#2A2E37 70%,#3A1418 100%);color:#fff;position:relative;overflow:hidden}
+#banner{background:linear-gradient(115deg,var(--carbon) 0%,color-mix(in srgb,var(--acc-dark) 70%,#2A2E37) 55%,color-mix(in srgb,var(--acc) 55%,#1B1E24) 100%);transition:background .5s;color:#fff;position:relative;overflow:hidden}
 #banner .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;gap:12px}
 #banner .biglogo{display:block;width:min(340px,70vw);color:#fff}
 #banner .biglogo svg{width:100%;height:auto;display:block}
@@ -56,7 +57,7 @@ body.condensed #barlogo{width:112px;opacity:1}
 #tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;height:100%;align-items:center;padding-right:28px}
 #tabs::-webkit-scrollbar{display:none}
 #tabs a{flex:none;text-decoration:none;font-size:.88rem;font-weight:600;padding:7px 11px;border-radius:999px;color:#C9CDD3;white-space:nowrap}
-#tabs a.on{background:var(--red);color:#fff}
+#tabs a.on{background:var(--acc);color:var(--acc-ink)}
 .tabs-more{position:absolute;right:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;background:linear-gradient(90deg,rgba(27,30,36,0),var(--carbon) 60%);pointer-events:none;font-size:1.3rem;opacity:0;transition:opacity .2s}
 .tabs-more.show{opacity:1}
 
@@ -67,7 +68,7 @@ body.condensed #barlogo{width:112px;opacity:1}
 #chiplist{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
 #chiplist::-webkit-scrollbar{display:none}
 #chiplist a{flex:none;font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;background:var(--card);white-space:nowrap}
-#chiplist a.on{border-color:var(--red);color:var(--red);font-weight:700}
+#chiplist a.on{border-color:var(--acc-text);color:var(--acc-text);font-weight:700}
 .chiparrow{flex:none;border:0;background:none;width:24px;height:28px;font-size:1.1rem;color:var(--muted);cursor:pointer;padding:0}
 section.sec{scroll-margin-top:calc(var(--bar-h) + var(--chip-h) + 10px)}
 
@@ -75,11 +76,11 @@ section.sec{scroll-margin-top:calc(var(--bar-h) + var(--chip-h) + 10px)}
 h1.page{font-size:1.5rem;margin:18px 0 4px;letter-spacing:-.01em}
 .sub{color:var(--muted);margin:0 0 12px;font-size:.92rem}
 h2.band{display:flex;align-items:center;gap:10px;background:var(--band);color:var(--band-text);margin:26px -14px 10px;padding:10px 14px;font-size:1.05rem;letter-spacing:.01em}
-h2.band .ic{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--red);align-items:center;justify-content:center;flex:none}
+h2.band .ic{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--acc);color:var(--acc-ink);align-items:center;justify-content:center;flex:none}
 h2.band .ic svg{width:17px;height:17px}
 h2.band .rlink{margin-left:auto;font-size:.8rem;font-weight:600;opacity:.85;text-decoration:none}
 h3.subh{font-size:.95rem;margin:16px 0 6px;display:flex;align-items:center;gap:6px}
-h3.subh svg{width:15px;height:15px;color:var(--red)}
+h3.subh svg{width:15px;height:15px;color:var(--acc-text)}
 @media(min-width:760px){h2.band{margin-left:0;margin-right:0;border-radius:10px}}
 
 /* ---------- Cards / grids ---------- */
@@ -90,7 +91,7 @@ h3.subh svg{width:15px;height:15px;color:var(--red)}
 .g3{grid-template-columns:1fr}
 .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:760px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.toplink{position:absolute;top:12px;right:12px;font-size:.8rem;font-weight:700;color:var(--red);text-decoration:none}
+.toplink{position:absolute;top:12px;right:12px;font-size:.8rem;font-weight:700;color:var(--acc-text);text-decoration:none}
 .cardtitle{font-weight:700;font-size:.98rem;margin:0 0 8px;padding-right:110px}
 .teamstripe{border-left:5px solid var(--tc,var(--grey))}
 
@@ -127,10 +128,10 @@ h3.subh svg{width:15px;height:15px;color:var(--red)}
 .card .tscroll{margin:0 -14px;padding:0}
 table.t{width:100%;border-collapse:collapse;font-size:.86rem}
 table.t th{font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;position:relative}
-table.t th.sorted{box-shadow:inset 0 -2px 0 var(--red);color:var(--text)}
+table.t th.sorted{box-shadow:inset 0 -2px 0 var(--acc-text);color:var(--text)}
 table.t th.sorted:after{content:"";position:absolute;top:4px;right:2px;border:3px solid transparent}
-table.t th.sorted.desc:after{border-top-color:var(--red);top:6px}
-table.t th.sorted.asc:after{border-bottom-color:var(--red);top:2px}
+table.t th.sorted.desc:after{border-top-color:var(--acc-text);top:6px}
+table.t th.sorted.asc:after{border-bottom-color:var(--acc-text);top:2px}
 table.t td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 table.t td.n,table.t th.n{text-align:right}
 table.t tr:last-child td{border-bottom:0}
@@ -138,18 +139,18 @@ table.t tr.hl td{background:rgba(215,25,43,.07)}
 table.t td.nm{max-width:190px;overflow:hidden;text-overflow:ellipsis}
 table.t .sw{display:inline-block;width:4px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px;background:var(--tc,var(--grey))}
 table.t a{text-decoration:none;font-weight:600}
-table.t a:hover{color:var(--red)}
+table.t a:hover{color:var(--acc-text)}
 @media(max-width:600px){table.t td.nm{max-width:130px}}
 .sticky1 td:first-child,.sticky1 th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
 
 /* ---------- Controls ---------- */
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .btn:disabled{opacity:.5}
 .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}
-.seg button.on{background:var(--red);color:#fff}
+.seg button.on{background:var(--acc);color:var(--acc-ink);box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 40%,transparent)}
 select,input[type=search],input[type=text]{font:inherit;font-size:16px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 input[type=search]{width:100%}
 .picker{display:flex;align-items:center;gap:6px}
@@ -175,10 +176,10 @@ input[type=search]{width:100%}
 /* ---------- Misc ---------- */
 .empty{padding:22px;text-align:center;color:var(--muted);font-size:.9rem}
 .loading{padding:30px 0;text-align:center;color:var(--muted)}
-.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:middle;margin-right:8px}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:middle;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
-.progress i{display:block;height:100%;background:var(--red);width:0;transition:width .2s}
+.progress i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
 .err{background:rgba(215,25,43,.08);border:1px solid rgba(215,25,43,.3);border-radius:12px;padding:12px;font-size:.9rem}
 abbr[data-g]{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 .see-more{display:none}
@@ -197,10 +198,10 @@ abbr[data-g]{text-decoration:underline dotted;text-underline-offset:3px;cursor:h
 .cal a .r{font-size:.7rem;color:var(--muted);text-transform:uppercase}
 .cal a b{display:block;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal a span{font-size:.76rem;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cal a.next{outline:2px solid var(--red)}
+.cal a.next{outline:2px solid var(--acc-text)}
 .jumps{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin:8px 0}
 .jumps a{display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--card);border-radius:10px;padding:9px 10px;box-shadow:var(--shadow);font-size:.85rem;font-weight:600}
-.jumps a svg{width:16px;height:16px;color:var(--red);flex:none}
+.jumps a svg{width:16px;height:16px;color:var(--acc-text);flex:none}
 .notice{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding:16px 0 30px}
 .notice a{color:var(--muted)}
 #newver{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:120;background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;cursor:pointer}
@@ -208,7 +209,7 @@ abbr[data-g]{text-decoration:underline dotted;text-underline-offset:3px;cursor:h
 #gpop{position:fixed;z-index:210;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:280px;box-shadow:0 8px 26px rgba(0,0,0,.2);font-size:.86rem;display:none}
 #gpop.show{display:block}
 #gpop b{display:block;margin-bottom:2px}
-#gpop a{color:var(--red);font-weight:600;font-size:.8rem;text-decoration:none}
+#gpop a{color:var(--acc-text);font-weight:600;font-size:.8rem;text-decoration:none}
 .hapt{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:-99px}
 .settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .settings-row:last-child{border-bottom:0}
@@ -248,6 +249,235 @@ table.t td.wrapcell{white-space:normal;min-width:150px}
 .tmleg.gear{gap:3px}.tmleg.gear b{display:inline-flex;width:24px;height:22px;border-radius:5px;align-items:center;justify-content:center;font-size:.78rem}
 .tmleg.gear em{margin-left:6px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+
+
+/* ================= Look & feel v2: broadcast style, team-themed ================= */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+body{background:radial-gradient(1200px 500px at 100% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 70%),var(--bg);background-attachment:fixed;transition:background .6s}
+#banner{background:linear-gradient(115deg,var(--carbon) 0%,color-mix(in srgb,var(--acc-dark) 75%,#22252C) 50%,color-mix(in srgb,var(--acc) 62%,var(--acc-dark)) 100%)}
+#banner:after{background:repeating-linear-gradient(115deg,transparent 0 18px,color-mix(in srgb,var(--acc2) 18%,transparent) 18px 24px,transparent 24px 42px);width:340px;opacity:.9}
+#banner:before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--acc) 0 62%,var(--acc2) 62% 80%,transparent 80%);z-index:1}
+#banner .tag{position:relative;z-index:1}
+#bar{background:color-mix(in srgb,var(--acc-dark) 45%,#14161A)}
+#bar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2) 70%,transparent)}
+.tabs-more{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc-dark) 45%,#14161A) 60%)}
+#tabs a{transition:background .2s,color .2s}
+#tabs a.on{box-shadow:0 2px 12px color-mix(in srgb,var(--acc) 50%,transparent)}
+h1.page{font-size:1.9rem;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;margin:20px 0 4px}
+h1.page:after{content:"";display:block;width:64px;height:5px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) 0 70%,var(--acc2) 70%)}
+h2.band{background:linear-gradient(100deg,var(--band) 0%,var(--band) 50%,color-mix(in srgb,var(--acc) 45%,var(--band)) 100%);position:relative;overflow:hidden;font-style:italic;text-transform:uppercase;letter-spacing:.03em;font-weight:900}
+h2.band:after{content:"";position:absolute;right:0;top:0;bottom:0;width:140px;background:repeating-linear-gradient(115deg,transparent 0 10px,rgba(255,255,255,.07) 10px 16px);pointer-events:none}
+h2.band .ic{transform:skewX(-10deg);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+h2.band .rlink{position:relative;z-index:1;font-style:normal;text-transform:none}
+.card{border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.card,.tile,.pcard,.cal a,.jumps a,a.tcard,a.dcard{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+@media(hover:hover){.pcard:hover,.cal a:hover,.jumps a:hover,a.dcard:hover,a.tcard:hover,a.trk:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.16)}}
+.tile{border-top:3px solid var(--acc);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 6%,var(--card)),var(--card) 60%)}
+.tile .val{font-weight:900;font-style:italic;letter-spacing:-.01em}
+.tile svg.spark path{stroke:var(--acc)}
+.seg button.on{box-shadow:0 2px 10px color-mix(in srgb,var(--acc) 45%,transparent)}
+/* entrance motion */
+#main .wrap>*{animation:rise .5s var(--ease) both}
+#main .wrap>*:nth-child(2){animation-delay:.05s}#main .wrap>*:nth-child(3){animation-delay:.1s}#main .wrap>*:nth-child(4){animation-delay:.15s}#main .wrap>*:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chartbox:not(.noani) svg.t-vbar rect[rx]{transform-box:fill-box;transform-origin:50% 100%;animation:growy .8s var(--ease) both}
+.chartbox:not(.noani) svg.t-hbar rect[rx]{transform-box:fill-box;transform-origin:0 50%;animation:growx .8s var(--ease) both}
+.chartbox:not(.noani) svg.t-donut path{animation:fadein .8s var(--ease) both}
+.chartbox:not(.noani) path.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) .1s forwards}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* ---------- hero (team / driver / race / track) ---------- */
+.xhero{position:relative;overflow:hidden;border-radius:20px;margin:16px 0 14px;padding:22px 18px 18px;color:#fff;isolation:isolate;
+  background:radial-gradient(110% 130% at 100% 0%,color-mix(in srgb,var(--acc) 90%,transparent) 0%,transparent 58%),linear-gradient(125deg,var(--acc-dark) 0%,color-mix(in srgb,var(--acc-dark) 55%,var(--acc)) 62%,var(--acc) 100%);
+  box-shadow:0 16px 40px color-mix(in srgb,var(--acc) 28%,rgba(0,0,0,.25))}
+.xhero:before{content:"";position:absolute;z-index:-1;right:-40px;top:-30px;bottom:-30px;width:52%;background:repeating-linear-gradient(115deg,transparent 0 18px,var(--acc2) 18px 26px,transparent 26px 48px);opacity:.42;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.xhero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35));pointer-events:none}
+.xhero .ghost{position:absolute;z-index:-1;right:12px;bottom:-30px;font-size:10rem;font-weight:900;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.25);pointer-events:none;font-style:italic;white-space:nowrap}
+.xhero .eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;opacity:.9;font-weight:800;display:flex;align-items:center;gap:6px}
+.xhero h1{font-size:2.3rem;line-height:.98;margin:6px 0 6px;letter-spacing:-.03em;font-weight:900;font-style:italic;text-transform:uppercase;max-width:88%;text-shadow:0 3px 18px rgba(0,0,0,.3)}
+.xhero h1 small{display:block;font-size:.5em;letter-spacing:.02em;opacity:.85;font-weight:700}
+.xhero .hsub{opacity:.9;font-size:.9rem;max-width:80%}
+.xhero .hsub a{color:#fff}
+.xhero .hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.xhero .hstats div{background:rgba(0,0,0,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:9px 11px;min-width:0}
+.xhero .hstats b{display:block;font-size:1.75rem;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;line-height:1.05}
+.xhero .hstats div>span{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xhero .swatches{position:absolute;top:16px;right:16px;display:flex;gap:5px}
+.xhero .swatches i{width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(255,255,255,.6);transform:skewX(-12deg)}
+.xhero .hart{position:absolute;z-index:-1;right:-4%;top:50%;transform:translateY(-55%);width:58%;max-width:460px;opacity:.9;color:#fff}
+.xhero .hart svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+@media(min-width:760px){.xhero{padding:32px 30px 26px}.xhero h1{font-size:3.3rem}.xhero .ghost{font-size:15rem}}
+@media(max-width:440px){.xhero .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.xhero h1{font-size:2rem}.xhero .hart{width:70%;right:0;opacity:.35}}
+
+/* ---------- next race hero ---------- */
+a.nexthero{display:grid;grid-template-columns:1fr;position:relative;overflow:hidden;isolation:isolate;text-decoration:none;color:#fff;border-radius:20px;margin:16px 0 12px;padding:20px 18px;min-height:210px;
+  background:radial-gradient(90% 120% at 85% 40%,color-mix(in srgb,var(--acc) 55%,transparent),transparent 65%),linear-gradient(135deg,#0E1014,#1F232B 60%,color-mix(in srgb,var(--acc-dark) 60%,#1F232B));box-shadow:0 16px 40px rgba(0,0,0,.25)}
+a.nexthero:before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:26px 26px;-webkit-mask:linear-gradient(90deg,transparent 20%,#000);mask:linear-gradient(90deg,transparent 20%,#000)}
+.nh-art{position:absolute;z-index:-1;right:-2%;top:50%;transform:translateY(-50%);width:62%;max-width:520px;height:120%;display:flex;align-items:center}
+.nh-art svg{width:100%;max-height:100%}
+.nh-l{position:relative}
+.nexthero .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800;display:flex;gap:6px;align-items:center;color:var(--acc-text-d)}
+.nexthero .eyebrow svg{color:var(--acc)}
+.nexthero h2{font-size:1.9rem;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;margin:6px 0 2px;line-height:1;max-width:70%;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.nh-loc{opacity:.8;font-size:.9rem}
+.cdbox{display:flex;gap:6px;margin:14px 0 8px}
+.cdbox div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px 0 5px;width:62px;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cdbox b{display:block;font-size:1.65rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05}
+.cdbox b.flip{animation:flip .35s var(--ease)}
+@keyframes flip{from{transform:translateY(-35%);opacity:.2}to{transform:none;opacity:1}}
+.cdbox span{font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+.nh-when{font-size:.8rem;opacity:.85}
+@media(min-width:760px){a.nexthero{padding:28px 30px;min-height:250px}.nexthero h2{font-size:2.8rem}.cdbox div{width:76px}.cdbox b{font-size:2.1rem}}
+@media(max-width:440px){.nh-art{opacity:.55;width:80%;right:-18%}.nexthero h2{max-width:100%}}
+svg.tart .car{filter:drop-shadow(0 0 8px #fff)}
+svg.tart path.tdraw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s var(--ease) forwards}
+
+/* ---------- timing tower ---------- */
+.tower{background:#121419;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.22);margin:0 0 12px;border:1px solid #23262E}
+.tower .twh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 50%,#121419));font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;color:var(--acc-ink)}
+.tower .twh em{font-style:normal;font-weight:700;opacity:.85;letter-spacing:.02em;text-transform:none}
+a.twr{display:grid;grid-template-columns:30px 4px 44px 1fr auto auto;align-items:center;gap:0 8px;padding:0 12px 0 0;height:36px;text-decoration:none;color:#fff;position:relative;border-top:1px solid rgba(255,255,255,.06);font-size:.86rem}
+a.twr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tc) 22%,transparent));transition:width 1s var(--ease)}
+a.twr>*{position:relative}
+a.twr:hover{background:rgba(255,255,255,.05)}
+a.twr .tp{height:100%;display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;background:rgba(255,255,255,.06);font-variant-numeric:tabular-nums}
+a.twr.top .tp{background:#fff;color:#111}
+a.twr i{height:20px;width:4px;border-radius:2px;background:var(--tc)}
+a.twr b{font-weight:900;letter-spacing:.08em;font-size:.9rem}
+a.twr .tn{opacity:.62;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+a.twr .tv{font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
+a.twr .tg{font-size:.74rem;opacity:.6;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+a.twr .badge{margin-right:4px}
+.tower .twr.more{display:none}.tower.all .twr.more{display:grid}
+.twmore{display:block;width:100%;border:0;background:rgba(255,255,255,.06);color:#fff;padding:10px;font-weight:800;cursor:pointer;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.tower.all .twmore{display:none}
+.tower .badge.up{background:rgba(31,200,100,.2);color:#5EE39A}.tower .badge.down{background:rgba(255,80,90,.2);color:#FF8A93}.tower .badge.flat{display:none}
+
+/* ---------- stepped podium ---------- */
+.pblocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:14px 0 4px}
+a.pblk{display:flex;flex-direction:column;text-decoration:none;color:#fff;min-width:0}
+.pblk .pd{text-align:center;padding:0 2px 8px;min-width:0}
+.pblk .pd b{display:block;font-size:1.7rem;font-weight:900;font-style:italic;letter-spacing:.04em;line-height:1}
+.pblk .pn{display:block;font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.pblk .pt{display:block;font-size:.7rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pblk .pg{display:inline-block;margin-top:5px;font-size:.68rem;font-weight:800;background:rgba(255,255,255,.12);padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pblk .step{position:relative;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#000));display:flex;align-items:flex-start;justify-content:center;overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.pblk .step:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 10px,rgba(255,255,255,.08) 10px 14px)}
+.pblk .step span{font-size:2.6rem;font-weight:900;font-style:italic;color:var(--tink);opacity:.9;line-height:1.1;position:relative}
+.pblk.p1 .step{height:120px}.pblk.p2 .step{height:86px}.pblk.p3 .step{height:62px}
+.pblk.p1 .pd b{font-size:2.1rem;color:#FFD54A;text-shadow:0 0 18px rgba(255,213,74,.45)}
+.pblk.p1 .step span{font-size:3.2rem}
+.hero{background:radial-gradient(110% 140% at 100% 0%,color-mix(in srgb,var(--acc) 50%,transparent),transparent 60%),linear-gradient(135deg,#101217,#262A32);border-radius:20px;padding:18px}
+.hero h2{font-size:1.6rem;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em}
+.hero .when{text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;font-weight:800}
+.hero .pblocks{margin-top:8px}
+
+/* ---------- livery team cards ---------- */
+.tcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-bottom:12px}
+a.tcard{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;border-radius:18px;padding:16px 16px 20px;color:#fff;text-decoration:none;min-height:104px;
+  background:linear-gradient(120deg,var(--d) 0%,var(--d) 30%,color-mix(in srgb,var(--c) 70%,var(--d)) 72%,var(--c) 100%);box-shadow:0 8px 22px color-mix(in srgb,var(--c) 22%,rgba(0,0,0,.16))}
+a.tcard:before{content:"";position:absolute;z-index:-1;right:-30px;top:-10px;bottom:-10px;width:48%;background:repeating-linear-gradient(115deg,transparent 0 14px,var(--c2) 14px 20px,transparent 20px 34px);opacity:.55;-webkit-mask:linear-gradient(90deg,transparent,#000 50%);mask:linear-gradient(90deg,transparent,#000 50%)}
+a.tcard .tp{font-size:2.6rem;font-weight:900;font-style:italic;line-height:1;min-width:42px;opacity:.95;font-variant-numeric:tabular-nums}
+a.tcard .tn{flex:1;min-width:0}
+a.tcard .tn b{display:block;font-size:1.2rem;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+a.tcard .tn>span{font-size:.74rem;opacity:.8;display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.tcard .drv{font-weight:700;opacity:.95!important;letter-spacing:.02em}
+a.tcard .tpts{text-align:right;font-weight:900;font-style:italic;font-size:1.5rem;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+a.tcard .tpts small{display:block;font-size:.6rem;opacity:.85;font-weight:800;letter-spacing:.1em;font-style:normal}
+a.tcard .tbar{position:absolute;left:16px;right:16px;bottom:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+a.tcard .tbar i{display:block;height:100%;background:var(--c2);border-radius:2px;animation:growx 1s var(--ease) both;transform-origin:0 50%}
+
+/* ---------- year picker ---------- */
+.yearwrap{position:relative}
+.yearbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 12px;scroll-behavior:smooth}
+.yearbar::-webkit-scrollbar{display:none}
+.yearbar button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-weight:800;font-size:.86rem;cursor:pointer;font-variant-numeric:tabular-nums;color:var(--muted);font-style:italic;transition:all .2s}
+.yearbar button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 40%,transparent);transform:translateY(-1px)}
+.yearbar button.ttl:after{content:" ★";color:#E8B400}
+
+/* ---------- driver trading cards ---------- */
+.dcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:0 0 12px}
+a.dcard{display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:18px;color:#fff;text-decoration:none;padding:16px 16px 14px;min-height:190px;
+  background:linear-gradient(155deg,var(--acc-dark) 0%,var(--acc-dark) 25%,color-mix(in srgb,var(--acc) 72%,var(--acc-dark)) 72%,var(--acc) 100%);box-shadow:0 10px 26px color-mix(in srgb,var(--acc) 25%,rgba(0,0,0,.2))}
+a.dcard.alt{background:linear-gradient(155deg,var(--acc-dark) 0%,var(--acc-dark) 25%,color-mix(in srgb,var(--acc2) 60%,var(--acc-dark)) 75%,var(--acc2) 100%)}
+a.dcard.res{background:linear-gradient(155deg,#16181D,#2A2E36 70%,#3A3F48)}
+a.dcard:before{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;bottom:-40%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);}
+a.dcard .no{position:absolute;z-index:-1;right:10px;top:-14px;font-size:7rem;font-weight:900;font-style:italic;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.4);letter-spacing:-.04em}
+a.dcard .code{font-size:.72rem;font-weight:900;letter-spacing:.2em;opacity:.85;display:flex;gap:6px;align-items:center}
+a.dcard .flagc{display:inline-block;font-size:.66rem;font-weight:800;background:rgba(255,255,255,.16);border-radius:999px;padding:1px 8px;letter-spacing:.04em}
+a.dcard .fn{font-size:.95rem;opacity:.9;margin-top:14px}
+a.dcard .ln{font-size:1.7rem;font-weight:900;text-transform:uppercase;font-style:italic;line-height:.95;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+a.dcard .ds{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin-top:16px}
+a.dcard .ds div{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:6px 4px;text-align:center}
+a.dcard .ds b{display:block;font-size:1.2rem;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;line-height:1.1}
+a.dcard .ds div>span{font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+a.dcard .rk{position:absolute;right:14px;bottom:auto;top:auto;font-size:.68rem;font-weight:800;opacity:.85}
+
+/* ---------- head to head ---------- */
+.h2h{display:grid;gap:12px}
+.h2h .who{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:4px}
+.h2h .who b{font-size:1.1rem;font-weight:900;font-style:italic;text-transform:uppercase}
+.h2h .who b:last-child{text-align:right}
+.h2h .hrow .lab{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin:0 0 4px;gap:8px}
+.h2h .hrow .lab strong{color:var(--text);font-size:1rem;font-style:italic;font-variant-numeric:tabular-nums}
+.h2h .hbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line);gap:3px}
+.h2h .hbar i{display:block;height:100%;border-radius:4px;transition:width 1s var(--ease)}
+.h2h .hbar i:first-child{background:var(--acc)}.h2h .hbar i:last-child{background:var(--acc2)}
+
+/* ---------- race by race grid ---------- */
+.rgrid{display:grid;gap:3px;align-items:center;font-size:.72rem;overflow-x:auto;padding:2px 0 6px}
+.rgrid .rl{font-weight:900;font-style:italic;white-space:nowrap;padding-right:8px;position:sticky;left:0;background:var(--card);z-index:1;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.rgrid .rl i{width:4px;height:18px;border-radius:2px;background:var(--c)}
+.rgrid a.rc{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-variant-numeric:tabular-nums;text-decoration:none;color:#fff;font-size:.74rem;animation:pop .4s var(--ease) both}
+.rgrid a.rc.dnf{background:transparent;color:var(--muted);border:1.5px dashed var(--line)}
+.rgrid a.rc.p1{box-shadow:0 0 0 2px #FFD54A,0 0 12px rgba(255,213,74,.5)}
+.rgrid .rh{width:28px;text-align:center;color:var(--muted);font-size:.62rem;font-weight:700}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.rgrid-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.74rem;color:var(--muted);margin-top:6px;align-items:center}
+.rgrid-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-3px;margin-right:4px}
+
+/* ---------- track cards ---------- */
+.trks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+a.trk{position:relative;display:block;text-decoration:none;border-radius:16px;padding:10px 12px 12px;background:linear-gradient(160deg,#16181D,#262A32);color:#fff;overflow:hidden;min-width:0;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+a.trk .r{font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+a.trk .ta{height:96px;display:flex;align-items:center;justify-content:center;margin:4px 0;color:#fff}
+a.trk .ta svg{max-height:96px;width:100%}
+a.trk b{display:block;font-size:.95rem;font-weight:900;font-style:italic;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+a.trk span{display:block;font-size:.72rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.trk.done{opacity:.72}a.trk.done:after{content:"✓";position:absolute;right:10px;top:8px;font-size:.8rem;opacity:.7}
+a.trk.next{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 70%,#16181D),#262A32);box-shadow:0 0 0 2px var(--acc),0 10px 26px color-mix(in srgb,var(--acc) 35%,transparent)}
+a.trk.next .r{opacity:1}
+@media (prefers-reduced-motion:reduce){#main .wrap>*{animation:none}}
+
+a.twr .tv{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+a.champ{display:block;position:relative;overflow:hidden;isolation:isolate;text-decoration:none;color:#fff;border-radius:20px;margin:16px 0 12px;padding:24px 20px;
+  background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,#FFD54A 35%,transparent),transparent 60%),linear-gradient(125deg,var(--d) 0%,color-mix(in srgb,var(--c) 70%,var(--d)) 70%,var(--c));box-shadow:0 16px 40px rgba(0,0,0,.25)}
+a.champ:before{content:"";position:absolute;z-index:-1;right:-30px;top:-20px;bottom:-20px;width:50%;background:repeating-linear-gradient(115deg,transparent 0 16px,var(--c2) 16px 23px,transparent 23px 42px);opacity:.45;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+a.champ .ghost{position:absolute;z-index:-1;right:16px;bottom:-34px;font-size:11rem;font-weight:900;font-style:italic;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,213,74,.45)}
+a.champ .eyebrow{color:#FFD54A;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;display:flex;gap:6px;align-items:center}
+a.champ h2{font-size:2.6rem;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;margin:8px 0 8px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+a.champ h2 small{display:block;font-size:.45em;letter-spacing:.02em;opacity:.9}
+a.champ .hsub{opacity:.9}
+@media(min-width:760px){a.champ{padding:34px 30px}a.champ h2{font-size:3.8rem}}
+
+.lsum{font-size:.88rem;color:var(--muted);margin:0 0 12px}.lsum b{color:var(--text);font-style:italic}.lsum a{color:var(--acc-text);font-weight:700;text-decoration:none}
+
+.xhero .hstats b small{font-size:.5em;font-style:normal;opacity:.8}
+.xhero.trackh .hart{width:52%;opacity:1}
+.xhero.race .hart{opacity:.55}
+.xhero.trackh h1{font-size:1.9rem;max-width:60%}
+@media(min-width:760px){.xhero.trackh h1{font-size:2.7rem}}
+@media(max-width:600px){.xhero.trackh .hart{opacity:.4;width:70%;right:0}.xhero.trackh h1{max-width:100%}}
+.xhero .hart{top:6%;bottom:6%;right:2%;transform:none;display:flex;align-items:center;justify-content:flex-end;width:50%;max-width:520px}
+.xhero .hart svg{width:100%;height:100%}
+.xhero.trackh .hart{width:48%}
+@media(max-width:600px){.xhero .hart,.xhero.trackh .hart{width:62%;right:0;top:4%;bottom:4%;opacity:.35}}
+.xhero .swatches~.eyebrow,.xhero .eyebrow{padding-right:52px}
+.nh-art{top:8%;bottom:8%;height:auto;transform:none;right:3%;width:46%}.nh-art svg{height:100%;width:100%}@media(max-width:440px){.nh-art{width:70%;right:0;opacity:.5}}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem('pw.theme')||'"system"');var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.size=JSON.parse(localStorage.getItem('pw.size')||'"normal"')}catch(e){}</script>
 </head>
@@ -263,7 +493,7 @@ table.t td.wrapcell{white-space:normal;min-width:150px}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261205.0801';
+const BUILD='20261206.1125';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -625,7 +855,7 @@ const errBox = e => '<div class="err"><b>Couldn’t load this data.</b><br>' + e
 const dlink = D => '<a href="#/driver/' + esc(D.driverId) + '">' + esc(dname(D)) + '</a>';
 const clink = C => '<a href="#/team/' + esc(C.constructorId) + '">' + esc(C.name) + '</a>';
 const sw = c => '<span class="sw" style="--tc:' + c + '"></span>';
-function tile(label, val, note, spark) { return '<div class="tile"><div class="lbl">' + label + '</div><div class="val">' + val + '</div>' + (note ? '<div class="note">' + note + '</div>' : '') + (spark || '') + '</div>'; }
+function tile(label, val, note, spark) { return '<div class="tile"><div class="lbl">' + label + '</div><div class="val">' + cnt(val) + '</div>' + (note ? '<div class="note">' + note + '</div>' : '') + (spark || '') + '</div>'; }
 function moveBadge(d) { if (!d) return '<span class="badge flat">–</span>'; return d > 0 ? '<span class="badge up">+' + d + '</span>' : '<span class="badge down">−' + (-d) + '</span>'; }
 function seg(name, opts, on) { return '<div class="seg" data-seg="' + name + '">' + opts.map(([v, l]) => '<button data-v="' + v + '" class="' + (v === on ? 'on' : '') + '">' + l + '</button>').join('') + '</div>'; }
 function onSeg(root, name, fn) {
@@ -667,7 +897,7 @@ const Router = {
     const h = location.hash.replace(/^#/, '') || '/';
     const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || '');
     const tok = ++this.token; const main = $('#main');
-    setChips(null);
+    setChips(null); setTheme(null);
     for (const r of ROUTES) {
       const m = path.match(r.re); if (!m) continue;
       const args = m.slice(1).map(x => x == null ? undefined : decodeURIComponent(x));
@@ -681,6 +911,7 @@ const Router = {
         if (!q.get('keep')) window.scrollTo(0, 0);
         drawCharts(main);
         r.fn.after && r.fn.after(main, args, q);
+        countUp(main);
         const hashSec = q.get('s'); if (hashSec) { const el = document.getElementById(hashSec); if (el) el.scrollIntoView(); }
       } catch (e) { console.warn(e); if (tok === this.token) main.innerHTML = '<div class="wrap"><h1 class="page">Something went wrong</h1>' + errBox(e) + footer() + '</div>'; }
       return;
@@ -782,7 +1013,7 @@ const DRAW = {
       const pts = se.pts.filter(p => p[1] != null); if (!pts.length) return;
       let d = '', pen = false; se.pts.forEach(p => { if (p[1] == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); pen = true; });
       const w = se.w || (se.bold ? 3 : 2);
-      o += '<path d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' + (se.dash ? ' stroke-dasharray="' + se.dash + '"' : '') + (se.op ? ' opacity="' + se.op + '"' : '') + '/>';
+      o += '<path' + (se.dash ? '' : ' class="draw" pathLength="1"') + ' d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' + (se.dash ? ' stroke-dasharray="' + se.dash + '"' : '') + (se.op ? ' opacity="' + se.op + '"' : '') + '/>';
       if (se.dots !== false && pts.length <= 80) pts.forEach(p => o += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (pts.length > 16 ? 2.6 : mobile() ? 4.5 : 3.5) + '" fill="' + se.color + '" stroke="var(--card)" stroke-width="1.2"' + tipA(p[2]) + hrefA(p[3]) + '/>');
       if (s.endLabels && se.label !== false) { const p = pts[pts.length - 1]; ends.push({ y: Y(p[1]), t: se.label || se.name, c: se.color, bold: se.bold }); }
     });
@@ -909,7 +1140,7 @@ function drawCharts(root = document) {
     const c = CH[b.dataset.chart]; if (!c) return;
     const W = Math.floor(b.clientWidth) || 320; if (lastW.get(b) === W && b.firstChild) return;
     lastW.set(b, W);
-    try { b.innerHTML = DRAW[c.type](c.spec, W); } catch (e) { console.warn(e); b.innerHTML = '<div class="empty">Chart unavailable</div>'; }
+    try { b.innerHTML = DRAW[c.type](c.spec, W); const sv = b.firstElementChild; if (sv && sv.classList) sv.classList.add('t-' + c.type); if (b.dataset.done) b.classList.add('noani'); b.dataset.done = 1; } catch (e) { console.warn(e); b.innerHTML = '<div class="empty">Chart unavailable</div>'; }
   });
 }
 let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => drawCharts(), 150); });
@@ -996,6 +1227,139 @@ DRAW.trackmap = function (s, W) {
   return o + '</svg>';
 };
 
+/* ===== Look: team themes, heroes, timing tower, podium, track art, count-ups ===== */
+
+/* Team palettes: [primary, secondary, deep base]. Secondaries are chosen to read on light and dark backgrounds. */
+const THEMES = {
+  mercedes: ['#00D7B6', '#9AA4AA', '#04211E'], ferrari: ['#E8002D', '#FFCE00', '#2A0109'], red_bull: ['#3671C6', '#E3173E', '#0A1631'],
+  mclaren: ['#FF8000', '#3FB8F0', '#1A1C20'], aston_martin: ['#229971', '#C7D300', '#05211A'], alpine: ['#0093CC', '#FF5FA8', '#061630'],
+  williams: ['#1868DB', '#64C4FF', '#041A3C'], rb: ['#6692FF', '#E3173E', '#0C1434'], racing_bulls: ['#6692FF', '#E3173E', '#0C1434'],
+  alphatauri: ['#4E7C9B', '#C8102E', '#0B1420'], toro_rosso: ['#2A55C8', '#E3173E', '#0A1430'], sauber: ['#52E252', '#2B6E2B', '#081A08'],
+  kick_sauber: ['#52E252', '#2B6E2B', '#081A08'], alfa: ['#B12039', '#8A8F98', '#200508'], audi: ['#E8173B', '#A3A6AB', '#17181B'],
+  haas: ['#B6BABD', '#E6002B', '#151619'], cadillac: ['#C9A86A', '#8A8F98', '#121212'], renault: ['#FFD800', '#1E2A3A', '#1C1800'],
+  force_india: ['#F596C8', '#FF8000', '#1E1426'], racing_point: ['#F596C8', '#3C6FD8', '#1E1426'], lotus_f1: ['#C9A227', '#7A0F18', '#110E06'],
+  brawn: ['#B8FD6E', '#4A5A3A', '#121510'], toyota: ['#CC0000', '#8A8F98', '#1E0B0B'], jordan: ['#F0C400', '#2C9A4B', '#1C1800'],
+  benetton: ['#12A36E', '#2B5BD7', '#06200F'], minardi: ['#3A3A3A', '#FFC400', '#121212'], bar: ['#B9BCC0', '#E30613', '#16171A'],
+  jaguar: ['#0B6B4A', '#C9A227', '#031A12'], tyrrell: ['#1F3E8F', '#4FA3E0', '#0A1430'], ligier: ['#2D5FAE', '#E8E2D0', '#0A1530'],
+  arrows: ['#F27C00', '#111111', '#1C0F02'], stewart: ['#BDBDBD', '#1E6B3A', '#141414'], honda: ['#D0D0D0', '#CC0000', '#141414'],
+  bmw_sauber: ['#6CA0DC', '#1E3B70', '#0E1A2A'], spyker: ['#F58220', '#222222', '#1C0F04'], super_aguri: ['#C04040', '#D0D0D0', '#1C0808'],
+  lotus_racing: ['#2E6B3A', '#E8B800', '#0A1C0F'], team_lotus: ['#2E6B3A', '#E8B800', '#0A1C0F'], lotus: ['#2E6B3A', '#E8B800', '#0A1C0F'],
+  virgin: ['#C00000', '#555555', '#1A0505'], marussia: ['#8B1A1A', '#555555', '#160606'], manor: ['#ED1C24', '#1E3A70', '#1A0606'],
+  caterham: ['#2F7D32', '#E8B800', '#08180A'], hrt: ['#9C8A5A', '#8A2222', '#141210'], brabham: ['#1E5AA8', '#9AA4AA', '#0A1A33'],
+  march: ['#D35400', '#1E1E1E', '#1C0C02'], prost: ['#1C3F94', '#9AA4AA', '#081230'], matra: ['#1E5AA8', '#C8102E', '#081A33'],
+  cooper: ['#1E5A3A', '#9AA4AA', '#06180F'], brm: ['#1E5A3A', '#F58220', '#06180F'], vanwall: ['#1E5A3A', '#C9A227', '#06180F'],
+  maserati: ['#B3122E', '#1E3A70', '#1C0408'], alfa_romeo: ['#B12039', '#8A8F98', '#200508'], wolf: ['#1E3A70', '#C9A227', '#081230'],
+  shadow: ['#2A2A2A', '#C9A227', '#0E0E0E'], hesketh: ['#E8E8E8', '#C8102E', '#141414'], surtees: ['#C8102E', '#1E3A70', '#1C0408']
+};
+const hexRGB = h => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const rgbHex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mixC = (a, b, t) => { const x = hexRGB(a), y = hexRGB(b); return rgbHex(x.map((v, i) => v + (y[i] - v) * t)); };
+const lumC = h => { const [r, g, b] = hexRGB(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+function themeOf(id) {
+  if (THEMES[id]) return THEMES[id];
+  const p = teamColour(id); return [p, mixC(p, '#8A8F98', .5), mixC(p, '#000000', .84)];
+}
+const inkOn = c => lumC(c) > .42 ? '#111' : '#fff';
+function setTheme(id) {
+  const r = document.documentElement.style, meta = document.querySelector('meta[name=theme-color]');
+  const keys = ['--acc', '--acc2', '--acc-dark', '--acc-ink', '--acc-text-l', '--acc-text-d', '--acc2-ink'];
+  if (!id) { keys.forEach(k => r.removeProperty(k)); if (meta) meta.content = '#1B1E24'; document.body.removeAttribute('data-team'); return; }
+  const [a, b, d] = themeOf(id), L = lumC(a);
+  r.setProperty('--acc', a); r.setProperty('--acc2', b); r.setProperty('--acc-dark', d);
+  r.setProperty('--acc-ink', inkOn(a)); r.setProperty('--acc2-ink', inkOn(b));
+  r.setProperty('--acc-text-l', L > .3 ? mixC(a, '#000000', L > .55 ? .55 : .38) : a);
+  r.setProperty('--acc-text-d', L < .07 ? mixC(a, '#ffffff', .5) : a);
+  if (meta) meta.content = d; document.body.dataset.team = id;
+}
+
+/* numbers that count up when they scroll into view */
+const cnt = v => (typeof v === 'number' && Number.isInteger(v)) || /^\d{1,6}$/.test(String(v)) ? '<span data-count="' + v + '">' + v + '</span>' : v;
+let cntIO = null;
+function countUp(root = document) {
+  const els = $$('[data-count]', root); if (!els.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const run = el => {
+    const to = +el.dataset.count; if (!to) return; const t0 = performance.now(), dur = Math.min(1400, 500 + to * 6);
+    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e); if (p < 1) requestAnimationFrame(step); };
+    el.textContent = '0'; requestAnimationFrame(step);
+  };
+  cntIO = cntIO || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cntIO.unobserve(e.target); run(e.target); } }), { threshold: .4 });
+  els.forEach(el => { if (el.dataset.cd) return; el.dataset.cd = 1; cntIO.observe(el); });
+}
+
+/* big themed hero for team, driver, race and track pages */
+function xhero(o) {
+  return '<div class="xhero' + (o.cls ? ' ' + o.cls : '') + '">' + (o.ghost ? '<div class="ghost">' + esc(o.ghost) + '</div>' : '') + (o.art || '') +
+    (o.sw ? '<div class="swatches">' + o.sw.map(c => '<i style="background:' + c + '"></i>').join('') + '</div>' : '') +
+    '<div class="eyebrow">' + o.eyebrow + '</div><h1>' + o.title + '</h1>' + (o.sub ? '<div class="hsub">' + o.sub + '</div>' : '') +
+    (o.stats ? '<div class="hstats">' + o.stats.map(([v, l]) => '<div><b>' + cnt(v) + '</b><span>' + l + '</span></div>').join('') + '</div>' : '') + '</div>';
+}
+
+/* broadcast-style timing tower */
+function tower(rows, o = {}) {
+  const max = Math.max(...rows.map(r => r.v || 0), 1);
+  return '<div class="tower' + (o.cls ? ' ' + o.cls : '') + '">' + (o.title ? '<div class="twh"><span>' + o.title + '</span>' + (o.right ? '<em>' + o.right + '</em>' : '') + '</div>' : '') +
+    rows.map((r, i) => '<a class="twr' + (i < 3 ? ' top' : '') + (r.hide ? ' more' : '') + '" href="' + r.href + '" style="--tc:' + r.col + ';--p:' + Math.round((r.v || 0) / max * 100) + '%"><span class="tp">' + r.pos + '</span><i></i><b>' + esc(r.code) + '</b><span class="tn">' + esc(r.name) + '</span>' + (r.badge || '') + '<span class="tv">' + r.val + '</span>' + (o.gap === false ? '' : '<span class="tg">' + (r.gap || '') + '</span>') + '</a>').join('') +
+    (rows.some(r => r.hide) ? '<button class="twmore" onclick="this.parentNode.classList.add(\'all\');tick()">Show all ' + rows.length + '</button>' : '') + '</div>';
+}
+
+/* stepped podium: P2, P1, P3 */
+function podiumBlocks(R, extra) {
+  const top = [R[1], R[0], R[2]].filter(Boolean);
+  return '<div class="pblocks">' + top.map(x => {
+    const p = +x.position, gap = p === 1 ? (x.Time?.time || '') : (x.Time?.time || x.status || '');
+    return '<a class="pblk p' + p + '" href="#/driver/' + x.Driver.driverId + '" style="--tc:' + tc(x.Constructor) + ';--tink:' + inkOn(tc(x.Constructor)) + '"><div class="pd"><b>' + esc(dshort(x.Driver)) + '</b><span class="pn">' + esc(dname(x.Driver)) + '</span><span class="pt">' + esc(x.Constructor.name) + '</span>' + (gap ? '<span class="pg">' + esc(gap) + '</span>' : '') + '</div><div class="step"><span>' + p + '</span></div></a>';
+  }).join('') + '</div>' + (extra || '');
+}
+
+/* circuit outline art (from tracks.json) */
+function trackPathD(t) { return t.path.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join('') + 'Z'; }
+function trackArt(t, o = {}) {
+  if (!t || !t.path) return '';
+  const pad = 40, d = trackPathD(t), vb = (-pad) + ' ' + (-pad) + ' ' + (t.w + 2 * pad) + ' ' + (t.h + 2 * pad), sw = o.sw || 14;
+  let s = '<svg class="tart ' + (o.cls || '') + '" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+  if (o.glow) s += '<path d="' + d + '" fill="none" stroke="' + (o.glowCol || 'var(--acc)') + '" stroke-width="' + sw * 3 + '" stroke-linejoin="round" opacity=".25" filter="blur(6px)"/>';
+  if (o.speed && t.sp) {
+    t.path.forEach((p, i) => { const q = t.path[(i + 1) % t.path.length]; s += '<path d="M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1] + '" stroke="' + spdCol((t.sp[i] + t.sp[(i + 1) % t.sp.length]) / 2) + '" stroke-width="' + sw + '" stroke-linecap="round"/>'; });
+  } else s += '<path d="' + d + '" fill="none" stroke="' + (o.col || 'currentColor') + '" stroke-width="' + sw + '" stroke-linejoin="round" stroke-linecap="round"' + (o.draw ? ' class="tdraw" pathLength="1"' : '') + '/>';
+  if (o.sf !== false && t.sf) s += '<circle cx="' + t.sf[0] + '" cy="' + t.sf[1] + '" r="' + sw * 1.1 + '" fill="var(--acc)" stroke="#fff" stroke-width="' + sw * .35 + '"/>';
+  if (o.car && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const dur = Math.max(6, Math.min(14, (t.len || 5000) / 520));
+    s += '<circle r="' + sw * .9 + '" fill="#fff" class="car"><animateMotion dur="' + dur.toFixed(1) + 's" repeatCount="indefinite" rotate="auto" path="' + d + '"/></circle>';
+    s += '<circle r="' + sw * 2.2 + '" fill="var(--acc)" opacity=".35"><animateMotion dur="' + dur.toFixed(1) + 's" repeatCount="indefinite" path="' + d + '"/></circle>';
+  }
+  return s + '</svg>';
+}
+
+/* next-race hero with live countdown and lapping car */
+function nextHero(nx) {
+  if (!nx) return '';
+  const d = raceDate(nx), t = typeof mapFor === 'function' && MAPS ? mapFor(nx.Circuit) : null, C = nx.Circuit;
+  return '<a class="nexthero" href="' + raceHref(nx) + '"><div class="nh-art">' + trackArt(t, { car: true, glow: true, col: '#fff', sw: 12 }) + '</div><div class="nh-l">' +
+    '<div class="eyebrow">' + icon('flag', '', 13) + ' Next race · Round ' + nx.round + '</div><h2>' + esc(nx.raceName) + '</h2><div class="nh-loc">' + esc(C.Location.locality) + ', ' + esc(C.Location.country) + '</div>' +
+    '<div class="cdbox" id="cd" data-t="' + d.getTime() + '">' + ['days', 'hrs', 'min', 'sec'].map(u => '<div><b data-u="' + u + '">--</b><span>' + u + '</span></div>').join('') + '</div>' +
+    '<div class="nh-when">' + DAY[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + (nx.time ? ', ' + fmtTime(d) + ' your time' : '') + '</div></div></a>';
+}
+function runCountdown() {
+  clearInterval(cdTimer);
+  const el = $('#cd'); if (!el) return; const t = +el.dataset.t;
+  const upd = () => {
+    if (!document.body.contains(el)) { clearInterval(cdTimer); return; }
+    let s = Math.max(0, Math.floor((t - Date.now()) / 1000)); const v = { days: Math.floor(s / 86400) }; s %= 86400;
+    v.hrs = Math.floor(s / 3600); s %= 3600; v.min = Math.floor(s / 60); v.sec = s % 60;
+    $$('b[data-u]', el).forEach(b => { const n = String(v[b.dataset.u]).padStart(2, '0'); if (b.textContent !== n) { b.textContent = n; b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); } });
+  };
+  upd(); cdTimer = setInterval(upd, 1000);
+}
+
+/* livery card for a team */
+function teamCard(C, o = {}) {
+  const [a, b, d] = themeOf(C.constructorId);
+  return '<a class="tcard" href="#/team/' + C.constructorId + '" style="--c:' + a + ';--c2:' + b + ';--d:' + d + ';--ci:' + inkOn(a) + '">' + (o.pos ? '<span class="tp">' + o.pos + '</span>' : '') +
+    '<span class="tn"><b>' + esc(C.name) + '</b><span>' + esc(o.sub || C.nationality || '') + '</span>' + (o.drivers ? '<span class="drv">' + o.drivers + '</span>' : '') + '</span>' +
+    (o.pts != null ? '<span class="tpts">' + o.pts + '<small>PTS</small></span>' : '') + (o.bar != null ? '<span class="tbar"><i style="width:' + o.bar + '%"></i></span>' : '') + '</a>';
+}
+
 /* ===== Home, Season, Race ===== */
 function mergeSprint(res, spr) {
   const m = new Map(spr.map(r => [r.round, r.SprintResults || []]));
@@ -1032,23 +1396,8 @@ function teamProgress(rcs) {
 const shortRace = r => (r.raceName || '').replace(/ Grand Prix$/, ' GP');
 const raceHref = r => '#/race/' + r.season + '/' + r.round;
 let cdTimer = null;
-function startCountdown() {
-  clearInterval(cdTimer);
-  const el = $('#cd'); if (!el) return;
-  const t = +el.dataset.t;
-  const upd = () => {
-    if (!document.body.contains(el)) { clearInterval(cdTimer); return; }
-    let s = Math.max(0, Math.floor((t - Date.now()) / 1000)); const d = Math.floor(s / 86400); s %= 86400;
-    const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
-    el.textContent = (d ? d + 'd ' : '') + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
-  };
-  upd(); cdTimer = setInterval(upd, 1000);
-}
-function countdownBlock(nx) {
-  if (!nx) return '';
-  const d = raceDate(nx);
-  return '<a class="countdown" href="' + raceHref(nx) + '">' + icon('flag') + '<div><div class="sm">Next race · Round ' + nx.round + '</div><div class="nm">' + esc(nx.raceName) + '</div><div class="sm">' + DAY[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + ', ' + fmtTime(d) + ' your time</div></div><div class="cd" id="cd" data-t="' + d.getTime() + '">–</div></a>';
-}
+function startCountdown() { runCountdown(); }
+function countdownBlock(nx) { return nextHero(nx); }
 function progressChart(prog, n, mode, rcs, top = 8) {
   const list = Object.values(prog).sort((a, b) => b.cum[b.cum.length - 1] - a.cum[a.cum.length - 1]).slice(0, top);
   const xt = rcs.map((r, i) => [i + 1, String(r.round)]);
@@ -1069,17 +1418,18 @@ route(/^\/$/, async (p, q, tok) => {
   let y = season, rcs = await seasonResults(season), sched = SCHED;
   if (!rcs.length) { y = season - 1; rcs = await seasonResults(y); }
   if (stale(tok)) return;
-  const [ds, cs] = await Promise.all([J(y + '/driverstandings.json', { single: true }), J(y + '/constructorstandings.json', { single: true })]);
+  const [ds, cs] = await Promise.all([J(y + '/driverstandings.json', { single: true }), J(y + '/constructorstandings.json', { single: true }), trackMaps()]);
   const dsl = ds.StandingsLists?.[0]?.DriverStandings || [], csl = cs.StandingsLists?.[0]?.ConstructorStandings || [];
   const now = Date.now();
   let nx = sched.find(r => raceDate(r).getTime() > now);
   if (!nx) { try { const ns = await races((season + 1) + '.json', { single: true, ttl: 6 * HOUR }); nx = ns.find(r => raceDate(r).getTime() > now); } catch (e) { } }
   const prog = progress(rcs), tprog = teamProgress(rcs), last = rcs[rcs.length - 1];
-  let h = '<h1 class="sr">Pit Wall: ' + y + ' season at a glance</h1>' + countdownBlock(nx);
+  let h = '<h1 class="sr">Pit Wall: ' + y + ' season at a glance</h1>' + nextHero(nx);
+  if (!nx && dsl[0] && seasonDone(y)) { const ch = dsl[0], cc = ch.Constructors?.[ch.Constructors.length - 1];
+    h += '<a class="champ" href="#/driver/' + ch.Driver.driverId + '" style="--c:' + themeOf(cc?.constructorId)[0] + ';--c2:' + themeOf(cc?.constructorId)[1] + ';--d:' + themeOf(cc?.constructorId)[2] + '"><div class="ghost">' + esc(ch.Driver.permanentNumber || dshort(ch.Driver)) + '</div><div class="eyebrow">' + icon('trophy', '', 14) + ' ' + y + ' World Champion</div><h2><small>' + esc(ch.Driver.givenName) + '</small>' + esc(ch.Driver.familyName) + '</h2><div class="hsub">' + esc(cc?.name || '') + ' · ' + fmtPts(ch.points) + ' points · ' + ch.wins + ' wins</div></a>'; }
   if (last) {
-    const R = last.Results, pod = [R[1], R[0], R[2]].filter(Boolean), fl = R.find(x => x.FastestLap?.rank === '1');
-    h += '<div class="hero"><a class="toplink" href="' + raceHref(last) + '">Race report ›</a><div class="when">Latest race · Round ' + last.round + ' · ' + fmtDate(raceDate(last)) + '</div><h2>' + esc(last.raceName) + '</h2>' +
-      '<div class="podium">' + pod.map(x => '<div class="p' + (x.position === '1' ? ' p1' : '') + '" style="--tc:' + tc(x.Constructor) + '" data-href="#/driver/' + x.Driver.driverId + '"><div class="pos">' + x.position + '</div><div class="nm">' + esc(dlast(x.Driver)) + '</div><div class="tm">' + esc(x.Constructor.name) + '</div></div>').join('') + '</div>' +
+    const R = last.Results, fl = R.find(x => x.FastestLap?.rank === '1');
+    h += '<div class="hero"><a class="toplink" href="' + raceHref(last) + '">Race report ›</a><div class="when">Latest race · Round ' + last.round + ' · ' + fmtDate(raceDate(last)) + '</div><h2>' + esc(last.raceName) + '</h2>' + podiumBlocks(R) +
       (fl ? '<div class="small" style="margin-top:10px;opacity:.85">' + icon('bolt', '', 13) + ' ' + abbr('Fastest lap') + ': ' + esc(dname(fl.Driver)) + ', ' + esc(fl.FastestLap.Time?.time || '') + ' (lap ' + esc(fl.FastestLap.lap) + ')</div>' : '') + '</div>';
   }
   /* summary strip */
@@ -1090,15 +1440,18 @@ route(/^\/$/, async (p, q, tok) => {
     tile('Rounds', n + '<small>/' + (y === season ? sched.length : n) + '</small>', nx ? 'Next: ' + esc(shortRace(nx)) : 'Season complete', sparkSVG(rcs.map(r => r.Results.length), 'var(--grey)')) +
     tile('Different winners', winners.length, winners.slice(0, 4).map(id => esc(dlast(prog[id].D))).join(', ')) +
     (tlead ? tile(abbr('WCC', 'Teams') + ' leader', esc(tlead.Constructor.name), fmtPts(tlead.points) + ' pts', tl ? sparkSVG(tl.cum, tc(tlead.Constructor)) : '') : '') + '</div>';
-  /* leader cards */
+  /* drivers: timing tower beside the title fight */
+  const lp = num(dsl[0]?.points);
+  const rows = dsl.map((s, i) => { const P = prog[s.Driver.driverId]; const mv = P && P.rank.length > 1 ? P.rank[P.rank.length - 2] - P.rank[P.rank.length - 1] : 0;
+    return { pos: s.position, code: dshort(s.Driver), name: dname(s.Driver), col: tc(s.Constructors?.[0]), v: num(s.points), val: fmtPts(s.points), gap: i ? '−' + fmtPts(lp - num(s.points)) : 'LEADER', href: '#/driver/' + s.Driver.driverId, badge: mv ? moveBadge(mv) : '', hide: i >= 10 }; });
   h += band(y + ' drivers', 'helmet', null, '<a class="rlink" href="#/season/' + y + '">All standings ›</a>');
-  h += '<div class="grid g3">' + dsl.slice(0, 3).map(s => {
-    const P = prog[s.Driver.driverId]; const mv = P && P.rank.length > 1 ? P.rank[P.rank.length - 2] - P.rank[P.rank.length - 1] : 0;
-    return '<div class="card teamstripe" style="--tc:' + tc(s.Constructors?.[0]) + '"><a class="toplink" href="#/driver/' + s.Driver.driverId + '">Profile ›</a><div class="cardtitle">' + ordinal(s.position) + ' · ' + esc(dname(s.Driver)) + ' ' + moveBadge(mv) + '</div><div class="small muted">' + esc(s.Constructors?.[0]?.name || '') + '</div><div class="row" style="margin-top:6px;gap:16px"><div><div class="val num" style="font-size:1.4rem;font-weight:800">' + fmtPts(s.points) + '</div><div class="small muted">' + abbr('Pts', 'points') + '</div></div><div><div class="num" style="font-size:1.4rem;font-weight:800">' + s.wins + '</div><div class="small muted">wins</div></div><div style="flex:1">' + (P ? sparkSVG(P.pts, tc(s.Constructors?.[0])) : '') + '<div class="small muted">points per round</div></div></div></div>';
-  }).join('') + '</div>';
-  h += '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>The title fight</b>' + seg('hp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="hpc">' + progressChart(prog, n, 'pts', rcs) + '</div></div>';
-  h += band(y + ' teams', 'car', null, '<a class="rlink" href="#/season/' + y + '?s=teams">More ›</a>');
-  h += '<div class="card">' + chart('hbar', { alt: 'Constructor points', items: csl.map(c => ({ label: c.Constructor.name, value: num(c.points), color: tc(c.Constructor), tip: c.Constructor.name + ': ' + fmtPts(c.points) + ' pts, ' + c.wins + ' wins', href: '#/team/' + c.Constructor.constructorId })), fmt: v => fmtPts(v) }) + '</div>';
+  h += '<div class="grid g2">' + tower(rows, { title: 'Drivers’ championship', right: 'after round ' + n }) +
+    '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>The title fight</b>' + seg('hp', [['pts', 'Points'], ['rank', 'Positions']], 'pts') + '</div><div id="hpc">' + progressChart(prog, n, 'pts', rcs) + '</div></div></div>';
+  /* teams: livery cards */
+  const byTeam = {}; dsl.forEach(s => { const c = s.Constructors?.[s.Constructors.length - 1]; if (c) (byTeam[c.constructorId] = byTeam[c.constructorId] || []).push(dshort(s.Driver)); });
+  const tmax = num(csl[0]?.points) || 1;
+  h += band(y + ' teams', 'car', null, '<a class="rlink" href="#/teams">All teams ›</a>');
+  h += '<div class="tcards">' + csl.map(c => teamCard(c.Constructor, { pos: c.position, pts: fmtPts(c.points), sub: c.wins + ' win' + (c.wins === '1' ? '' : 's'), drivers: (byTeam[c.Constructor.constructorId] || []).slice(0, 3).join(' · '), bar: Math.round(num(c.points) / tmax * 100) })).join('') + '</div>';
   h += band('Explore', 'globe') + '<div class="jumps" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
     [['#/records', 'Lap records', 'timer'], ['#/tracks', 'Every circuit', 'track'], ['#/drivers', 'Driver profiles', 'helmet'], ['#/teams', 'Team histories', 'car'], ['#/season/' + y, 'Season ' + y, 'cal'], ['#/guide', 'How it works', 'info']]
       .map(([hr, l, ic]) => '<a href="' + hr + '">' + icon(ic) + l + '</a>').join('') + '</div>';
@@ -1190,14 +1543,16 @@ let RACE = null;
 route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
   if (!CUR) await loadCurrent();
   const y = +ys, rd = +rs;
-  const [rr, qr, sr] = await Promise.all([races(y + '/' + rd + '/results.json', { single: true }), races(y + '/' + rd + '/qualifying.json', { single: true }), y >= 2021 ? races(y + '/' + rd + '/sprint.json', { single: true }) : Promise.resolve([])]);
+  const [rr, qr, sr] = await Promise.all([races(y + '/' + rd + '/results.json', { single: true }), races(y + '/' + rd + '/qualifying.json', { single: true }), y >= 2021 ? races(y + '/' + rd + '/sprint.json', { single: true }) : Promise.resolve([]), trackMaps()]);
   if (stale(tok)) return;
   let race = rr[0];
   const sched = race ? null : (await races(y + '.json', { single: true })).find(r => +r.round === rd);
   const info = race || qr[0] || sched;
   if (!info) return '<h1 class="page">Race not found</h1><p class="sub">There’s no round ' + rd + ' in ' + y + '.</p>';
   const C = info.Circuit, d = raceDate(info);
-  let h = '<h1 class="page">' + esc(info.raceName) + ' ' + y + '</h1><p class="sub">Round ' + rd + ' · ' + fmtDate(d) + (info.time ? ', ' + fmtTime(d) + ' your time' : '') + ' · <a href="#/track/' + C.circuitId + '">' + esc(C.circuitName) + '</a>, ' + esc(C.Location.locality) + ', ' + esc(C.Location.country) + '</p>';
+  const tm = mapFor(C);
+  let h = xhero({ cls: 'race', eyebrow: icon('flag', '', 13) + ' Round ' + rd + ' · ' + fmtDate(d) + (info.time ? ', ' + fmtTime(d) + ' your time' : ''), title: '<small>' + y + ' </small>' + esc(info.raceName.replace(/ Grand Prix$/, ' GP')),
+    sub: '<a href="#/track/' + C.circuitId + '">' + esc(C.circuitName) + '</a>, ' + esc(C.Location.locality) + ', ' + esc(C.Location.country), art: tm ? '<div class="hart">' + trackArt(tm, { col: '#fff', sw: 12, draw: true }) + '</div>' : '' });
   const secs = [];
   if (!race) {
     h += '<div class="card"><b>This race hasn’t been run yet.</b><p class="small muted">Results appear here a little while after the chequered flag.</p><a class="btn" href="#/track/' + C.circuitId + '">' + icon('track', '', 16) + ' Past winners at this track</a></div>';
@@ -1206,7 +1561,8 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
     const R = race.Results, fin = x => /^\d+$/.test(x.positionText), n = R.length;
     const fl = R.find(x => x.FastestLap?.rank === '1');
     const pod = [R[1], R[0], R[2]].filter(Boolean);
-    h += '<div class="hero"><div class="when">' + esc(R[0].Time?.time ? 'Won in ' + R[0].Time.time + ' over ' + R[0].laps + ' laps' : R[0].laps + ' laps') + '</div><div class="podium">' + pod.map(x => '<div class="p' + (x.position === '1' ? ' p1' : '') + '" style="--tc:' + tc(x.Constructor) + '" data-href="#/driver/' + x.Driver.driverId + '"><div class="pos">' + x.position + '</div><div class="nm">' + esc(dlast(x.Driver)) + '</div><div class="tm">' + esc(x.Constructor.name) + '</div></div>').join('') + '</div></div>';
+    setTheme(R[0].Constructor.constructorId);
+    h += '<div class="hero"><div class="when">' + esc(R[0].Time?.time ? 'Won in ' + R[0].Time.time + ' over ' + R[0].laps + ' laps' : R[0].laps + ' laps') + '</div>' + podiumBlocks(R) + '</div>';
     const gained = R.filter(x => fin(x) && +x.grid > 0).map(x => ({ x, g: +x.grid - +x.position })).sort(by(o => -o.g))[0];
     h += '<div class="grid g4">' + tile(abbr('Pole'), esc(dlast(R.find(x => x.grid === '1')?.Driver) || '—'), (R.find(x => x.grid === '1')?.position ? 'finished ' + ordinal(R.find(x => x.grid === '1').position) : '')) +
       tile(abbr('Fastest lap'), fl ? esc(fl.FastestLap.Time?.time || '') : '—', fl ? esc(dname(fl.Driver)) + ', lap ' + fl.FastestLap.lap : 'not recorded before 2004') +
@@ -1364,8 +1720,13 @@ route(/^\/drivers$/, async (p, q, tok) => {
   let y = CUR, list = st.StandingsLists?.[0]?.DriverStandings || [];
   if (!list.length) { y = CUR - 1; st = await J(y + '/driverstandings.json', { single: true }); list = st.StandingsLists?.[0]?.DriverStandings || []; }
   let h = '<h1 class="page">Drivers</h1><p class="sub">The ' + y + ' grid, plus every driver since 1950.</p>';
+  const seen = {};
+  h += sec('grid', y + ' grid', 'helmet', '<div class="dcards">' + list.map(s => { const C = s.Constructors?.[s.Constructors.length - 1], [a, b2, d] = themeOf(C?.constructorId), k = (seen[C?.constructorId] = (seen[C?.constructorId] || 0) + 1);
+    return '<a class="dcard' + (k > 1 ? ' alt' : '') + '" href="#/driver/' + s.Driver.driverId + '" style="--acc:' + a + ';--acc2:' + b2 + ';--acc-dark:' + d + '">' + (s.Driver.permanentNumber ? '<div class="no">' + esc(s.Driver.permanentNumber) + '</div>' : '') +
+      '<div class="code">' + esc(dshort(s.Driver)) + '<span class="flagc">' + esc(C?.name || '') + '</span></div><div class="fn">' + esc(s.Driver.givenName) + '</div><div class="ln">' + esc(s.Driver.familyName) + '</div>' +
+      '<div class="ds"><div><b>' + ordinal(s.position) + '</b><span>Position</span></div><div><b>' + cnt(Math.round(num(s.points)) === num(s.points) ? num(s.points) : fmtPts(s.points)) + '</b><span>Points</span></div><div><b>' + cnt(+s.wins) + '</b><span>Wins</span></div></div>' +
+      '<div class="small" style="margin-top:8px;opacity:.8">' + esc(s.Driver.nationality || '') + '</div></a>'; }).join('') + '</div>');
   h += sec('find', 'Find any driver', 'search', searchBox('dsearch', 'Search by name, e.g. Senna, Brabham, Piastri'));
-  h += sec('grid', y + ' grid', 'helmet', '<div class="cards-list">' + list.map(s => '<a class="pcard" href="#/driver/' + s.Driver.driverId + '" style="--tc:' + tc(s.Constructors?.[0]) + '"><div class="big">' + esc(s.Driver.permanentNumber || s.position) + '</div><div class="mid"><b>' + esc(dname(s.Driver)) + '</b><span>' + esc(s.Constructors?.[0]?.name || '') + ' · ' + esc(s.Driver.nationality) + '</span></div><div class="pts">' + fmtPts(s.points) + '<small>' + ordinal(s.position) + '</small></div></a>').join('') + '</div>');
   return h;
 }, 'drivers');
 ROUTES[ROUTES.length - 1].fn.after = () => wireSearch('dsearch', () => J('drivers.json', { ttl: 7 * DAYMS }).then(t => t.Drivers || []),
@@ -1397,7 +1758,11 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const pts = sum(R.map(o => num(o.x.points))), dnf = R.filter(o => !isFin(o.x));
   const teams = []; R.forEach(o => { const c = o.x.Constructor, t = teams[teams.length - 1]; if (t && t.C.constructorId === c.constructorId) { t.to = +o.r.season; t.n++; } else teams.push({ C: c, from: +o.r.season, to: +o.r.season, n: 1 }); });
   const lastC = R.length ? R[R.length - 1].x.Constructor : null;
-  let h = '<h1 class="page">' + esc(dname(D)) + '</h1><p class="sub">' + [D.nationality, D.dateOfBirth ? 'born ' + fmtDate(new Date(D.dateOfBirth + 'T12:00:00'), false) + (seasonDone(S[S.length - 1]?.y || 0) ? '' : ' (age ' + age(D.dateOfBirth) + ')') : '', D.permanentNumber ? 'car #' + D.permanentNumber : '', D.code].filter(Boolean).map(esc).join(' · ') + '</p>';
+  const subTxt = [D.nationality, D.dateOfBirth ? 'born ' + fmtDate(new Date(D.dateOfBirth + 'T12:00:00'), false) + (seasonDone(S[S.length - 1]?.y || 0) ? '' : ' (age ' + age(D.dateOfBirth) + ')') : '', D.permanentNumber ? 'car #' + D.permanentNumber : '', D.code].filter(Boolean).map(esc).join(' · ');
+  if (lastC) setTheme(lastC.constructorId);
+  const seasonsN = uniq(R.map(o => o.r.season)).length;
+  let h = xhero({ eyebrow: icon('helmet', '', 13) + ' ' + (lastC ? esc(lastC.name) : 'Driver'), title: '<small>' + esc(D.givenName) + ' </small>' + esc(D.familyName), ghost: D.permanentNumber || D.code || '', sw: lastC ? themeOf(lastC.constructorId).slice(0, 2) : null, sub: subTxt,
+    stats: [[R.length, 'Races'], [seasonsN, 'Seasons'], [teams.length ? uniq(teams.map(t => t.C.constructorId)).length : 0, 'Teams'], [Math.round(pts), 'Points']] });
   if (!R.length) return h + '<div class="card empty">No race results recorded for this driver yet.</div>';
   const first = R[0], lastR = R[R.length - 1];
   h += '<div class="card teamstripe" style="--tc:' + tc(lastC) + '"><div class="kv"><dt>Seasons</dt><dd>' + (S.length || uniq(R.map(o => o.r.season)).length) + ' (' + first.r.season + (lastR.r.season !== first.r.season ? '–' + lastR.r.season : '') + ')</dd><dt>Debut</dt><dd><a href="' + raceHref(first.r) + '">' + esc(first.r.raceName) + ' ' + first.r.season + '</a></dd><dt>Latest</dt><dd><a href="' + raceHref(lastR.r) + '">' + esc(lastR.r.raceName) + ' ' + lastR.r.season + '</a></dd><dt>Teams</dt><dd>' + uniq(teams.map(t => t.C.constructorId)).map(cid => { const C = teams.find(t => t.C.constructorId === cid).C; return '<a class="pill" href="#/team/' + cid + '">' + esc(C.name) + '</a>'; }).join(' ') + '</dd></div></div>';
@@ -1475,50 +1840,111 @@ route(/^\/teams$/, async () => {
   if (!CUR) await loadCurrent();
   let y = CUR, st = await J(y + '/constructorstandings.json', { single: true }), list = st.StandingsLists?.[0]?.ConstructorStandings || [];
   if (!list.length) { y = CUR - 1; st = await J(y + '/constructorstandings.json', { single: true }); list = st.StandingsLists?.[0]?.ConstructorStandings || []; }
-  let h = '<h1 class="page">Teams</h1><p class="sub">This year’s ' + abbr('Constructor', 'constructors') + ', and every team since 1950.</p>';
+  const ds = await J(y + '/driverstandings.json', { single: true }).catch(() => ({})), byTeam = {};
+  (ds.StandingsLists?.[0]?.DriverStandings || []).forEach(s => { const c = s.Constructors?.[s.Constructors.length - 1]; if (c) (byTeam[c.constructorId] = byTeam[c.constructorId] || []).push(dlast(s.Driver)); });
+  const max = num(list[0]?.points) || 1;
+  let h = '<h1 class="page">Teams</h1><p class="sub">This year’s ' + abbr('Constructor', 'constructors') + ', and every team since 1950. Tap a team to see it in its own colours, with every line-up year by year.</p>';
+  h += sec('now', y + ' grid', 'car', '<div class="tcards">' + list.map(s => teamCard(s.Constructor, { pos: s.position, pts: fmtPts(s.points), sub: s.wins + ' win' + (s.wins === '1' ? '' : 's') + ' · ' + s.Constructor.nationality, drivers: (byTeam[s.Constructor.constructorId] || []).slice(0, 3).join(' · '), bar: Math.round(num(s.points) / max * 100) })).join('') + '</div>');
   h += sec('find', 'Find any team', 'search', searchBox('tsearch', 'Search, e.g. Lotus, Tyrrell, Brawn'));
-  h += sec('now', y + ' teams', 'car', '<div class="cards-list">' + list.map(s => '<a class="pcard" href="#/team/' + s.Constructor.constructorId + '" style="--tc:' + tc(s.Constructor) + '"><div class="big">' + s.position + '</div><div class="mid"><b>' + esc(s.Constructor.name) + '</b><span>' + esc(s.Constructor.nationality) + ' · ' + s.wins + ' wins</span></div><div class="pts">' + fmtPts(s.points) + '<small>pts</small></div></a>').join('') + '</div>');
   return h;
 }, 'teams');
 ROUTES[ROUTES.length - 1].fn.after = () => wireSearch('tsearch', () => J('constructors.json', { ttl: 7 * DAYMS }).then(t => t.Constructors || []),
-  (c, s) => fold(c.name).includes(s), c => '<a class="pcard" href="#/team/' + c.constructorId + '" style="--tc:' + tc(c) + '"><div class="mid"><b>' + esc(c.name) + '</b><span>' + esc(c.nationality) + '</span></div></a>');
+  (c, s) => fold(c.name).includes(s), c => teamCard(c, {}));
 
 /* ---------- TEAM ---------- */
 let TEAM = null;
 route(/^\/team\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   if (!CUR) await loadCurrent();
-  const [info, st, wr, pr, dr] = await Promise.all([J('constructors/' + id + '.json', { single: true }), J('constructors/' + id + '/constructorstandings.json'), races('constructors/' + id + '/results/1.json'), races('constructors/' + id + '/grid/1/results.json').catch(() => []), J('constructors/' + id + '/drivers.json').catch(() => ({}))]);
+  const [info, st, wr, pr, dr, ss] = await Promise.all([J('constructors/' + id + '.json', { single: true }), J('constructors/' + id + '/constructorstandings.json'), races('constructors/' + id + '/results/1.json'), races('constructors/' + id + '/grid/1/results.json').catch(() => []), J('constructors/' + id + '/drivers.json').catch(() => ({})), J('constructors/' + id + '/seasons.json').catch(() => ({}))]);
   if (stale(tok)) return;
   const C = info.Constructors?.[0]; if (!C) return '<h1 class="page">Team not found</h1>';
-  const col = tc(C);
+  setTheme(id);
+  const [ca, cb] = themeOf(id), col = ca;
   const S = (st.StandingsLists || []).map(l => ({ y: +l.season, s: l.ConstructorStandings[0] })).filter(o => o.s).sort(by(o => o.y));
   const titles = S.filter(o => o.s.position === '1' && seasonDone(o.y));
   const W = wr.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season * 100 + +o.r.round));
   const P = pr.map(r => ({ r, x: r.Results[0] })).filter(o => o.x);
-  let h = '<h1 class="page">' + esc(C.name) + '</h1><p class="sub">' + esc(C.nationality) + ' constructor' + (S.length ? ' · championship seasons ' + S[0].y + '–' + S[S.length - 1].y : '') + '</p>';
-  h += '<div class="grid g4">' + tile(abbr('WCC', 'Titles'), titles.length, titles.map(t => t.y).slice(-6).join(', ') || 'none yet') + tile('Wins', W.length, W.length ? 'latest: ' + esc(W[W.length - 1].r.raceName.replace(' Grand Prix', '')) + ' ' + W[W.length - 1].r.season : '', sparkSVG(winsPerSeason(W, S).map(x => x.n), col)) +
-    tile(abbr('Pole', 'Poles'), P.length, 'started from the front') + tile('Drivers', (dr.Drivers || []).length, 'have raced for the team') + '</div>';
+  const years = uniq((ss.SeasonTable?.Seasons || []).map(s => +s.season).concat(S.map(o => o.y))).filter(y => y <= CUR).sort((a, b) => b - a);
+  const drivers = dr.Drivers || [];
+  const ghost = C.name.split(/\s+/)[0].replace(/[^A-Za-z]/g, '').slice(0, 8).toUpperCase();
+  let h = xhero({ eyebrow: icon('car', '', 13) + ' ' + esc(C.nationality) + ' constructor' + (years.length ? ' · ' + years[years.length - 1] + '–' + years[0] : ''), title: esc(C.name), ghost, sw: [ca, cb],
+    sub: titles.length ? 'Champions in ' + titles.map(t => t.y).slice(-8).join(', ') + (titles.length > 8 ? ' and more' : '') : W.length ? 'Latest win: ' + esc(W[W.length - 1].r.raceName) + ' ' + W[W.length - 1].r.season : 'Still chasing a first win',
+    stats: [[titles.length, abbr('WCC', 'Titles')], [W.length, 'Wins'], [P.length, abbr('Pole', 'Poles')], [drivers.length, 'Drivers']] });
+  const secs = [];
+  if (years.length) {
+    const ttl = new Set(titles.map(t => t.y)), y0 = +(q.get('y') || years[0]);
+    h += sec('lineup', 'The line-up, year by year', 'helmet', '<div class="yearbar" id="ybar">' + years.map(y => '<button data-y="' + y + '" class="' + (ttl.has(y) ? 'ttl ' : '') + (y === y0 ? 'on' : '') + '">' + y + '</button>').join('') + '</div><div id="lineupbox"></div>');
+    secs.push(['lineup', 'Line-up']); TEAM_Y = y0;
+  }
   if (!S.length && !W.length) h += '<div class="card empty">This team has no championship standings or wins on record (the constructors’ title began in 1958).</div>';
-  if (S.length) h += sec('hist', 'Championship history', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Season by season</b>' + seg('tv', [['pos', 'Position'], ['pts', 'Points'], ['wins', 'Wins']], 'pos') + '</div><div id="tvc"></div><p class="explain">Points systems have changed many times, so compare positions across eras rather than points.</p></div>');
+  if (S.length) { h += sec('hist', 'Championship history', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Season by season</b>' + seg('tv', [['pos', 'Position'], ['pts', 'Points'], ['wins', 'Wins']], 'pos') + '</div><div id="tvc"></div><p class="explain">Points systems have changed many times, so compare positions across eras rather than points. Tap a season to open it.</p></div>'); secs.push(['hist', 'History']); }
   if (W.length) {
     const byD = Object.values(groupBy(W, o => o.x.Driver.driverId)).map(a => ({ D: a[0].x.Driver, n: a.length })).sort(by(o => -o.n));
     const byC = Object.values(groupBy(W, o => o.r.Circuit.circuitId)).map(a => ({ C: a[0].r.Circuit, n: a.length })).sort(by(o => -o.n)).slice(0, 10);
-    h += sec('wins', 'Who won for them', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Wins by driver</div>' + chart('hbar', { items: byD.slice(0, 15).map(o => ({ label: dlast(o.D), value: o.n, color: col, tip: dname(o.D) + ': ' + o.n + ' wins', href: '#/driver/' + o.D.driverId })) }) + '</div><div class="card"><div class="cardtitle">Favourite tracks</div>' + chart('hbar', { items: byC.map(o => ({ label: o.C.Location.locality, value: o.n, color: 'var(--grey)', tip: o.C.circuitName + ': ' + o.n + ' wins', href: '#/track/' + o.C.circuitId })) }) + '</div></div>' +
+    h += sec('wins', 'Who won for them', 'trophy', '<div class="grid g2"><div class="card"><div class="cardtitle">Wins by driver</div>' + chart('hbar', { items: byD.slice(0, 15).map((o, i) => ({ label: dlast(o.D), value: o.n, color: i % 2 ? cb : ca, tip: dname(o.D) + ': ' + o.n + ' wins', href: '#/driver/' + o.D.driverId })) }) + '</div><div class="card"><div class="cardtitle">Favourite tracks</div>' + chart('hbar', { items: byC.map(o => ({ label: o.C.Location.locality, value: o.n, color: 'var(--grey)', tip: o.C.circuitName + ': ' + o.n + ' wins', href: '#/track/' + o.C.circuitId })) }) + '</div></div>' +
       '<div class="card"><div class="cardtitle">Recent wins</div>' + table([{ k: 'y', label: 'Race', val: o => +o.r.season * 100 + +o.r.round, fmt: o => '<a href="' + raceHref(o.r) + '">' + esc(shortRace(o.r)) + ' ' + o.r.season + '</a>' }, { k: 'd', label: 'Driver', cls: 'nm', val: o => o.x.Driver.familyName, fmt: o => dlink(o.x.Driver) }, { k: 'g', label: abbr('Grid'), n: 1, val: o => +o.x.grid, fmt: o => o.x.grid }], W.slice(-15).reverse(), { sort: 'y', dir: -1 }) + '</div>');
+    secs.push(['wins', 'Wins']);
   }
-  const drivers = (dr.Drivers || []);
-  if (drivers.length) h += sec('drivers', 'Everyone who raced for them', 'users', '<div class="card">' + drivers.map(d => '<a class="pill" href="#/driver/' + d.driverId + '">' + esc(dname(d)) + '</a>').join(' ') + '</div>');
-  TEAM = { C, S, W, col };
+  if (drivers.length) { h += sec('drivers', 'Everyone who raced for them', 'users', '<div class="card">' + drivers.map(d => '<a class="pill" href="#/driver/' + d.driverId + '">' + esc(dname(d)) + '</a>').join(' ') + '</div>'); secs.push(['drivers', 'All drivers']); }
+  TEAM = { C, S, W, col, ca, cb, secs };
   return h;
 }, 'teams');
+let TEAM_Y = null;
+async function loadLineup(y) {
+  const box = $('#lineupbox'); if (!box || !TEAM) return; TEAM_Y = y;
+  $$('#ybar button').forEach(b => b.classList.toggle('on', +b.dataset.y === y));
+  box.innerHTML = loading(); const id = TEAM.C.constructorId;
+  let res, qual, spr;
+  try {
+    [res, qual, spr] = await Promise.all([races(y + '/constructors/' + id + '/results.json'), y >= 1994 ? races(y + '/constructors/' + id + '/qualifying.json').catch(() => []) : [], y >= 2021 ? races(y + '/constructors/' + id + '/sprint.json').catch(() => []) : []]);
+  } catch (e) { if (TEAM_Y === y) box.innerHTML = errBox(e); return; }
+  if (TEAM_Y !== y || !document.body.contains(box)) return;
+  const R = res.slice().sort(by(r => +r.round)), M = {};
+  const get = x => M[x.Driver.driverId] || (M[x.Driver.driverId] = { D: x.Driver, num: x.number, races: 0, pts: 0, wins: 0, pods: 0, best: 99, res: {}, q: {}, cum: [] });
+  R.forEach(r => r.Results.forEach(x => { const d = get(x); d.races++; d.pts += num(x.points); d.res[r.round] = x; if (x.position === '1') d.wins++; if (isFin(x) && +x.position <= 3) d.pods++; if (isFin(x)) d.best = Math.min(d.best, +x.position); }));
+  spr.forEach(r => (r.SprintResults || []).forEach(x => { if (M[x.Driver.driverId]) M[x.Driver.driverId].pts += num(x.points); else get(x).pts += num(x.points); }));
+  qual.forEach(r => (r.QualifyingResults || []).forEach(x => { const d = M[x.Driver.driverId]; if (d) d.q[r.round] = +x.position; }));
+  const L = Object.values(M).sort(by(d => -(d.races * 1000 + d.pts)));
+  if (!L.length) { box.innerHTML = '<div class="card empty">No race results for ' + y + '.</div>'; return; }
+  const sprR = {}; spr.forEach(r => (r.SprintResults || []).forEach(x => { sprR[x.Driver.driverId + '|' + r.round] = num(x.points); }));
+  L.forEach(d => { let c = 0; d.cum = R.map(r => (c += (d.res[r.round] ? num(d.res[r.round].points) : 0) + (sprR[d.D.driverId + '|' + r.round] || 0))); });
+  const S = TEAM.S.find(o => o.y === y), cols = [TEAM.ca, TEAM.cb, '#8A8F98', '#B4B8BE', '#6B7079', '#C9CDD2'];
+  let h = '<div class="lsum">' + (S ? '<b>' + ordinal(S.s.position) + '</b> in the constructors’ championship · <b>' + fmtPts(S.s.points) + '</b> pts · <b>' + S.s.wins + '</b> win' + (S.s.wins === '1' ? '' : 's') : y < 1958 ? 'No constructors’ championship before 1958' : 'Season in progress') + ' · ' + R.length + ' race' + (R.length === 1 ? '' : 's') + ' · <a href="#/season/' + y + '">' + y + ' season ›</a></div>';
+  h += '<div class="dcards">' + L.map((d, i) => '<a class="dcard' + (i === 1 ? ' alt' : i > 1 ? ' res' : '') + '" href="#/driver/' + d.D.driverId + '">' + (d.num ? '<div class="no">' + esc(d.num) + '</div>' : '') +
+    '<div class="code">' + esc(dshort(d.D)) + (d.D.nationality ? '<span class="flagc">' + esc(d.D.nationality) + '</span>' : '') + '</div><div class="fn">' + esc(d.D.givenName) + '</div><div class="ln">' + esc(d.D.familyName) + '</div>' +
+    '<div class="ds"><div><b>' + cnt(Math.round(d.pts) === d.pts ? d.pts : fmtPts(d.pts)) + '</b><span>Points</span></div><div><b>' + cnt(d.wins) + '</b><span>Wins</span></div><div><b>' + cnt(d.pods) + '</b><span>Podiums</span></div><div><b>' + (d.best < 99 ? ordinal(d.best) : '—') + '</b><span>Best</span></div></div>' +
+    '<div class="small" style="margin-top:8px;opacity:.8">' + d.races + ' of ' + R.length + ' races' + (i > 1 ? ' · stand-in / extra entry' : '') + '</div></a>').join('') + '</div>';
+  /* head to head */
+  const [A, B] = L;
+  if (B && B.races >= 2) {
+    const both = R.filter(r => A.res[r.round] && B.res[r.round]);
+    const raceA = both.filter(r => +A.res[r.round].position < +B.res[r.round].position).length, raceB = both.length - raceA;
+    const qr = R.filter(r => A.q[r.round] && B.q[r.round]), qA = qr.filter(r => A.q[r.round] < B.q[r.round]).length, qB = qr.length - qA;
+    const row = (lab, a, b, fa, fb) => { const t = a + b || 1; return '<div class="hrow"><div class="lab"><strong>' + (fa || a) + '</strong><span>' + lab + '</span><strong>' + (fb || b) + '</strong></div><div class="hbar"><i style="width:' + (a / t * 100) + '%"></i><i style="width:' + (b / t * 100) + '%"></i></div></div>'; };
+    h += '<div class="grid g2"><div class="card"><div class="cardtitle">Teammate battle</div><div class="h2h"><div class="who"><b style="color:var(--acc-text)">' + esc(dlast(A.D)) + '</b><b style="color:color-mix(in srgb,var(--acc2) 80%,var(--text))">' + esc(dlast(B.D)) + '</b></div>' +
+      (qr.length ? row('Qualifying', qA, qB) : '') + (both.length ? row('Race finishes ahead', raceA, raceB) : '') + row('Points', A.pts, B.pts, fmtPts(A.pts), fmtPts(B.pts)) + row('Podiums', A.pods, B.pods) + '</div>' +
+      '<p class="explain" style="margin-top:10px">Qualifying and race counts only include rounds where both drivers took part.</p></div>' +
+      '<div class="card"><div class="cardtitle">The points race</div>' + chart('line', { alt: 'Points by round for each driver', series: L.slice(0, 4).map((d, i) => ({ name: dlast(d.D), label: dshort(d.D), color: cols[i], bold: i === 0, w: i < 2 ? 3.5 : 2, pts: d.cum.map((v, k) => [k + 1, v, dname(d.D) + ' after ' + shortRace(R[k]) + ': ' + fmtPts(v) + ' pts', raceHref(R[k])]) })), xTicks: R.map((r, k) => [k + 1, String(r.round)]), yMin: 0, endLabels: true }) + '</div></div>';
+  }
+  /* race-by-race grid */
+  h += '<div class="card"><div class="cardtitle">Race by race</div><div class="rgrid" style="grid-template-columns:auto repeat(' + R.length + ',28px)"><span></span>' + R.map(r => '<span class="rh" title="' + esc(r.raceName) + '">' + r.round + '</span>').join('') +
+    L.map((d, i) => '<span class="rl"><i style="--c:' + cols[Math.min(i, cols.length - 1)] + '"></i>' + esc(dshort(d.D)) + '</span>' + R.map((r, k) => { const x = d.res[r.round]; if (!x) return '<span></span>';
+      const f = isFin(x), p = +x.position; return '<a class="rc' + (f ? '' : ' dnf') + (f && p === 1 ? ' p1' : '') + '" href="' + raceHref(r) + '" style="animation-delay:' + (k * 18 + i * 60) + 'ms;' + (f ? 'background:' + posColour(p) : '') + '"' + tipA(dname(d.D) + ', ' + shortRace(r) + ': ' + (f ? ordinal(p) : x.status) + (x.grid && x.grid !== '0' ? ' (started ' + ordinal(x.grid) + ')' : '')) + '>' + (f ? p : 'R') + '</a>'; }).join('')).join('') + '</div>' +
+    '<div class="rgrid-leg"><span><i style="background:' + posColour(1) + '"></i>Win</span><span><i style="background:' + posColour(2) + '"></i>Podium</span><span><i style="background:' + posColour(6) + '"></i>Top 10</span><span><i style="background:' + posColour(15) + '"></i>Outside top 10</span><span><i style="border:1.5px dashed var(--line)"></i>R = retired</span></div></div>';
+  box.innerHTML = h; drawCharts(box); countUp(box);
+  const ob = $('#ybar button.on'); if (ob) ob.scrollIntoView({ block: 'nearest', inline: 'center' });
+  try { history.replaceState(null, '', '#/team/' + id + '?y=' + y + '&keep=1'); } catch (e) { }
+}
 function winsPerSeason(W, S) { const g = groupBy(W, o => o.r.season); const ys = uniq(S.map(o => o.y).concat(Object.keys(g).map(Number))).sort((a, b) => a - b); return ys.map(y => ({ y, n: (g[y] || []).length })); }
 ROUTES[ROUTES.length - 1].fn.after = main => {
-  if (!TEAM || !TEAM.S.length) return;
-  setChips([['hist', 'History'], ['wins', 'Wins'], ['drivers', 'Drivers']].filter(([i]) => document.getElementById(i)));
+  if (!TEAM) return;
+  setChips(TEAM.secs);
+  const yb = $('#ybar'); if (yb) { yb.addEventListener('click', e => { const bt = e.target.closest('button'); if (bt) { tick(); loadLineup(+bt.dataset.y); } }); loadLineup(TEAM_Y); }
+  if (!TEAM.S.length) return;
   const draw = m => {
     const S = TEAM.S; let c;
-    if (m === 'pos') c = chart('line', { series: [{ name: TEAM.C.name, color: 'var(--red)', bold: true, pts: S.map(o => [o.y, +o.s.position, o.y + ': ' + ordinal(o.s.position) + ', ' + fmtPts(o.s.points) + ' pts, ' + o.s.wins + ' wins', '#/season/' + o.y]) }], invert: true, yMin: 1, yMax: Math.max(5, ...S.map(o => +o.s.position)), alt: 'Constructors’ championship position by season' });
-    else if (m === 'pts') c = chart('vbar', { items: S.map(o => ({ label: "'" + String(o.y).slice(2), value: num(o.s.points), color: TEAM.col, tip: o.y + ': ' + fmtPts(o.s.points) + ' pts', href: '#/season/' + o.y })) });
+    if (m === 'pos') c = chart('line', { series: [{ name: TEAM.C.name, color: TEAM.ca, bold: true, pts: S.map(o => [o.y, +o.s.position, o.y + ': ' + ordinal(o.s.position) + ', ' + fmtPts(o.s.points) + ' pts, ' + o.s.wins + ' wins', '#/season/' + o.y]) }], invert: true, yMin: 1, yMax: Math.max(5, ...S.map(o => +o.s.position)), alt: 'Constructors’ championship position by season' });
+    else if (m === 'pts') c = chart('vbar', { items: S.map(o => ({ label: "'" + String(o.y).slice(2), value: num(o.s.points), color: o.s.position === '1' ? TEAM.cb : TEAM.ca, tip: o.y + ': ' + fmtPts(o.s.points) + ' pts', href: '#/season/' + o.y })) });
     else c = chart('vbar', { items: winsPerSeason(TEAM.W, S).map(o => ({ label: "'" + String(o.y).slice(2), value: o.n, color: TEAM.col, tip: o.y + ': ' + o.n + ' wins', href: '#/season/' + o.y })) });
     $('#tvc').innerHTML = c; drawCharts($('#tvc'));
   };
@@ -1537,7 +1963,8 @@ route(/^\/tracks$/, async (p, q, tok) => {
   const cur = new Map(SCHED.map(r => [r.Circuit.circuitId, r]));
   let h = '<h1 class="page">Tracks</h1><p class="sub">' + all.length + ' circuits have hosted a world championship race. ' + cur.size + ' are on the ' + CUR + ' calendar.</p>';
   h += sec('map', 'Where they race', 'globe', '<div class="card">' + chart('scatter', { geo: true, xDom: [-170, 180], yDom: [-50, 72], ratio: .46, areas: AREAS, pts: all.map(c => ({ x: +c.Location.long, y: +c.Location.lat, r: cur.has(c.circuitId) ? 6 : 4, bold: cur.has(c.circuitId), color: cur.has(c.circuitId) ? 'var(--red)' : 'var(--cmp)', op: cur.has(c.circuitId) ? 1 : .7, tip: c.circuitName + ', ' + c.Location.country + (cur.has(c.circuitId) ? ' (' + CUR + ' round ' + cur.get(c.circuitId).round + ')' : ''), href: '#/track/' + c.circuitId })) }, 'Map of every circuit') + legend([[CUR + ' calendar', 'var(--red)'], ['Past circuits', 'var(--cmp)']]) + '</div>');
-  h += sec('season', 'On the ' + CUR + ' calendar', 'cal', '<div class="cal">' + SCHED.map(r => { const d = raceDate(r); return '<a href="#/track/' + r.Circuit.circuitId + '"><div class="r">Round ' + r.round + ' · ' + d.getDate() + ' ' + MON[d.getMonth()] + '</div><b>' + esc(r.Circuit.circuitName) + '</b><span>' + esc(r.Circuit.Location.locality) + ', ' + esc(r.Circuit.Location.country) + '</span></a>'; }).join('') + '</div>');
+  await trackMaps(); const nowT = Date.now(), nxR = SCHED.find(r => raceDate(r).getTime() > nowT);
+  h += sec('season', 'On the ' + CUR + ' calendar', 'cal', '<div class="trks">' + SCHED.map(r => { const d = raceDate(r), t = mapFor(r.Circuit), past = d.getTime() < nowT; return '<a class="trk' + (r === nxR ? ' next' : past ? ' done' : '') + '" href="#/track/' + r.Circuit.circuitId + '"><div class="r">R' + r.round + ' · ' + d.getDate() + ' ' + MON[d.getMonth()] + (r === nxR ? ' · NEXT' : '') + '</div><div class="ta">' + (t ? trackArt(t, { col: '#fff', sw: 18, sf: true }) : icon('track', '', 40)) + '</div><b>' + esc(r.Circuit.Location.locality) + '</b><span>' + esc(r.Circuit.circuitName) + '</span></a>'; }).join('') + '</div>');
   h += sec('all', 'Every circuit', 'track', '<div class="card"><input type="search" id="csearch" placeholder="Filter by name or country" autocomplete="off" style="margin-bottom:8px"><div id="ctab"></div></div>');
   TRK = all;
   return h;
@@ -1627,9 +2054,13 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const byD = Object.values(groupBy(W, o => o.x.Driver.driverId)).map(a => ({ D: a[0].x.Driver, C: a[a.length - 1].x.Constructor, n: a.length, ys: a.map(o => o.r.season) })).sort(by(o => -o.n));
   const byT = Object.values(groupBy(W, o => o.x.Constructor.constructorId)).map(a => ({ C: a[0].x.Constructor, n: a.length })).sort(by(o => -o.n));
   const nextHere = SCHED.find(r => r.Circuit.circuitId === id && raceDate(r).getTime() > Date.now());
-  let h = '<h1 class="page">' + esc(C.circuitName) + '</h1><p class="sub">' + esc(C.Location.locality) + ', ' + esc(C.Location.country) + (H.length ? ' · ' + H.length + ' world championship race' + (H.length > 1 ? 's' : '') + ', ' + H[0].season + (H.length > 1 ? '–' + H[H.length - 1].season : '') : '') + '</p>';
+  const tmh = mapFor(C), ncorn = tmh ? tmh.corners.filter(c => !/[A-Z]$/.test(c.n)).length : 0;
+  let h = xhero({ cls: 'trackh', eyebrow: icon('track', '', 13) + ' ' + esc(C.Location.locality) + ', ' + esc(C.Location.country), title: esc(C.circuitName),
+    sub: H.length ? H.length + ' world championship race' + (H.length > 1 ? 's' : '') + ', ' + H[0].season + (H.length > 1 ? '–' + H[H.length - 1].season : '') : 'No world championship race yet',
+    art: tmh ? '<div class="hart">' + trackArt(tmh, { speed: !!tmh.sp, col: '#fff', sw: 13, car: true, glow: true }) + '</div>' : '',
+    stats: [[H.length, 'Races'], [tmh ? (tmh.len / 1000).toFixed(3) + '<small> km</small>' : '—', 'Lap length'], [ncorn || '—', 'Corners'], [tmh && tmh.corners[0] ? tmh.corners[0].d.toLocaleString() + '<small> m</small>' : '—', 'To Turn 1']] });
   if (nextHere) h += countdownBlock(nextHere);
-  h += '<div class="grid g4">' + tile('Races held', H.length, H.length ? 'first in ' + H[0].season : '') +
+  h += '<div class="grid g3">' +
     tile(abbr('Lap record', 'Race lap record'), recR ? fmtLap(recR.s) : '—', recR ? esc(dname(recR.x.Driver)) + ', ' + recR.r.season : 'no lap data (pre-2004)', F.length > 1 ? sparkSVG(F.map(o => -o.s)) : '') +
     tile(abbr('Pole time', 'Fastest pole'), recP ? fmtLap(recP.s) : '—', recP ? esc(dname(recP.x.Driver)) + ', ' + recP.r.season : 'no qualifying times', Pq.length > 1 ? sparkSVG(Pq.map(o => -o.s), 'var(--grey)') : '') +
     tile('Most wins', byD[0] ? byD[0].n : 0, byD[0] ? esc(dname(byD[0].D)) : '') + '</div>';
