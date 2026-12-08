@@ -56,3 +56,5 @@ To rebuild: clone (blob-less) TracingInsights/2019, 2020, 2021, 2025, 2026 as ti
 - `kit/data/build_tyre.py <tracing_insights_root> kit/data/pirelli.json public/tyre.json`
 - Telemetry scores (braking, traction, lateral, tyre stress, downforce, track evolution) are scaled 1-5 across the current calendar. Hungaroring uses 2025 laps because the 2026 position data is degraded.
 - `kit/data/pirelli.json` holds Pirelli's compound choices and the asphalt levels read from Pirelli's race-preview text. Update it each season.
+- `public/data/pits.json` (built by build_hist.py): per circuit, median pit-stop loss under green and under neutralised laps, plus the share of recent races with a safety car, VSC or red flag (detected from lap times: field median ≥ 20% slower than normal).
+- Tyre load per corner of the car (`tyres` in tyre.json): braking 40/40/10/10 front/rear, slow-corner traction on the rears, cornering 80% on the outside pair (acc_y > 0 is a left-hander), front/rear 55/45.

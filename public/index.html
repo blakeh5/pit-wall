@@ -210,7 +210,7 @@ abbr[data-g]{text-decoration:underline dotted;text-underline-offset:3px;cursor:h
 #gpop.show{display:block}
 #gpop b{display:block;margin-bottom:2px}
 #gpop a{color:var(--acc-text);font-weight:600;font-size:.8rem;text-decoration:none}
-.hapt{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:-99px}
+.hapt{position:fixed;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .settings-row:last-child{border-bottom:0}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}
@@ -340,7 +340,7 @@ svg.tart path.tdraw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s v
 .tower{background:#121419;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.22);margin:0 0 12px;border:1px solid #23262E}
 .tower .twh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 50%,#121419));font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;color:var(--acc-ink)}
 .tower .twh em{font-style:normal;font-weight:700;opacity:.85;letter-spacing:.02em;text-transform:none}
-a.twr{display:grid;grid-template-columns:30px 4px 44px 1fr auto auto;align-items:center;gap:0 8px;padding:0 12px 0 0;height:36px;text-decoration:none;color:#fff;position:relative;border-top:1px solid rgba(255,255,255,.06);font-size:.86rem}
+a.twr{display:grid;grid-template-columns:30px 4px 44px minmax(0,1fr) auto auto auto;align-items:center;gap:0 8px;padding:0 12px 0 0;height:36px;text-decoration:none;color:#fff;position:relative;border-top:1px solid rgba(255,255,255,.06);font-size:.86rem}
 a.twr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tc) 22%,transparent));transition:width 1s var(--ease)}
 a.twr>*{position:relative}
 a.twr:hover{background:rgba(255,255,255,.05)}
@@ -351,7 +351,8 @@ a.twr b{font-weight:900;letter-spacing:.08em;font-size:.9rem}
 a.twr .tn{opacity:.62;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 a.twr .tv{font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
 a.twr .tg{font-size:.74rem;opacity:.6;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
-a.twr .badge{margin-right:4px}
+a.twr .tb{display:flex;justify-content:flex-end;min-width:0}a.twr .tb:empty{display:block}
+a.twr .badge{margin:0;white-space:nowrap}
 .tower .twr.more{display:none}.tower.all .twr.more{display:grid}
 .twmore{display:block;width:100%;border:0;background:rgba(255,255,255,.06);color:#fff;padding:10px;font-weight:800;cursor:pointer;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
 .tower.all .twmore{display:none}
@@ -550,6 +551,66 @@ a.tstrip em{font-style:normal;font-weight:800;color:var(--acc-text);font-size:.8
 .tyb-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--acc,var(--red));transition:width .8s ease}
 .tyb-bar em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--text);opacity:.55}
 .tyb-s{font-size:.78rem;color:var(--muted)}
+/* safety-car strip */
+.scstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0}
+.scstrip span{border-radius:10px;background:var(--line);padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.scstrip span b{font-size:1.15rem;font-weight:900}
+.scstrip span small{font-size:.72rem;color:var(--muted);font-weight:700}
+.scstrip span.on{background:#F5C400;color:#111}
+.scstrip span.on small{color:#333}
+/* driver team path and season strip */
+.tpath{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.tpa{display:flex;align-items:center;color:var(--muted);font-weight:900;font-size:1.1rem}
+a.tpc{display:flex;flex-direction:column;gap:1px;padding:8px 10px 8px 12px;border-radius:10px;background:color-mix(in srgb,var(--tc) 12%,var(--card));border-left:5px solid var(--tc);text-decoration:none;color:var(--text);min-width:92px}
+a.tpc b{font-size:.9rem}a.tpc span{font-weight:800;font-variant-numeric:tabular-nums}a.tpc small{font-size:.72rem;color:var(--muted)}
+.tstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin:4px 0 6px}
+a.tsy{aspect-ratio:1;border-radius:8px;background:var(--tc);color:var(--tk,#fff);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+a.tsy small{font-size:.62rem;opacity:.8;font-weight:700}a.tsy b{font-size:.95rem;font-weight:900}
+/* season line-up comparison */
+.lu-r{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:8px;padding:8px 0 8px 10px;border-bottom:1px solid var(--line);border-left:4px solid var(--tc,transparent);align-items:start}
+.lu-h{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700;border-left-color:transparent}
+.lu-team{font-weight:800;font-size:.88rem;min-width:0}
+.lu-c{display:flex;flex-direction:column;gap:4px;min-width:0}
+a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
+.lu-t{display:block;font-style:normal;font-size:.7rem;font-weight:700;color:var(--muted)}
+.lu-t.mv{color:#2F7FE0}.lu-t.rk{color:#1C9C5A}.lu-t.bk{color:#B7791F}.lu-t.out{color:var(--red)}
+/* ---------- Desktop: sidebar + panels ---------- */
+#tabs a .ti,#sidesecs{display:none}
+@media(min-width:1100px){
+  :root{--side-w:236px}
+  body{padding-left:var(--side-w)}
+  #banner{display:none}
+  #bar{position:fixed;left:0;top:0;bottom:0;width:var(--side-w);height:auto;box-shadow:2px 0 14px rgba(0,0,0,.2)}
+  #bar:after{left:auto;top:0;right:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--acc),var(--acc2) 70%,transparent)}
+  #bar .wrap{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:24px 14px 18px;height:100%;max-width:none;overflow-y:auto;scrollbar-width:thin}
+  #barlogo,body.condensed #barlogo{width:auto;opacity:1;padding:2px 6px 14px;overflow:visible}
+  #barlogo svg{width:100%;height:auto}
+  .tabs-wrap{flex:none;height:auto}
+  #tabs{flex-direction:column;align-items:stretch;height:auto;overflow:visible;padding:0;gap:3px}
+  #tabs a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-size:.95rem}
+  #tabs a .ti{display:block;flex:none;opacity:.85}
+  #tabs a:hover{background:rgba(255,255,255,.07);color:#fff}
+  .tabs-more{display:none!important}
+  #chips,#chips.show{display:none}
+  #sidesecs{display:flex;flex-direction:column;gap:1px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+  #sidesecs:empty{display:none}
+  #sidesecs .ss-h{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.55;padding:0 12px 6px;font-weight:700}
+  #sidesecs a{color:#C9CDD3;text-decoration:none;font-size:.86rem;padding:6px 12px;border-radius:8px;border-left:3px solid transparent}
+  #sidesecs a:hover{background:rgba(255,255,255,.06);color:#fff}
+  #sidesecs a.on{color:#fff;border-left-color:var(--acc);background:rgba(255,255,255,.08);font-weight:700}
+  section.sec{scroll-margin-top:16px}
+  .wrap{max-width:1360px;padding:0 28px}
+  #main>.wrap{padding-top:18px}
+  /* panels: cards sit side by side more often on wide screens */
+  .g2{gap:16px}
+  .card{border-radius:16px}
+}
+@media(min-width:1500px){ .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .wrap{max-width:1480px} }
+@media(min-width:1280px){
+  #main>.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}
+  #main>.wrap>*{grid-column:1/-1;min-width:0}
+  #main>.wrap>section.half{grid-column:auto}
+}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem('pw.theme')||'"system"');var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.size=JSON.parse(localStorage.getItem('pw.size')||'"normal"')}catch(e){}</script>
 </head>
@@ -560,12 +621,13 @@ a.tstrip em{font-style:normal;font-weight:800;color:var(--acc-text);font-size:.8
   <div class="tabs-wrap"><div id="tabs">
     <a href="#/" data-tab="home">Home</a><a href="#/season" data-tab="season">Season</a><a href="#/drivers" data-tab="drivers">Drivers</a><a href="#/teams" data-tab="teams">Teams</a><a href="#/tracks" data-tab="tracks">Tracks</a><a href="#/records" data-tab="records">Records</a><a href="#/guide" data-tab="more">Guide</a><a href="#/settings" data-tab="set">Settings</a>
   </div><div class="tabs-more" aria-hidden="true">›</div></div>
+  <div id="sidesecs" aria-label="On this page"></div>
 </div></nav>
 <div id="chips"><div class="wrap"><button class="chiparrow" data-d="-1" aria-label="Scroll sections left">‹</button><div id="chiplist"></div><button class="chiparrow" data-d="1" aria-label="Scroll sections right">›</button></div></div>
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261206.1713';
+const BUILD='20261208.0238';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -633,7 +695,11 @@ function tick() {
       const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
       hapLabel.appendChild(i); document.body.appendChild(hapLabel);
     }
+    /* iOS: the switch tick focuses the hidden checkbox, which can scroll the page to it; put the view back */
+    const x = scrollX, y = scrollY;
     hapLabel.click();
+    const inp = hapLabel.firstChild; if (document.activeElement === inp) inp.blur();
+    if (scrollY !== y || scrollX !== x) scrollTo(x, y);
   } catch (e) { }
 }
 document.addEventListener('click', e => {
@@ -696,7 +762,8 @@ async function getJSON(host, path, ttl = 20 * MIN) {
   if (inflight.has(key)) return inflight.get(key);
   const p = (async () => {
     const st = () => qState[host] || (qState[host] = { chain: Promise.resolve(), last: 0 });
-    const backoff = [1200, 3000], N = 3;
+    /* Jolpica has the hosted copy to fall back on, so give up on it sooner */
+    const backoff = host === 'jol' ? [800] : [1200, 3000], N = host === 'jol' ? 2 : 3;
     for (let attempt = 0; attempt < N; attempt++) {
       try {
         const res = await queued(host, () => fetch(url, { headers: { Accept: 'application/json' } }));
@@ -744,9 +811,12 @@ async function J(path, opts = {}) {
   if (!opts.live) {
     try { const t = await LOCAL.query(path); if (t) return t; } catch (e) { }
   }
+  /* if the live service failed recently, go straight to the hosted copy rather than waiting on retries */
+  if (!opts.live && LOCAL.downUntil > Date.now()) { const t = await LOCAL.query(path, true).catch(() => null); if (t) return t; }
   try { return await Jlive(path, opts); }
   catch (e) {
     /* live service busy: fall back to the hosted copy even if it is a day behind */
+    LOCAL.downUntil = Date.now() + 2 * 60 * 1000;
     const t = opts.live ? null : await LOCAL.query(path, true).catch(() => null);
     if (t) return t; throw e;
   }
@@ -956,7 +1026,11 @@ function seg(name, opts, on) { return '<div class="seg" data-seg="' + name + '">
 function onSeg(root, name, fn) {
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-seg="' + name + '"] button'); if (!b) return;
+    const t0 = b.getBoundingClientRect().top, y0 = scrollY;
     $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v);
+    /* keep the toggle where it was on screen, whatever the redraw did to the page height */
+    const fix = () => { const nb = $('[data-seg="' + name + '"] button.on', root) || b; if (!nb.isConnected) return; const d = nb.getBoundingClientRect().top - t0; if (Math.abs(d) > 2) scrollTo(scrollX, scrollY + d); };
+    fix(); requestAnimationFrame(fix);
   });
 }
 function collapsible(short, more) { return '<p class="explain collapsible">' + short + ' <span class="more">' + more + '</span> <button class="see-more" onclick="this.parentNode.classList.add(\'open\')">See more</button></p>'; }
@@ -966,19 +1040,21 @@ let chipObs = null;
 function setChips(list) {
   const box = $('#chips'), cl = $('#chiplist');
   if (chipObs) { chipObs.disconnect(); chipObs = null; }
-  if (!list || !list.length) { box.classList.remove('show'); cl.innerHTML = ''; return; }
+  if (!list || !list.length) { box.classList.remove('show'); cl.innerHTML = ''; if ($('#sidesecs')) $('#sidesecs').innerHTML = ''; return; }
   cl.innerHTML = list.map(([id, l]) => '<a href="#" data-sec="' + id + '">' + esc(l) + '</a>').join('');
   box.classList.add('show');
+  const side = $('#sidesecs'); if (side) side.innerHTML = '<div class="ss-h">On this page</div>' + cl.innerHTML;
   const vis = new Map();
   chipObs = new IntersectionObserver(es => {
     es.forEach(e => vis.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : null));
     const on = [...vis.entries()].filter(([, v]) => v != null).sort((a, b) => a[1] - b[1])[0];
-    if (on) $$('a', cl).forEach(a => { const isOn = a.dataset.sec === on[0]; a.classList.toggle('on', isOn); if (isOn) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    if (on) $$('a', cl).forEach(a => { const isOn = a.dataset.sec === on[0]; a.classList.toggle('on', isOn); if (isOn && box.offsetParent) cl.scrollTo({ left: a.offsetLeft - cl.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); });
+    if (on) $$('#sidesecs a').forEach(a => a.classList.toggle('on', a.dataset.sec === on[0]));
   }, { rootMargin: '-90px 0px -55% 0px' });
   list.forEach(([id]) => { const s = document.getElementById(id); if (s) chipObs.observe(s); });
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest('#chiplist a'); if (a) { e.preventDefault(); const s = document.getElementById(a.dataset.sec); if (s) s.scrollIntoView({ behavior: 'smooth' }); }
+  const a = e.target.closest('#chiplist a,#sidesecs a'); if (a) { e.preventDefault(); const s = document.getElementById(a.dataset.sec); if (s) s.scrollIntoView({ behavior: 'smooth' }); }
   const ar = e.target.closest('.chiparrow'); if (ar) $('#chiplist').scrollBy({ left: +ar.dataset.d * 160, behavior: 'smooth' });
 });
 function jumpTiles(list) { return '<div class="jumps">' + list.map(([id, l, ic]) => '<a href="#" onclick="event.preventDefault();document.getElementById(\'' + id + '\').scrollIntoView({behavior:\'smooth\'})">' + icon(ic || 'chart') + esc(l) + '</a>').join('') + '</div>'; }
@@ -1023,6 +1099,9 @@ function footer() {
 /* ---------- Header behaviour ---------- */
 function setupHeader() {
   $('#banner .biglogo').innerHTML = logoSVG(); $('#barlogo').innerHTML = logoSVG();
+  /* icons for the desktop sidebar (hidden in the mobile tab bar) */
+  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', more: 'book', set: 'cog' };
+  $$('#tabs a').forEach(a => { if (TI[a.dataset.tab]) a.insertAdjacentHTML('afterbegin', icon(TI[a.dataset.tab], 'ti', 18)); });
   const io = new IntersectionObserver(([e]) => document.body.classList.toggle('condensed', !e.isIntersecting), { threshold: 0 });
   io.observe($('#banner'));
   const tabs = $('#tabs'), more = $('.tabs-more');
@@ -1594,7 +1673,7 @@ function xhero(o) {
 function tower(rows, o = {}) {
   const max = Math.max(...rows.map(r => r.v || 0), 1);
   return '<div class="tower' + (o.cls ? ' ' + o.cls : '') + '">' + (o.title ? '<div class="twh"><span>' + o.title + '</span>' + (o.right ? '<em>' + o.right + '</em>' : '') + '</div>' : '') +
-    rows.map((r, i) => '<a class="twr' + (i < 3 ? ' top' : '') + (r.hide ? ' more' : '') + '" href="' + r.href + '" style="--tc:' + r.col + ';--p:' + Math.round((r.v || 0) / max * 100) + '%"><span class="tp">' + r.pos + '</span><i></i><b>' + esc(r.code) + '</b><span class="tn">' + esc(r.name) + '</span>' + (r.badge || '') + '<span class="tv">' + r.val + '</span>' + (o.gap === false ? '' : '<span class="tg">' + (r.gap || '') + '</span>') + '</a>').join('') +
+    rows.map((r, i) => '<a class="twr' + (i < 3 ? ' top' : '') + (r.hide ? ' more' : '') + '" href="' + r.href + '" style="--tc:' + r.col + ';--p:' + Math.round((r.v || 0) / max * 100) + '%"><span class="tp">' + r.pos + '</span><i></i><b>' + esc(r.code) + '</b><span class="tn">' + esc(r.name) + '</span><span class="tb">' + (r.badge || '') + '</span><span class="tv">' + r.val + '</span>' + (o.gap === false ? '' : '<span class="tg">' + (r.gap || '') + '</span>') + '</a>').join('') +
     (rows.some(r => r.hide) ? '<button class="twmore" onclick="this.parentNode.classList.add(\'all\');tick()">Show all ' + rows.length + '</button>' : '') + '</div>';
 }
 
@@ -1678,6 +1757,7 @@ LIVERY.lotus = LIVERY.team_lotus;
 let ERA = null; /* season the page is about; null = today */
 function eraOf(id, y) { const L = LIVERY[id]; if (!L || !y) return null; const m = L.find(([a, b]) => y >= a && y <= b); return m ? m[2] : null; }
 const baseTeamColour = teamColour;
+function tcYear(id, y) { const e = eraOf(id, y); return e ? e[0] : baseTeamColour(id); }
 teamColour = function (id) { return eraOf(id, ERA) ? eraOf(id, ERA)[0] : baseTeamColour(id); };
 
 /* ---------- Title calculator ---------- */
@@ -1861,7 +1941,9 @@ DRAW.radar = function (s, W) {
   const n = s.axes.length, sz = Math.min(W, mobile() ? 360 : 420), H = sz * .86, cx = W / 2, cy = H / 2 + 4, R = Math.min(sz * .3, W / 2 - (mobile() ? 78 : 96));
   const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n, r = R * v / 5; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
   let o = svgOpen(W, H);
-  for (let k = 1; k <= 5; k++) o += '<polygon class="gl" fill="none" points="' + s.axes.map((_, i) => pt(i, k).map(v => v.toFixed(1)).join(',')).join(' ') + '"/>';
+  /* shaded bands from lightest (centre) to heaviest (edge) so each point reads against the scale */
+  for (let k = 5; k >= 1; k--) o += '<polygon fill="var(--acc,var(--red))" fill-opacity="' + (.025 + k * .018).toFixed(3) + '" stroke="var(--line)" stroke-width="1" points="' + s.axes.map((_, i) => pt(i, k).map(v => v.toFixed(1)).join(',')).join(' ') + '"/>';
+  for (let k = 1; k <= 5; k++) { const [x, y] = pt(0, k); o += '<text x="' + (x + 5).toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" style="font-size:9px;fill:var(--muted)">' + k + '</text>'; }
   s.axes.forEach((a, i) => {
     const [x, y] = pt(i, 5), [lx, ly] = pt(i, 6.15);
     o += '<line class="gl" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
@@ -1919,9 +2001,29 @@ function tyreSection(id, T) {
   return sec('tyres', 'Tyre guide', 'tyre',
     '<div class="grid g2"><div class="card"><div class="cardtitle">Pirelli’s ' + (TYRE_Y || '') + ' compounds</div>' + compoundRow(t.compounds) +
     '<div class="cardtitle" style="margin-top:14px">Asphalt</div>' + asphalt + '<p class="explain">Compounds and asphalt from Pirelli’s ' + (TYRE_Y || '') + ' race preview. Levels are read from Pirelli’s description of the surface.</p></div>' +
-    '<div class="card"><div class="cardtitle">Tyre demands</div>' + radar + legend([['This track', acc], ['Calendar average', 'var(--grey)']]) + '</div></div>' +
+    '<div class="card"><div class="cardtitle">Tyre demands</div>' + radar + legend([['This track', acc], ['Calendar average', 'var(--grey)']]) + '<p class="explain">Rings run from 1 at the centre (lightest on the calendar) to 5 at the edge (heaviest).</p></div></div>' +
+    '<div class="grid g2"><div class="card">' + tyreLoad(t) + '</div>' +
     '<div class="card">' + bars + collapsible('Scores run from 1 (lightest on the ' + (TYRE_Y || '') + ' calendar) to 5 (heaviest). The tick on each bar is the calendar average.',
-      'Worked out from car telemetry: the median of about 30 racing laps from ' + esc(t.src) + ' (' + t.laps + ' laps, safety car and pit laps removed). Braking, traction, lateral and tyre stress use the measured acceleration averaged over the lap; downforce uses the share of the lap off full throttle; track evolution compares each driver’s best first-practice lap with their best qualifying lap (2025 and 2026 events). Each figure is then scaled from the lowest to the highest circuit on the calendar. Pirelli publishes its own 1–5 ratings, which can differ.') + '</div>');
+      'Worked out from car telemetry: the median of about 30 racing laps from ' + esc(t.src) + ' (' + t.laps + ' laps, safety car and pit laps removed). Braking, traction, lateral and tyre stress use the measured acceleration averaged over the lap; downforce uses the share of the lap off full throttle; track evolution compares each driver’s best first-practice lap with their best qualifying lap (2025 and 2026 events). Each figure is then scaled from the lowest to the highest circuit on the calendar. Pirelli publishes its own 1–5 ratings, which can differ.') + '</div></div>');
+}
+
+/* estimated work done by each tyre over a lap (FL, FR, RL, RR), drawn as a car from above */
+const TY_POS = ['front-left', 'front-right', 'rear-left', 'rear-right'];
+function tyreLoad(t) {
+  if (!t.tyres) return '';
+  const m = Math.max(...t.tyres), pc = t.tyres.map(v => Math.round(v / m * 100)), top = pc.indexOf(100);
+  const col = p => 'hsl(' + Math.round(130 - 130 * Math.max(0, (p - 55) / 45)) + ',75%,' + (p === 100 ? 45 : 50) + '%)';
+  const tyre = (i, x, y) => '<g' + tipA(TY_POS[i] + ': ' + pc[i] + '% of the hardest-working tyre') + '><rect x="' + x + '" y="' + y + '" width="44" height="74" rx="12" fill="' + col(pc[i]) + '"/>' +
+    '<rect x="' + (x + 8) + '" y="' + y + '" width="28" height="74" rx="4" fill="#fff" fill-opacity=".16"/>' +
+    '<text x="' + (x + 22) + '" y="' + (y + 43) + '" text-anchor="middle" style="font-size:14px;font-weight:900;fill:#111">' + pc[i] + '</text></g>';
+  let o = '<svg class="chart t-tyres" viewBox="0 0 220 250" style="max-width:240px;display:block;margin:4px auto 0" role="img" aria-label="Load on each tyre">';
+  o += '<text x="110" y="14" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--muted)">FRONT</text>';
+  o += '<path d="M110 26 L132 40 L136 120 L148 150 L146 222 L74 222 L72 150 L84 120 L88 40 Z" fill="var(--line)" stroke="var(--muted)" stroke-opacity=".4"/>';
+  o += '<rect x="76" y="226" width="68" height="8" rx="3" fill="var(--line)"/><rect x="82" y="22" width="56" height="6" rx="3" fill="var(--line)"/>';
+  o += tyre(0, 22, 38) + tyre(1, 154, 38) + tyre(2, 22, 150) + tyre(3, 154, 150);
+  o += '<text x="110" y="248" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--muted)">REAR</text></svg>';
+  return '<div class="cardtitle">Hardest-working tyre: ' + TY_POS[top] + '</div>' + o +
+    '<p class="explain">Each tyre’s share of the work over a lap, as a percentage of the hardest-working one. Estimated from telemetry: braking loads mostly the fronts, slow-corner acceleration the rears, and cornering the outside pair.</p>';
 }
 
 /* calendar-wide heatmap for the Tracks page */
@@ -1937,6 +2039,29 @@ function tyreHeat(T, sched) {
   }));
   return sec('tyres', 'Tyre demands, ' + (TYRE_Y || '') + ' calendar', 'tyre', '<div class="card">' + chart('heat', { labelW: mobile() ? 82 : 110, cols: cols.map(k => TY_SHORT[k]), rows }, 'Tyre demands for every circuit on the calendar') +
     '<p class="explain">Sorted by tyre stress, heaviest first. Red is the harder case for the tyres. 1–5 scores come from car telemetry; Abr (asphalt abrasion) and Grip are from Pirelli, as L, M or H. Tap a row for that track’s tyre guide.</p></div>');
+}
+
+/* ===== Pit stops and safety cars per circuit (data/pits.json, built with the hosted history) ===== */
+let PITS = null, PITBARS = null;
+async function pitData() {
+  if (PITS) return PITS;
+  try { const v = await fetch('data/version.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})); const r = await fetch('data/pits.json?v=' + (v.v || BUILD)); PITS = r.ok ? await r.json() : {}; } catch (e) { PITS = {}; }
+  return PITS;
+}
+function pitSection(id, P) {
+  const p = P[id]; if (!p || !p.races.length) return '';
+  const last = p.races.slice(-10), save = p.normal != null && p.scLoss != null ? p.normal - p.scLoss : null;
+  let h = '<div class="grid g3" style="margin-bottom:12px">' +
+    tile('Pit stop loss', p.normal != null ? p.normal.toFixed(1) + 's' : '–', 'normal racing, median of the last ' + Math.min(5, p.races.length) + ' races') +
+    tile('Under SC or VSC', p.scLoss != null ? p.scLoss.toFixed(1) + 's' : '–', save != null ? 'about ' + save.toFixed(0) + 's less than a normal stop' : 'no stops under a neutralisation found') +
+    tile('Safety car chance', p.scRate + '%', 'races with a safety car, VSC or red flag, last ' + p.scN) + '</div>';
+  const bars = m => chart('vbar', { h: 190, yFmt: v => v + 's', items: p.races.filter(r => r[m] != null).slice(-12).map(r => ({ label: "'" + String(r.y).slice(2), value: r[m], color: m === 'normal' ? 'var(--acc,var(--red))' : 'var(--grey)', tip: r.y + ': ' + r[m].toFixed(1) + 's lost' + (m === 'scLoss' ? ' (stop under SC or VSC)' : ''), href: r.rd ? '#/race/' + r.y + '/' + r.rd : null })) });
+  h += '<div class="grid g2"><div class="card"><div class="cardtitle">Pit stop loss by year</div>' + seg('pl', [['normal', 'Normal'], ['scLoss', 'Under SC/VSC']], 'normal') + '<div id="plbox">' + bars('normal') + '</div></div>' +
+    '<div class="card"><div class="cardtitle">Neutralisations by race</div><div class="scstrip">' + last.map(r => '<span class="' + (r.sc ? 'on' : '') + '"' + tipA(r.y + ': ' + (r.sc ? r.sc + ' period' + (r.sc > 1 ? 's' : '') + ', ' + r.scLaps + ' laps' : 'none')) + '><b>' + (r.sc || '–') + '</b><small>' + r.y + '</small></span>').join('') + '</div>' +
+    '<p class="explain">Number of safety car, VSC or red-flag periods in each race.</p></div></div>';
+  h += '<div class="card">' + collapsible('Pit stop loss is the time a stop costs compared with staying out.', 'Worked out from lap times: the in-lap plus the out-lap, minus two of the driver’s normal racing laps. Under a safety car or VSC the comparison is the field’s laps at the same time, which are slow too, so a stop costs less. Neutralised laps are spotted when the field’s median lap is 20% or more slower than normal, so a few slow wet laps can count. Stops from 2011 on.') + '</div>';
+  PITBARS = bars;
+  return sec('pits', 'Pit stops and safety cars', 'timer', h);
 }
 
 /* ===== Home, Season, Race ===== */
@@ -2106,13 +2231,58 @@ route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
     })
   }));
   h += sec('grid', 'Results grid', 'grid', '<div class="card">' + chart('heat', { rows, cols: rcs.map(r => String(r.round)) }) + '<p class="explain">Each square is a race finish. Gold, silver and bronze for the podium, green through the points, red-brown outside them, grey for ' + abbr('DNF', 'retirements') + '.</p></div>');
+  if (y > 1950) { const lu = await lineupSection(y, rcs); if (stale(tok)) return; h += lu; }
   SEAS = { prog, rcs };
   return h;
 }, 'season');
+/* regular drivers per team: anyone with at least a third of the rounds (min 2) for that team */
+function lineupOf(rcs) {
+  const cnt = new Map();
+  rcs.forEach(r => r.Results.forEach(x => { const k = x.Constructor.constructorId + '|' + x.Driver.driverId, e = cnt.get(k) || { C: x.Constructor, D: x.Driver, n: 0, last: 0 }; e.n++; e.last = +r.round; cnt.set(k, e); }));
+  const min = Math.max(2, Math.ceil(rcs.length / 3)), teams = new Map(), drv = new Map();
+  [...cnt.values()].sort(by(e => -e.n)).forEach(e => {
+    if (e.n < min) return;
+    const t = teams.get(e.C.constructorId) || { C: e.C, D: [] }; t.D.push(e); teams.set(e.C.constructorId, t);
+    const d = drv.get(e.D.driverId); if (!d || e.last > d.last) drv.set(e.D.driverId, e);
+  });
+  return { teams, drv };
+}
+async function lineupSection(y, rcs) {
+  if (!rcs.length) return '';
+  const prevR = await seasonResults(y - 1).catch(() => []); if (!prevR.length) return '';
+  const A = lineupOf(prevR), B = lineupOf(rcs);
+  /* who in this year's line-up had raced before? */
+  const newIds = [...B.drv.keys()].filter(id => !A.drv.has(id));
+  const hist = await Promise.all(newIds.map(id => J('drivers/' + id + '/seasons.json').then(t => (t.Seasons || []).map(s => +s.season).filter(v => v < y)).catch(() => [])));
+  const before = new Map(newIds.map((id, i) => [id, hist[i]]));
+  let same = 0, moved = 0, rookies = 0, back = 0;
+  const tag = e => {
+    const id = e.D.driverId, a = A.drv.get(id);
+    if (a && a.C.constructorId === e.C.constructorId) { same++; return ''; }
+    if (a) { moved++; return '<em class="lu-t mv">from ' + esc(a.C.name) + '</em>'; }
+    const b = before.get(id) || [];
+    if (!b.length) { rookies++; return '<em class="lu-t rk">rookie</em>'; }
+    back++; const last = Math.max(...b); return '<em class="lu-t bk">' + (last === y - 1 ? 'full-time after standing in' : 'back, last raced ' + last) + '</em>';
+  };
+  const chip = (e, t) => '<a class="lu-d" href="#/driver/' + e.D.driverId + '">' + esc(dname(e.D)) + (t || '') + '</a>';
+  const left = [...A.drv.values()].filter(e => !B.drv.has(e.D.driverId));
+  const ids = uniq([...B.teams.keys(), ...A.teams.keys()]);
+  const rows = ids.map(cid => {
+    const a = A.teams.get(cid), b = B.teams.get(cid), C = (b || a).C;
+    return '<div class="lu-r" style="--tc:' + tcYear(cid, y) + '"><div class="lu-team">' + clink(C) + '</div>' +
+      '<div class="lu-c">' + (a ? a.D.map(e => chip(e, B.drv.get(e.D.driverId)?.C.constructorId === cid ? '' : '<em class="lu-t out">' + (B.drv.has(e.D.driverId) ? 'to ' + esc(B.drv.get(e.D.driverId).C.name) : 'left') + '</em>')).join('') : '<span class="muted small">New team</span>') + '</div>' +
+      '<div class="lu-c">' + (b ? b.D.map(e => chip(e, tag(e))).join('') : '<span class="muted small">Gone</span>') + '</div></div>';
+  }).join('');
+  const out = left.filter(e => true).length;
+  return sec('lineup', 'Line-up changes', 'swap', '<div class="grid g4" style="margin-bottom:12px">' + tile('Same team', same) + tile('Changed team', moved) + tile('Rookies', rookies, back ? back + ' more new to a full-time seat' : '') + tile('Left', out, 'raced in ' + (y - 1) + ', not in ' + y) + '</div>' +
+    '<div class="card lu"><div class="lu-r lu-h"><div>Team</div><div>' + (y - 1) + '</div><div>' + y + '</div></div>' + rows +
+    '<p class="explain">Regular drivers only: anyone who started at least a third of the races for that team. Stand-ins are left out.</p></div>');
+}
 ROUTES[ROUTES.length - 1].fn.after = main => {
   const s = $('#ysel'); if (s) s.onchange = () => location.hash = '#/season/' + s.value;
   if (!SEAS) return;
-  setChips([['calc', 'Title maths'], ['title', 'Title race'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid']].filter(([id]) => document.getElementById(id)));
+  if ($('#drivers') && $('#teams')) { $('#drivers').classList.add('half'); $('#teams').classList.add('half'); }
+  setChips([['calc', 'Title maths'], ['title', 'Title fight'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid'], ['lineup', 'Line-ups']].filter(([id]) => document.getElementById(id)));
   onSeg(main, 'sp', v => { $('#spc').innerHTML = progressChart(SEAS.prog, SEAS.rcs.length, v, SEAS.rcs, 10); drawCharts($('#spc')); });
 };
 function calendar(sched, rcs) {
@@ -2364,7 +2534,17 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   h += sec('mix', 'Race results', 'chart', '<div class="grid g2"><div class="card"><div class="cardtitle">Result mix</div>' + chart('donut', { parts: mix.map(([l, v, c]) => ({ label: l, value: v, color: c })), center: R.length, sub: 'races' }) + '</div><div class="card"><div class="cardtitle">Finishing positions</div>' + chart('vbar', { items: posDist, h: 200 }) + '</div></div>');
   const yMin = Math.min(...teams.map(t => t.from)), yMax = Math.max(...teams.map(t => t.to)) + 1;
   const trows = uniq(teams.map(t => t.C.constructorId)).map(cid => { const ts = teams.filter(t => t.C.constructorId === cid); return { label: ts[0].C.name.length > 12 && mobile() ? ts[0].C.name.slice(0, 11) + '…' : ts[0].C.name, color: tc(ts[0].C), segs: ts.map(t => ({ from: t.from, to: t.to + 1, color: tc(t.C), tip: t.C.name + ': ' + t.from + (t.to > t.from ? '–' + t.to : '') + ', ' + t.n + ' races' })) }; });
-  h += sec('teams', 'Teams', 'car', '<div class="card">' + chart('stints', { rows: trows, min: yMin, max: yMax, labelW: mobile() ? 90 : 130 }) + '</div>');
+  {
+    /* team path: each spell with a team in order, then one cell per season coloured by team with the championship finish */
+    const yr = t => t.from === t.to ? String(t.from) : t.from + '–' + String(t.to).slice(2);
+    const path = teams.map((t, i) => { const rr = R.filter(o => o.x.Constructor.constructorId === t.C.constructorId && +o.r.season >= t.from && +o.r.season <= t.to), w = rr.filter(o => o.x.position === '1').length;
+      return (i ? '<span class="tpa">›</span>' : '') + '<a class="tpc" href="#/team/' + t.C.constructorId + '?y=' + t.to + '" style="--tc:' + tcYear(t.C.constructorId, t.to) + '"><b>' + esc(t.C.name) + '</b><span>' + yr(t) + '</span><small>' + rr.length + ' races' + (w ? ' · ' + w + ' win' + (w > 1 ? 's' : '') : '') + '</small></a>'; }).join('');
+    const ys = uniq(R.map(o => +o.r.season)).sort((a, b) => a - b);
+    const strip = ys.map(y => { const rr = R.filter(o => +o.r.season === y), C = rr[rr.length - 1].x.Constructor, s = S.find(o => o.y === y)?.s, c = tcYear(C.constructorId, y);
+      return '<a class="tsy" href="#/season/' + y + '" style="--tc:' + c + ';--tk:' + inkOn(c) + '"' + tipA(y + ': ' + C.name + (s ? ', ' + ordinal(+s.position) + ' in the championship' : '')) + '><small>' + "'" + String(y).slice(2) + '</small><b>' + (s ? s.position : '–') + '</b></a>'; }).join('');
+    h += sec('teams', 'Teams', 'car', '<div class="card"><div class="cardtitle">Team history</div><div class="tpath">' + path + '</div></div>' +
+      '<div class="card"><div class="cardtitle">Championship finish by season</div><div class="tstrip">' + strip + '</div><p class="explain">Each square is a season in that year’s team colour, with the championship position.</p></div>');
+  }
   const byCirc = Object.values(groupBy(R, o => o.r.Circuit.circuitId)).map(a => ({ C: a[0].r.Circuit, n: a.length, w: a.filter(o => o.x.position === '1').length, p: a.filter(o => isFin(o.x) && +o.x.position <= 3).length, avg: (() => { const f = a.filter(o => isFin(o.x)); return f.length ? sum(f.map(o => +o.x.position)) / f.length : null; })() }));
   const best = byCirc.filter(c => c.w || c.p).sort(by(c => -(c.w * 10 + c.p))).slice(0, 12);
   h += sec('circuits', 'Best circuits', 'track', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Wins and podiums by circuit</b>' + seg('dc', [['w', 'Wins'], ['p', 'Podiums']], wins.length ? 'w' : 'p') + '</div><div id="dcc"></div>' + table([
@@ -2636,7 +2816,7 @@ function mapSection(C) {
 
 route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   if (!CUR) await loadCurrent();
-  const [, info, held, wins, fast, pq, TYD] = await Promise.all([trackMaps(), J('circuits/' + id + '.json', { single: true }), races('circuits/' + id + '/races.json'), races('circuits/' + id + '/results/1.json'), races('circuits/' + id + '/fastest/1/results.json').catch(() => []), races('circuits/' + id + '/qualifying/1.json').catch(() => []), tyreData()]);
+  const [, info, held, wins, fast, pq, TYD, PD] = await Promise.all([trackMaps(), J('circuits/' + id + '.json', { single: true }), races('circuits/' + id + '/races.json'), races('circuits/' + id + '/results/1.json'), races('circuits/' + id + '/fastest/1/results.json').catch(() => []), races('circuits/' + id + '/qualifying/1.json').catch(() => []), tyreData(), pitData()]);
   if (stale(tok)) return;
   const C = info.Circuits?.[0]; if (!C) return '<h1 class="page">Track not found</h1>';
   const H = held.sort(by(r => +r.season)), W = wins.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season));
@@ -2660,6 +2840,7 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const ms = mapSection(C); if (ms) { h += ms; secs.push(['map', 'Track map']); }
   const ts = tyreSection(id, TYD);
   if (ts) { h += ts; secs.push(['tyres', 'Tyres']); }
+  const ps = pitSection(id, PD); if (ps) { h += ps; secs.push(['pits', 'Pit stops']); }
   if (F.length || Pq.length) {
     h += sec('speed', 'Lap times by year', 'timer', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Best lap each year</b>' + seg('tk', [['race', 'Fastest race lap'], ['pole', 'Pole lap']], F.length ? 'race' : 'pole') + '</div><div id="tkc"></div>' + collapsible('Lower is faster. Tap a dot for the race.', 'Circuits are re-profiled from time to time, and cars and rules change, so a jump up or down can be a new layout rather than slower cars. Race laps are recorded from 2004; qualifying times are patchy before 2003.') + '</div>');
     secs.push(['speed', 'Lap times']);
@@ -2696,6 +2877,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
     drawCharts($('#tkc'));
   };
   if ($('#tkc')) { draw(TRACK.F.length ? 'race' : 'pole'); onSeg(main, 'tk', draw); }
+  if ($('#plbox')) onSeg(main, 'pl', v => { $('#plbox').innerHTML = PITBARS(v); drawCharts($('#plbox')); });
 };
 
 /* ---------- RECORDS ---------- */

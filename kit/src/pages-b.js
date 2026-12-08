@@ -69,7 +69,17 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   h += sec('mix', 'Race results', 'chart', '<div class="grid g2"><div class="card"><div class="cardtitle">Result mix</div>' + chart('donut', { parts: mix.map(([l, v, c]) => ({ label: l, value: v, color: c })), center: R.length, sub: 'races' }) + '</div><div class="card"><div class="cardtitle">Finishing positions</div>' + chart('vbar', { items: posDist, h: 200 }) + '</div></div>');
   const yMin = Math.min(...teams.map(t => t.from)), yMax = Math.max(...teams.map(t => t.to)) + 1;
   const trows = uniq(teams.map(t => t.C.constructorId)).map(cid => { const ts = teams.filter(t => t.C.constructorId === cid); return { label: ts[0].C.name.length > 12 && mobile() ? ts[0].C.name.slice(0, 11) + '…' : ts[0].C.name, color: tc(ts[0].C), segs: ts.map(t => ({ from: t.from, to: t.to + 1, color: tc(t.C), tip: t.C.name + ': ' + t.from + (t.to > t.from ? '–' + t.to : '') + ', ' + t.n + ' races' })) }; });
-  h += sec('teams', 'Teams', 'car', '<div class="card">' + chart('stints', { rows: trows, min: yMin, max: yMax, labelW: mobile() ? 90 : 130 }) + '</div>');
+  {
+    /* team path: each spell with a team in order, then one cell per season coloured by team with the championship finish */
+    const yr = t => t.from === t.to ? String(t.from) : t.from + '–' + String(t.to).slice(2);
+    const path = teams.map((t, i) => { const rr = R.filter(o => o.x.Constructor.constructorId === t.C.constructorId && +o.r.season >= t.from && +o.r.season <= t.to), w = rr.filter(o => o.x.position === '1').length;
+      return (i ? '<span class="tpa">›</span>' : '') + '<a class="tpc" href="#/team/' + t.C.constructorId + '?y=' + t.to + '" style="--tc:' + tcYear(t.C.constructorId, t.to) + '"><b>' + esc(t.C.name) + '</b><span>' + yr(t) + '</span><small>' + rr.length + ' races' + (w ? ' · ' + w + ' win' + (w > 1 ? 's' : '') : '') + '</small></a>'; }).join('');
+    const ys = uniq(R.map(o => +o.r.season)).sort((a, b) => a - b);
+    const strip = ys.map(y => { const rr = R.filter(o => +o.r.season === y), C = rr[rr.length - 1].x.Constructor, s = S.find(o => o.y === y)?.s, c = tcYear(C.constructorId, y);
+      return '<a class="tsy" href="#/season/' + y + '" style="--tc:' + c + ';--tk:' + inkOn(c) + '"' + tipA(y + ': ' + C.name + (s ? ', ' + ordinal(+s.position) + ' in the championship' : '')) + '><small>' + "'" + String(y).slice(2) + '</small><b>' + (s ? s.position : '–') + '</b></a>'; }).join('');
+    h += sec('teams', 'Teams', 'car', '<div class="card"><div class="cardtitle">Team history</div><div class="tpath">' + path + '</div></div>' +
+      '<div class="card"><div class="cardtitle">Championship finish by season</div><div class="tstrip">' + strip + '</div><p class="explain">Each square is a season in that year’s team colour, with the championship position.</p></div>');
+  }
   const byCirc = Object.values(groupBy(R, o => o.r.Circuit.circuitId)).map(a => ({ C: a[0].r.Circuit, n: a.length, w: a.filter(o => o.x.position === '1').length, p: a.filter(o => isFin(o.x) && +o.x.position <= 3).length, avg: (() => { const f = a.filter(o => isFin(o.x)); return f.length ? sum(f.map(o => +o.x.position)) / f.length : null; })() }));
   const best = byCirc.filter(c => c.w || c.p).sort(by(c => -(c.w * 10 + c.p))).slice(0, 12);
   h += sec('circuits', 'Best circuits', 'track', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Wins and podiums by circuit</b>' + seg('dc', [['w', 'Wins'], ['p', 'Podiums']], wins.length ? 'w' : 'p') + '</div><div id="dcc"></div>' + table([

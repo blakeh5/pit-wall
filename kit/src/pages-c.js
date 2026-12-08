@@ -92,7 +92,7 @@ function mapSection(C) {
 
 route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   if (!CUR) await loadCurrent();
-  const [, info, held, wins, fast, pq, TYD] = await Promise.all([trackMaps(), J('circuits/' + id + '.json', { single: true }), races('circuits/' + id + '/races.json'), races('circuits/' + id + '/results/1.json'), races('circuits/' + id + '/fastest/1/results.json').catch(() => []), races('circuits/' + id + '/qualifying/1.json').catch(() => []), tyreData()]);
+  const [, info, held, wins, fast, pq, TYD, PD] = await Promise.all([trackMaps(), J('circuits/' + id + '.json', { single: true }), races('circuits/' + id + '/races.json'), races('circuits/' + id + '/results/1.json'), races('circuits/' + id + '/fastest/1/results.json').catch(() => []), races('circuits/' + id + '/qualifying/1.json').catch(() => []), tyreData(), pitData()]);
   if (stale(tok)) return;
   const C = info.Circuits?.[0]; if (!C) return '<h1 class="page">Track not found</h1>';
   const H = held.sort(by(r => +r.season)), W = wins.map(r => ({ r, x: r.Results[0] })).filter(o => o.x).sort(by(o => +o.r.season));
@@ -116,6 +116,7 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const ms = mapSection(C); if (ms) { h += ms; secs.push(['map', 'Track map']); }
   const ts = tyreSection(id, TYD);
   if (ts) { h += ts; secs.push(['tyres', 'Tyres']); }
+  const ps = pitSection(id, PD); if (ps) { h += ps; secs.push(['pits', 'Pit stops']); }
   if (F.length || Pq.length) {
     h += sec('speed', 'Lap times by year', 'timer', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Best lap each year</b>' + seg('tk', [['race', 'Fastest race lap'], ['pole', 'Pole lap']], F.length ? 'race' : 'pole') + '</div><div id="tkc"></div>' + collapsible('Lower is faster. Tap a dot for the race.', 'Circuits are re-profiled from time to time, and cars and rules change, so a jump up or down can be a new layout rather than slower cars. Race laps are recorded from 2004; qualifying times are patchy before 2003.') + '</div>');
     secs.push(['speed', 'Lap times']);
@@ -152,6 +153,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
     drawCharts($('#tkc'));
   };
   if ($('#tkc')) { draw(TRACK.F.length ? 'race' : 'pole'); onSeg(main, 'tk', draw); }
+  if ($('#plbox')) onSeg(main, 'pl', v => { $('#plbox').innerHTML = PITBARS(v); drawCharts($('#plbox')); });
 };
 
 /* ---------- RECORDS ---------- */

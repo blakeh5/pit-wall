@@ -161,3 +161,75 @@ last = max((R[i][4], R[i][3]) for i, a in enumerate(res) if a)
 print('races', len(R), 'with laps', len(has), 'latest result', last)
 with open(os.path.join(pub, 'data', 'version.json'), 'w') as f:
     json.dump({'v': core['v'], 'latest': last[0]}, f)
+
+# ---------- pit-stop time loss and safety-car history per circuit ----------
+# A lap is neutralised (safety car, virtual safety car or red flag) when the field's median time for it is
+# 20% or more above the race's median racing lap. Lap 1 is skipped (standing start).
+# Pit loss = in-lap + out-lap minus two reference laps: the driver's own median racing lap for a normal stop,
+# or the field's median for those laps when the stop came during a neutralisation.
+import statistics as ST
+lapms = {}
+for i, rowsx in laps.items():
+    d = {}
+    for x in rowsx:
+        if v(x['milliseconds']):
+            d.setdefault(x['driverId'], {})[int(x['lap'])] = int(x['milliseconds'])
+    lapms[i] = d
+circ_stats = {}
+for i, d in lapms.items():
+    if R[i][0] < 2011 or i not in pits:
+        continue
+    bylap = {}
+    for dl in d.values():
+        for n, ms in dl.items():
+            bylap.setdefault(n, []).append(ms)
+    if len(bylap) < 20:
+        continue
+    fm = {n: ST.median(a) for n, a in bylap.items() if len(a) >= 5}
+    base = ST.median(fm.values())
+    neut = {n for n, m in fm.items() if n > 1 and m > base * 1.2}
+    pitlaps = {}
+    for x in pits[i]:
+        pitlaps.setdefault(x['driverId'], set()).add(int(x['lap']))
+    normal, sc = [], []
+    for x in pits[i]:
+        dl, n = d.get(x['driverId'], {}), int(x['lap'])
+        if n < 2 or n not in dl or n + 1 not in dl:
+            continue
+        own = [ms for k, ms in dl.items() if k > 1 and k not in neut and k not in pitlaps[x['driverId']] and k - 1 not in pitlaps[x['driverId']]]
+        if len(own) < 5:
+            continue
+        if n in neut or n + 1 in neut:
+            if n in fm and n + 1 in fm:
+                loss = (dl[n] + dl[n + 1] - fm[n] - fm[n + 1]) / 1000
+                if 3 < loss < 40:
+                    sc.append(loss)
+        else:
+            loss = (dl[n] + dl[n + 1] - 2 * ST.median(own)) / 1000
+            if 8 < loss < 45:
+                normal.append(loss)
+    c = CIK[R[i][2]] if isinstance(R[i][2], int) else R[i][2]
+    e = circ_stats.setdefault(c, [])
+    runs, prev = [], None
+    for n in sorted(neut):
+        if prev is not None and n == prev + 1:
+            runs[-1][1] = n
+        else:
+            runs.append([n, n])
+        prev = n
+    e.append({'y': R[i][0], 'rd': R[i][1], 'n': len(fm), 'sc': len(runs), 'scLaps': len(neut),
+              'normal': round(ST.median(normal), 1) if len(normal) >= 3 else None,
+              'scLoss': round(ST.median(sc), 1) if sc else None, 'stops': len(normal) + len(sc)})
+out = {}
+for c, lst in circ_stats.items():
+    lst.sort(key=lambda z: z['y'])
+    recent = lst[-5:]
+    nm = [z['normal'] for z in recent if z['normal'] is not None]
+    sl = [z['scLoss'] for z in lst[-8:] if z['scLoss'] is not None]
+    out[c] = {'races': lst, 'normal': round(ST.median(nm), 1) if nm else None,
+              'scLoss': round(ST.median(sl), 1) if sl else None,
+              'scRate': round(sum(1 for z in lst[-10:] if z['sc']) / len(lst[-10:]) * 100),
+              'scN': len(lst[-10:])}
+with open(os.path.join(pub, 'data', 'pits.json'), 'w') as f:
+    json.dump(out, f, separators=(',', ':'))
+print('pit stats for', len(out), 'circuits')

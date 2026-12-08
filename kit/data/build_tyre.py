@@ -52,6 +52,7 @@ def lap_metrics(t):
     if L < 2500:
         return None
     br = tr = lat = en = ft = 0.0
+    T = [0.0, 0.0, 0.0, 0.0]  # estimated work per tyre: FL, FR, RL, RR
     # time-weighted: average load over the lap, so slow twisty circuits aren't undercounted
     for i in range(1, len(sp)):
         ds, dt = d[i] - d[i - 1], tm[i] - tm[i - 1]
@@ -65,10 +66,22 @@ def lap_metrics(t):
         if abs(y) > G:
             lat += abs(y) * dt
         en += math.hypot(x, y) * dt
+        # simple load model: braking mostly on the fronts, traction on the rears,
+        # cornering on the outside pair (acc_y > 0 is a left-hand turn, so the right side is outside)
+        if x < 0:
+            T[0] += .4 * -x * dt; T[1] += .4 * -x * dt; T[2] += .1 * -x * dt; T[3] += .1 * -x * dt
+        else:  # at high speed the push is limited by power and drag, not tyre grip
+            w = .5 if sp[i] < 200 else .15
+            T[2] += w * x * dt; T[3] += w * x * dt
+        a = abs(y) * dt
+        if y > 0:
+            T[1] += .55 * .8 * a; T[3] += .45 * .8 * a; T[0] += .55 * .2 * a; T[2] += .45 * .2 * a
+        else:
+            T[0] += .55 * .8 * a; T[2] += .45 * .8 * a; T[1] += .55 * .2 * a; T[3] += .45 * .2 * a
         if (thr[i] or 0) >= 98:
             ft += ds
     t_lap = t['time'][-1]
-    return {'brake': br / t_lap, 'traction': tr / t_lap, 'lateral': lat / t_lap, 'energy': en / t_lap, 'ft': ft / L,
+    return {'fl': T[0] / t_lap, 'fr': T[1] / t_lap, 'rl': T[2] / t_lap, 'rr': T[3] / t_lap, 'brake': br / t_lap, 'traction': tr / t_lap, 'lateral': lat / t_lap, 'energy': en / t_lap, 'ft': ft / L,
             'top': max(sp), 'avg': L / t_lap * 3.6, 'lap': t_lap, 'pk_brake': sorted(-v for v in ax)[-max(1, len(ax) // 100)] / G,
             'pk_lat': sorted(abs(v) for v in ay)[-max(1, len(ay) // 100)] / G}
 
@@ -156,6 +169,7 @@ for cid, r in rows.items():
                 'stress': round(r['energy'], 2), 'ft': round(r['ft'] * 100), 'top': round(r['top']), 'avg': round(r['avg']),
                 'pkBrake': round(r['pk_brake'], 1), 'pkLat': round(r['pk_lat'], 1), 'evolution': r['evo']},
         'compounds': p.get('compounds'), 'note': p.get('note'),
+        'tyres': [round(r[k], 2) for k in ('fl', 'fr', 'rl', 'rr')],
     }
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, separators=(',', ':'))

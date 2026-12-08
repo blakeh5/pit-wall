@@ -21,6 +21,7 @@ LIVERY.lotus = LIVERY.team_lotus;
 let ERA = null; /* season the page is about; null = today */
 function eraOf(id, y) { const L = LIVERY[id]; if (!L || !y) return null; const m = L.find(([a, b]) => y >= a && y <= b); return m ? m[2] : null; }
 const baseTeamColour = teamColour;
+function tcYear(id, y) { const e = eraOf(id, y); return e ? e[0] : baseTeamColour(id); }
 teamColour = function (id) { return eraOf(id, ERA) ? eraOf(id, ERA)[0] : baseTeamColour(id); };
 
 /* ---------- Title calculator ---------- */

@@ -24,6 +24,6 @@
     "interlagos": {"compounds": ["C3","C4","C5"], "abrasion": 1, "grip": null, "note": "Resurfaced in 2024 to a smoother, less abrasive but still bumpy surface; two more sections were relaid for 2026."},
     "vegas": {"compounds": ["C3","C4","C5"], "abrasion": null, "grip": 1, "note": "Public roads with low grip and cold night temperatures, so warm-up and graining are the challenge."},
     "losail": {"compounds": ["C1","C2","C3"], "abrasion": 1, "grip": null, "note": "Relatively smooth surface, but a run of high-speed corners keeps the tyres loaded for most of the lap."},
-    "yas_marina": {"compounds": ["C3","C4","C5"], "abrasion": 2, "grip": null, "note": "More abrasive than Qatar, which helps limit graining; Turn 9 loads the left-hand tyres hardest."}
+    "yas_marina": {"compounds": ["C3","C4","C5"], "abrasion": 2, "grip": null, "note": "More abrasive than Qatar, which helps limit graining."}
   }
 }

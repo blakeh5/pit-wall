@@ -165,13 +165,58 @@ route(/^\/season(?:\/(\d{4}))?$/, async ([yy], q, tok) => {
     })
   }));
   h += sec('grid', 'Results grid', 'grid', '<div class="card">' + chart('heat', { rows, cols: rcs.map(r => String(r.round)) }) + '<p class="explain">Each square is a race finish. Gold, silver and bronze for the podium, green through the points, red-brown outside them, grey for ' + abbr('DNF', 'retirements') + '.</p></div>');
+  if (y > 1950) { const lu = await lineupSection(y, rcs); if (stale(tok)) return; h += lu; }
   SEAS = { prog, rcs };
   return h;
 }, 'season');
+/* regular drivers per team: anyone with at least a third of the rounds (min 2) for that team */
+function lineupOf(rcs) {
+  const cnt = new Map();
+  rcs.forEach(r => r.Results.forEach(x => { const k = x.Constructor.constructorId + '|' + x.Driver.driverId, e = cnt.get(k) || { C: x.Constructor, D: x.Driver, n: 0, last: 0 }; e.n++; e.last = +r.round; cnt.set(k, e); }));
+  const min = Math.max(2, Math.ceil(rcs.length / 3)), teams = new Map(), drv = new Map();
+  [...cnt.values()].sort(by(e => -e.n)).forEach(e => {
+    if (e.n < min) return;
+    const t = teams.get(e.C.constructorId) || { C: e.C, D: [] }; t.D.push(e); teams.set(e.C.constructorId, t);
+    const d = drv.get(e.D.driverId); if (!d || e.last > d.last) drv.set(e.D.driverId, e);
+  });
+  return { teams, drv };
+}
+async function lineupSection(y, rcs) {
+  if (!rcs.length) return '';
+  const prevR = await seasonResults(y - 1).catch(() => []); if (!prevR.length) return '';
+  const A = lineupOf(prevR), B = lineupOf(rcs);
+  /* who in this year's line-up had raced before? */
+  const newIds = [...B.drv.keys()].filter(id => !A.drv.has(id));
+  const hist = await Promise.all(newIds.map(id => J('drivers/' + id + '/seasons.json').then(t => (t.Seasons || []).map(s => +s.season).filter(v => v < y)).catch(() => [])));
+  const before = new Map(newIds.map((id, i) => [id, hist[i]]));
+  let same = 0, moved = 0, rookies = 0, back = 0;
+  const tag = e => {
+    const id = e.D.driverId, a = A.drv.get(id);
+    if (a && a.C.constructorId === e.C.constructorId) { same++; return ''; }
+    if (a) { moved++; return '<em class="lu-t mv">from ' + esc(a.C.name) + '</em>'; }
+    const b = before.get(id) || [];
+    if (!b.length) { rookies++; return '<em class="lu-t rk">rookie</em>'; }
+    back++; const last = Math.max(...b); return '<em class="lu-t bk">' + (last === y - 1 ? 'full-time after standing in' : 'back, last raced ' + last) + '</em>';
+  };
+  const chip = (e, t) => '<a class="lu-d" href="#/driver/' + e.D.driverId + '">' + esc(dname(e.D)) + (t || '') + '</a>';
+  const left = [...A.drv.values()].filter(e => !B.drv.has(e.D.driverId));
+  const ids = uniq([...B.teams.keys(), ...A.teams.keys()]);
+  const rows = ids.map(cid => {
+    const a = A.teams.get(cid), b = B.teams.get(cid), C = (b || a).C;
+    return '<div class="lu-r" style="--tc:' + tcYear(cid, y) + '"><div class="lu-team">' + clink(C) + '</div>' +
+      '<div class="lu-c">' + (a ? a.D.map(e => chip(e, B.drv.get(e.D.driverId)?.C.constructorId === cid ? '' : '<em class="lu-t out">' + (B.drv.has(e.D.driverId) ? 'to ' + esc(B.drv.get(e.D.driverId).C.name) : 'left') + '</em>')).join('') : '<span class="muted small">New team</span>') + '</div>' +
+      '<div class="lu-c">' + (b ? b.D.map(e => chip(e, tag(e))).join('') : '<span class="muted small">Gone</span>') + '</div></div>';
+  }).join('');
+  const out = left.filter(e => true).length;
+  return sec('lineup', 'Line-up changes', 'swap', '<div class="grid g4" style="margin-bottom:12px">' + tile('Same team', same) + tile('Changed team', moved) + tile('Rookies', rookies, back ? back + ' more new to a full-time seat' : '') + tile('Left', out, 'raced in ' + (y - 1) + ', not in ' + y) + '</div>' +
+    '<div class="card lu"><div class="lu-r lu-h"><div>Team</div><div>' + (y - 1) + '</div><div>' + y + '</div></div>' + rows +
+    '<p class="explain">Regular drivers only: anyone who started at least a third of the races for that team. Stand-ins are left out.</p></div>');
+}
 ROUTES[ROUTES.length - 1].fn.after = main => {
   const s = $('#ysel'); if (s) s.onchange = () => location.hash = '#/season/' + s.value;
   if (!SEAS) return;
-  setChips([['calc', 'Title maths'], ['title', 'Title race'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid']].filter(([id]) => document.getElementById(id)));
+  if ($('#drivers') && $('#teams')) { $('#drivers').classList.add('half'); $('#teams').classList.add('half'); }
+  setChips([['calc', 'Title maths'], ['title', 'Title fight'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid'], ['lineup', 'Line-ups']].filter(([id]) => document.getElementById(id)));
   onSeg(main, 'sp', v => { $('#spc').innerHTML = progressChart(SEAS.prog, SEAS.rcs.length, v, SEAS.rcs, 10); drawCharts($('#spc')); });
 };
 function calendar(sched, rcs) {

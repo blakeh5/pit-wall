@@ -65,7 +65,11 @@ function tick() {
       const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
       hapLabel.appendChild(i); document.body.appendChild(hapLabel);
     }
+    /* iOS: the switch tick focuses the hidden checkbox, which can scroll the page to it; put the view back */
+    const x = scrollX, y = scrollY;
     hapLabel.click();
+    const inp = hapLabel.firstChild; if (document.activeElement === inp) inp.blur();
+    if (scrollY !== y || scrollX !== x) scrollTo(x, y);
   } catch (e) { }
 }
 document.addEventListener('click', e => {
@@ -128,7 +132,8 @@ async function getJSON(host, path, ttl = 20 * MIN) {
   if (inflight.has(key)) return inflight.get(key);
   const p = (async () => {
     const st = () => qState[host] || (qState[host] = { chain: Promise.resolve(), last: 0 });
-    const backoff = [1200, 3000], N = 3;
+    /* Jolpica has the hosted copy to fall back on, so give up on it sooner */
+    const backoff = host === 'jol' ? [800] : [1200, 3000], N = host === 'jol' ? 2 : 3;
     for (let attempt = 0; attempt < N; attempt++) {
       try {
         const res = await queued(host, () => fetch(url, { headers: { Accept: 'application/json' } }));
@@ -176,9 +181,12 @@ async function J(path, opts = {}) {
   if (!opts.live) {
     try { const t = await LOCAL.query(path); if (t) return t; } catch (e) { }
   }
+  /* if the live service failed recently, go straight to the hosted copy rather than waiting on retries */
+  if (!opts.live && LOCAL.downUntil > Date.now()) { const t = await LOCAL.query(path, true).catch(() => null); if (t) return t; }
   try { return await Jlive(path, opts); }
   catch (e) {
     /* live service busy: fall back to the hosted copy even if it is a day behind */
+    LOCAL.downUntil = Date.now() + 2 * 60 * 1000;
     const t = opts.live ? null : await LOCAL.query(path, true).catch(() => null);
     if (t) return t; throw e;
   }
@@ -388,7 +396,11 @@ function seg(name, opts, on) { return '<div class="seg" data-seg="' + name + '">
 function onSeg(root, name, fn) {
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-seg="' + name + '"] button'); if (!b) return;
+    const t0 = b.getBoundingClientRect().top, y0 = scrollY;
     $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v);
+    /* keep the toggle where it was on screen, whatever the redraw did to the page height */
+    const fix = () => { const nb = $('[data-seg="' + name + '"] button.on', root) || b; if (!nb.isConnected) return; const d = nb.getBoundingClientRect().top - t0; if (Math.abs(d) > 2) scrollTo(scrollX, scrollY + d); };
+    fix(); requestAnimationFrame(fix);
   });
 }
 function collapsible(short, more) { return '<p class="explain collapsible">' + short + ' <span class="more">' + more + '</span> <button class="see-more" onclick="this.parentNode.classList.add(\'open\')">See more</button></p>'; }
@@ -398,19 +410,21 @@ let chipObs = null;
 function setChips(list) {
   const box = $('#chips'), cl = $('#chiplist');
   if (chipObs) { chipObs.disconnect(); chipObs = null; }
-  if (!list || !list.length) { box.classList.remove('show'); cl.innerHTML = ''; return; }
+  if (!list || !list.length) { box.classList.remove('show'); cl.innerHTML = ''; if ($('#sidesecs')) $('#sidesecs').innerHTML = ''; return; }
   cl.innerHTML = list.map(([id, l]) => '<a href="#" data-sec="' + id + '">' + esc(l) + '</a>').join('');
   box.classList.add('show');
+  const side = $('#sidesecs'); if (side) side.innerHTML = '<div class="ss-h">On this page</div>' + cl.innerHTML;
   const vis = new Map();
   chipObs = new IntersectionObserver(es => {
     es.forEach(e => vis.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : null));
     const on = [...vis.entries()].filter(([, v]) => v != null).sort((a, b) => a[1] - b[1])[0];
-    if (on) $$('a', cl).forEach(a => { const isOn = a.dataset.sec === on[0]; a.classList.toggle('on', isOn); if (isOn) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    if (on) $$('a', cl).forEach(a => { const isOn = a.dataset.sec === on[0]; a.classList.toggle('on', isOn); if (isOn && box.offsetParent) cl.scrollTo({ left: a.offsetLeft - cl.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); });
+    if (on) $$('#sidesecs a').forEach(a => a.classList.toggle('on', a.dataset.sec === on[0]));
   }, { rootMargin: '-90px 0px -55% 0px' });
   list.forEach(([id]) => { const s = document.getElementById(id); if (s) chipObs.observe(s); });
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest('#chiplist a'); if (a) { e.preventDefault(); const s = document.getElementById(a.dataset.sec); if (s) s.scrollIntoView({ behavior: 'smooth' }); }
+  const a = e.target.closest('#chiplist a,#sidesecs a'); if (a) { e.preventDefault(); const s = document.getElementById(a.dataset.sec); if (s) s.scrollIntoView({ behavior: 'smooth' }); }
   const ar = e.target.closest('.chiparrow'); if (ar) $('#chiplist').scrollBy({ left: +ar.dataset.d * 160, behavior: 'smooth' });
 });
 function jumpTiles(list) { return '<div class="jumps">' + list.map(([id, l, ic]) => '<a href="#" onclick="event.preventDefault();document.getElementById(\'' + id + '\').scrollIntoView({behavior:\'smooth\'})">' + icon(ic || 'chart') + esc(l) + '</a>').join('') + '</div>'; }
@@ -455,6 +469,9 @@ function footer() {
 /* ---------- Header behaviour ---------- */
 function setupHeader() {
   $('#banner .biglogo').innerHTML = logoSVG(); $('#barlogo').innerHTML = logoSVG();
+  /* icons for the desktop sidebar (hidden in the mobile tab bar) */
+  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', more: 'book', set: 'cog' };
+  $$('#tabs a').forEach(a => { if (TI[a.dataset.tab]) a.insertAdjacentHTML('afterbegin', icon(TI[a.dataset.tab], 'ti', 18)); });
   const io = new IntersectionObserver(([e]) => document.body.classList.toggle('condensed', !e.isIntersecting), { threshold: 0 });
   io.observe($('#banner'));
   const tabs = $('#tabs'), more = $('.tabs-more');
