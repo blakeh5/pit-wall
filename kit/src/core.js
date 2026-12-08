@@ -103,6 +103,15 @@ const Cache = {
     this.mem.set(k, v); const db = await this.open(); if (!db) return;
     try { db.transaction('c', 'readwrite').objectStore('c').put(v, k); } catch (e) { }
   },
+  /* write straight to IndexedDB without keeping a copy in memory (used by the bulk download) */
+  async setQuiet(k, v) {
+    const db = await this.open(); if (!db) return false;
+    return new Promise(res => { try { const tx = db.transaction('c', 'readwrite'); tx.objectStore('c').put(v, k); tx.oncomplete = () => res(true); tx.onerror = tx.onabort = () => res(false); } catch (e) { res(false); } });
+  },
+  async keys() {
+    const db = await this.open(); if (!db) return [];
+    return new Promise(res => { try { const q = db.transaction('c').objectStore('c').getAllKeys(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); } catch (e) { res([]); } });
+  },
   async clear() {
     this.mem.clear(); const db = await this.open(); if (!db) return;
     try { db.transaction('c', 'readwrite').objectStore('c').clear(); } catch (e) { }

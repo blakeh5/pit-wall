@@ -635,7 +635,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261208.0328';
+const BUILD='20261208.0348';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -740,6 +740,15 @@ const Cache = {
   async set(k, v) {
     this.mem.set(k, v); const db = await this.open(); if (!db) return;
     try { db.transaction('c', 'readwrite').objectStore('c').put(v, k); } catch (e) { }
+  },
+  /* write straight to IndexedDB without keeping a copy in memory (used by the bulk download) */
+  async setQuiet(k, v) {
+    const db = await this.open(); if (!db) return false;
+    return new Promise(res => { try { const tx = db.transaction('c', 'readwrite'); tx.objectStore('c').put(v, k); tx.oncomplete = () => res(true); tx.onerror = tx.onabort = () => res(false); } catch (e) { res(false); } });
+  },
+  async keys() {
+    const db = await this.open(); if (!db) return [];
+    return new Promise(res => { try { const q = db.transaction('c').objectStore('c').getAllKeys(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); } catch (e) { res([]); } });
   },
   async clear() {
     this.mem.clear(); const db = await this.open(); if (!db) return;
@@ -1160,6 +1169,9 @@ async function loadCurrent() {
    - anything in a season where a finished race has no results here yet */
 const LOCAL = {
   core: null, loading: null, laps: new Map(),
+  /* lap files never change once a race is done, so they are stored by race, not by data version */
+  LK: 'local:laps2:',
+  async fetchLap(k) { const res = await fetch('data/laps/' + k + '.json'); return res.ok ? res.json() : null; },
   async load() {
     if (this.core) return this.core;
     if (!this.loading) this.loading = (async () => {
@@ -1288,9 +1300,9 @@ const LOCAL = {
         const k = r[0] + '-' + r[1];
         let d = this.laps.get(k);
         if (!d) {
-          const hit = await Cache.get('local:laps:' + c.v + ':' + k);
+          const hit = await Cache.get(this.LK + k);
           d = hit && hit.d;
-          if (!d) { const res = await fetch('data/laps/' + k + '.json?v=' + c.v); if (!res.ok) return null; d = await res.json(); await Cache.set('local:laps:' + c.v + ':' + k, { t: Date.now(), d }); }
+          if (!d) { d = await this.fetchLap(k); if (!d) return null; await Cache.set(this.LK + k, { t: Date.now(), d }); }
           this.laps.set(k, d);
         }
         const dref = f.drivers;
@@ -1346,6 +1358,58 @@ const LOCAL = {
       }
     }
     return null;
+  }
+};
+
+/* ===== Download everything (Settings): fills the on-device store slowly, one race at a time =====
+   Lap charts and pit stops are the big files (about 24 MB in all). They load on demand anyway; this
+   fetches them ahead of time, a few seconds apart, and picks up where it left off on later visits. */
+const DL = {
+  st: store.get('dl', 'off'), /* off | on | paused | done */
+  total: 0, have: 0, todo: [], fails: 0, busy: false, msg: '', onchange: null, PACE: 3000,
+  save(v) { this.st = v; store.set('dl', v); this.emit(); },
+  emit() { try { this.onchange && this.onchange(); } catch (e) { } },
+  async plan() {
+    const c = await LOCAL.load(), keys = c.laps.map(i => c.R[i][0] + '-' + c.R[i][1]);
+    const have = new Set((await Cache.keys()).filter(k => typeof k === 'string' && k.startsWith(LOCAL.LK)).map(k => k.slice(LOCAL.LK.length)));
+    this.total = keys.length; this.todo = keys.filter(k => !have.has(k)).sort().reverse(); this.have = keys.length - this.todo.length;
+    return this;
+  },
+  async start() {
+    this.fails = 0; this.msg = ''; this.save('on');
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
+    /* the small files that every page leans on */
+    ['tracks.json?v=' + BUILD, 'tyre.json?v=' + BUILD, 'data/pits.json'].forEach(u => fetch(u).catch(() => { }));
+    await this.plan().catch(() => { this.msg = 'Could not read the data list.'; this.save('paused'); });
+    this.run();
+  },
+  pause(why) { this.msg = why || ''; this.save('paused'); },
+  async run() {
+    if (this.busy || this.st !== 'on') return; this.busy = true;
+    while (this.st === 'on') {
+      if (!this.todo.length) { await this.plan(); if (!this.todo.length) { this.busy = false; store.set('dl.at', Date.now()); this.save('done'); return; } }
+      if (navigator.onLine === false) { this.msg = 'Waiting for a connection…'; this.emit(); await new Promise(r => setTimeout(r, 15000)); continue; }
+      const k = this.todo[0];
+      try {
+        const d = await LOCAL.fetchLap(k);
+        if (d) { if (!(await Cache.setQuiet(LOCAL.LK + k, { t: Date.now(), d }))) throw new Error('storage'); }
+        this.todo.shift(); this.have++; this.fails = 0; this.msg = ''; this.emit();
+      } catch (e) {
+        this.fails++;
+        if (this.fails >= 6) { this.busy = false; this.pause(e.message === 'storage' ? 'This browser wouldn’t store the data. Check free space.' : 'The connection kept failing. Tap Continue to try again.'); return; }
+        await new Promise(r => setTimeout(r, Math.min(60000, 4000 * 2 ** this.fails))); continue;
+      }
+      await new Promise(r => setTimeout(r, this.PACE + Math.random() * 1500));
+    }
+    this.busy = false;
+  },
+  /* on later visits: carry on, or top up after new races, once the page has settled */
+  boot() {
+    if (this.st !== 'on' && this.st !== 'done') return;
+    setTimeout(async () => {
+      try { await this.plan(); } catch (e) { return; }
+      if (this.st === 'on' || this.todo.length) { this.st = 'on'; store.set('dl', 'on'); this.run(); }
+    }, 10000);
   }
 };
 
@@ -3041,13 +3105,24 @@ route(/^\/settings$/, async () => {
     '<div class="settings-row"><div><b>Appearance</b><div class="small muted">System follows your device</div></div>' + seg('th', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], Settings.theme) + '</div>' +
     '<div class="settings-row"><div><b>Text size</b></div>' + seg('sz', [['normal', 'Normal'], ['large', 'Large']], Settings.size) + '</div>' +
     '<div class="settings-row"><div><b>Vibration</b><div class="small muted">A light tick when you tap</div></div>' + seg('vb', [['on', 'On'], ['off', 'Off']], Settings.vib ? 'on' : 'off') + '</div>' +
+    '<div class="settings-row dlrow"><div><b>Download all data</b><div class="small muted">Stores every race’s lap chart and pit stops (about 24 MB) on this device, a few seconds apart, so race pages open straight away. Press it once. It keeps going while Pit Wall is open and carries on at your next visit.</div><div id="dlbar" class="progress" style="margin-top:8px"><i></i></div><div class="small muted" id="dlmsg" style="margin-top:4px"></div></div><button class="btn" id="dlgo">Download</button></div>' +
     '<div class="settings-row"><div><b>Saved race data</b><div class="small muted" id="cachen">' + n + ' items stored</div></div><button class="btn" id="clr">Clear</button></div></div>' +
     '<p class="small muted">Version ' + BUILD + '</p>';
 }, 'set');
 ROUTES[ROUTES.length - 1].fn.after = main => {
   onSeg(main, 'th', v => Settings.save('theme', v)); onSeg(main, 'sz', v => { Settings.save('size', v); drawCharts(); });
   onSeg(main, 'vb', v => { Settings.save('vib', v === 'on'); tick(); });
-  $('#clr').onclick = async () => { await Cache.clear(); $('#cachen').textContent = 'Cleared'; };
+  const dl = () => {
+    const btn = $('#dlgo'); if (!btn) { DL.onchange = null; return; }
+    const pct = DL.total ? Math.round(DL.have / DL.total * 100) : (DL.st === 'done' ? 100 : 0);
+    $('#dlbar i').style.width = pct + '%';
+    $('#dlmsg').textContent = DL.msg || (DL.st === 'off' ? '' : DL.st === 'done' ? 'All ' + DL.total + ' races are stored on this device.' : DL.have + ' of ' + (DL.total || '…') + ' races stored' + (DL.st === 'paused' ? ' (paused)' : ''));
+    btn.textContent = DL.st === 'on' ? 'Pause' : DL.st === 'paused' ? 'Continue' : DL.st === 'done' ? 'Check again' : 'Download';
+    btn.disabled = false;
+  };
+  DL.onchange = dl; DL.plan().then(dl).catch(dl); dl();
+  $('#dlgo').onclick = () => { tick(); if (DL.st === 'on') DL.pause(''); else DL.start(); };
+  $('#clr').onclick = async () => { DL.pause(''); DL.save('off'); await Cache.clear(); LOCAL.laps.clear(); LOCAL.core = null; LOCAL.loading = null; DL.have = 0; $('#cachen').textContent = 'Cleared'; dl(); };
 };
 
 /* ---------- LIGHTS OUT (hidden) ---------- */
@@ -3235,7 +3310,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
 Settings.apply();
 setupHeader(); setupTips(); setupVersion(); splash();
 addEventListener('hashchange', () => Router.go());
-loadCurrent().catch(() => {}).finally(() => Router.go());
+loadCurrent().catch(() => {}).finally(() => { Router.go(); DL.boot(); });
 </script>
 </body>
 </html>

@@ -255,13 +255,24 @@ route(/^\/settings$/, async () => {
     '<div class="settings-row"><div><b>Appearance</b><div class="small muted">System follows your device</div></div>' + seg('th', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], Settings.theme) + '</div>' +
     '<div class="settings-row"><div><b>Text size</b></div>' + seg('sz', [['normal', 'Normal'], ['large', 'Large']], Settings.size) + '</div>' +
     '<div class="settings-row"><div><b>Vibration</b><div class="small muted">A light tick when you tap</div></div>' + seg('vb', [['on', 'On'], ['off', 'Off']], Settings.vib ? 'on' : 'off') + '</div>' +
+    '<div class="settings-row dlrow"><div><b>Download all data</b><div class="small muted">Stores every race’s lap chart and pit stops (about 24 MB) on this device, a few seconds apart, so race pages open straight away. Press it once. It keeps going while Pit Wall is open and carries on at your next visit.</div><div id="dlbar" class="progress" style="margin-top:8px"><i></i></div><div class="small muted" id="dlmsg" style="margin-top:4px"></div></div><button class="btn" id="dlgo">Download</button></div>' +
     '<div class="settings-row"><div><b>Saved race data</b><div class="small muted" id="cachen">' + n + ' items stored</div></div><button class="btn" id="clr">Clear</button></div></div>' +
     '<p class="small muted">Version ' + BUILD + '</p>';
 }, 'set');
 ROUTES[ROUTES.length - 1].fn.after = main => {
   onSeg(main, 'th', v => Settings.save('theme', v)); onSeg(main, 'sz', v => { Settings.save('size', v); drawCharts(); });
   onSeg(main, 'vb', v => { Settings.save('vib', v === 'on'); tick(); });
-  $('#clr').onclick = async () => { await Cache.clear(); $('#cachen').textContent = 'Cleared'; };
+  const dl = () => {
+    const btn = $('#dlgo'); if (!btn) { DL.onchange = null; return; }
+    const pct = DL.total ? Math.round(DL.have / DL.total * 100) : (DL.st === 'done' ? 100 : 0);
+    $('#dlbar i').style.width = pct + '%';
+    $('#dlmsg').textContent = DL.msg || (DL.st === 'off' ? '' : DL.st === 'done' ? 'All ' + DL.total + ' races are stored on this device.' : DL.have + ' of ' + (DL.total || '…') + ' races stored' + (DL.st === 'paused' ? ' (paused)' : ''));
+    btn.textContent = DL.st === 'on' ? 'Pause' : DL.st === 'paused' ? 'Continue' : DL.st === 'done' ? 'Check again' : 'Download';
+    btn.disabled = false;
+  };
+  DL.onchange = dl; DL.plan().then(dl).catch(dl); dl();
+  $('#dlgo').onclick = () => { tick(); if (DL.st === 'on') DL.pause(''); else DL.start(); };
+  $('#clr').onclick = async () => { DL.pause(''); DL.save('off'); await Cache.clear(); LOCAL.laps.clear(); LOCAL.core = null; LOCAL.loading = null; DL.have = 0; $('#cachen').textContent = 'Cleared'; dl(); };
 };
 
 /* ---------- LIGHTS OUT (hidden) ---------- */

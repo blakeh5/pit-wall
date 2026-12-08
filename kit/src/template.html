@@ -37,7 +37,7 @@ __JS__
 Settings.apply();
 setupHeader(); setupTips(); setupVersion(); splash();
 addEventListener('hashchange', () => Router.go());
-loadCurrent().catch(() => {}).finally(() => Router.go());
+loadCurrent().catch(() => {}).finally(() => { Router.go(); DL.boot(); });
 </script>
 </body>
 </html>

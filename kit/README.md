@@ -63,3 +63,6 @@ To rebuild: clone (blob-less) TracingInsights/2019, 2020, 2021, 2025, 2026 as ti
 - `pages-d.js`: Trends page. Per rules era (`ERAS`), compares each team/driver's qualifying and race positions with their own era average, then correlates with the tyre-guide track scores. Add a new era by appending to `ERAS` and keep eras apart.
 - `world.js`: Natural Earth 110m land outline (half-degree, delta-encoded) for the circuit map.
 - `DRAW.qgap` (charts.js): qualifying gap map on race pages, with a Bars toggle.
+
+## Download all data (Settings)
+`offline.js` (`DL`) stores every `data/laps/<year>-<round>.json` in IndexedDB one at a time (about 3s apart), resumes on later visits and tops up after new races. Lap cache keys are `local:laps2:<year>-<round>` (not tied to the data version, since finished races don't change); bump `LOCAL.LK` if lap file contents ever change.

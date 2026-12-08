@@ -7,6 +7,9 @@
    - anything in a season where a finished race has no results here yet */
 const LOCAL = {
   core: null, loading: null, laps: new Map(),
+  /* lap files never change once a race is done, so they are stored by race, not by data version */
+  LK: 'local:laps2:',
+  async fetchLap(k) { const res = await fetch('data/laps/' + k + '.json'); return res.ok ? res.json() : null; },
   async load() {
     if (this.core) return this.core;
     if (!this.loading) this.loading = (async () => {
@@ -135,9 +138,9 @@ const LOCAL = {
         const k = r[0] + '-' + r[1];
         let d = this.laps.get(k);
         if (!d) {
-          const hit = await Cache.get('local:laps:' + c.v + ':' + k);
+          const hit = await Cache.get(this.LK + k);
           d = hit && hit.d;
-          if (!d) { const res = await fetch('data/laps/' + k + '.json?v=' + c.v); if (!res.ok) return null; d = await res.json(); await Cache.set('local:laps:' + c.v + ':' + k, { t: Date.now(), d }); }
+          if (!d) { d = await this.fetchLap(k); if (!d) return null; await Cache.set(this.LK + k, { t: Date.now(), d }); }
           this.laps.set(k, d);
         }
         const dref = f.drivers;
