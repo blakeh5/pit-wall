@@ -470,7 +470,7 @@ function footer() {
 function setupHeader() {
   $('#banner .biglogo').innerHTML = logoSVG(); $('#barlogo').innerHTML = logoSVG();
   /* icons for the desktop sidebar (hidden in the mobile tab bar) */
-  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', more: 'book', set: 'cog' };
+  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', trends: 'chart', more: 'book', set: 'cog' };
   $$('#tabs a').forEach(a => { if (TI[a.dataset.tab]) a.insertAdjacentHTML('afterbegin', icon(TI[a.dataset.tab], 'ti', 18)); });
   const io = new IntersectionObserver(([e]) => document.body.classList.toggle('condensed', !e.isIntersecting), { threshold: 0 });
   io.observe($('#banner'));

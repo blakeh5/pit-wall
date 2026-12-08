@@ -121,18 +121,22 @@ const DRAW = {
     let o = svgOpen(W, H);
     if (s.geo) {
       o += '<rect x="' + L + '" y="' + T + '" width="' + (R - L) + '" height="' + (B - T) + '" rx="10" fill="var(--card2)"/>';
+      o += '<clipPath id="wclip"><rect x="' + L + '" y="' + T + '" width="' + (R - L) + '" height="' + (B - T) + '" rx="10"/></clipPath><path d="' + worldPath(X, Y) + '" clip-path="url(#wclip)" class="land"/>';
       for (let lon = -150; lon <= 180; lon += 30) o += '<line class="gl" x1="' + X(lon) + '" x2="' + X(lon) + '" y1="' + T + '" y2="' + B + '"/>';
       for (let lat = -60; lat <= 75; lat += 15) o += '<line class="' + (lat === 0 ? 'ax' : 'gl') + '" x1="' + L + '" x2="' + R + '" y1="' + Y(lat) + '" y2="' + Y(lat) + '"/>';
       (s.areas || []).forEach(a => o += txt(X(a[0]), Y(a[1]), a[2], { a: 'middle', extra: ' opacity=".55" style="font-size:' + (mobile() ? 11 : 12) + 'px;letter-spacing:.12em"' }));
     } else {
       niceTicks(s.yDom[0], s.yDom[1], 4).forEach(v => o += '<line class="gl" x1="' + L + '" x2="' + R + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>' + txt(L - 5, Y(v) + 4, v, { a: 'end' }));
     }
+    if (!s.geo && s.xTicks) s.xTicks.forEach(v => o += txt(X(v), H - 6, v, { a: 'middle' }));
+    if (!s.geo && s.zero) o += '<line class="ax" x1="' + L + '" x2="' + R + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+    if (s.line) o += '<line x1="' + X(s.line[0][0]) + '" y1="' + Y(s.line[0][1]) + '" x2="' + X(s.line[1][0]) + '" y2="' + Y(s.line[1][1]) + '" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>';
     s.pts.slice().sort((a, b) => (a.bold ? 1 : 0) - (b.bold ? 1 : 0)).forEach(p => o += '<circle class="hov" cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + (p.r || 5) + '" fill="' + (p.color || 'var(--red)') + '" stroke="var(--card)" stroke-width="1.5"' + (p.op ? ' opacity="' + p.op + '"' : '') + tipA(p.tip) + hrefA(p.href) + '/>');
     return o + '</svg>';
   },
   heat(s, W) {
     const rows = s.rows; if (!rows.length) return '<div class="empty">No data for this chart</div>';
-    const LW = s.labelW || (mobile() ? 50 : 120), n = s.cols.length, cw = Math.max(mobile() ? 20 : 22, Math.min(36, (W - LW) / n)), rh = mobile() ? 22 : 20;
+    const LW = s.labelW || (mobile() ? 50 : 120), n = s.cols.length, cw = s.cw || Math.max(mobile() ? 20 : 22, Math.min(36, (W - LW) / n)), rh = mobile() ? 22 : 20;
     const Wd = LW + n * cw + 4, H = rows.length * rh + 22;
     let o = '<div style="overflow-x:auto">' + svgOpen(Wd, H).replace('class="chart"', 'class="chart heat"');
     s.cols.forEach((c, j) => o += txt(LW + j * cw + cw / 2, 13, c, { a: 'middle', extra: ' style="font-size:10px"' }));
@@ -192,6 +196,32 @@ function spdCol(v) {
 const GEAR_COLS = ['#f6e34b', '#c7dc3c', '#84cc52', '#38b37a', '#1f98a0', '#2b78a8', '#3e53a0', '#5a2d82'];
 const gearCol = g => GEAR_COLS[Math.max(0, Math.min(7, Math.round(g) - 1))];
 const darkFill = c => { const m = c.match(/\d+/g); if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) < 130; } return m ? (m[0] * .3 + m[1] * .59 + m[2] * .11) < 130 : false; };
+/* qualifying gap map: cars laid out along a straight, spaced by gap to pole */
+DRAW.qgap = function (s, W) {
+  const items = s.items, n = items.length; if (!n) return '<div class="empty">No qualifying times</div>';
+  const mob = mobile(), top = 26, rowMin = mob ? 20 : 21, H0 = Math.max(320, n * 22), max = Math.max(...items.map(i => i.gap), .001);
+  const Y = g => top + g / max * H0, cx = W / 2, lane = mob ? 40 : 56, pw = mob ? 92 : 112, ph = 18;
+  const side = [[], []]; items.forEach((it, i) => side[i % 2].push({ it, y: Y(it.gap), i }));
+  let lastY = top + H0;
+  side.forEach(a => { let last = -1e9; a.forEach(o => { o.ly = Math.max(o.y, last + rowMin); last = o.ly; lastY = Math.max(lastY, o.ly); }); });
+  const H = lastY + 28;
+  let o = svgOpen(W, H).replace('class="chart"', 'class="chart qgap"');
+  o += '<rect x="' + (cx - lane / 2) + '" y="' + (top - 12) + '" width="' + lane + '" height="' + (H - top - 6) + '" rx="8" fill="var(--card2)" stroke="var(--line)"/>';
+  niceTicks(0, max, 6).filter(v => v > 0 && v <= max).forEach(v => o += '<line class="gl" x1="4" x2="' + (W - 4) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>' + txt(4, Y(v) - 3, '+' + v.toFixed(1) + 's', { extra: ' style="font-size:10px" opacity=".6"' }));
+  o += txt(cx, top - 16, 'POLE', { a: 'middle', fill: 'var(--red)', extra: ' style="font-size:10px;font-weight:800;letter-spacing:.1em"' });
+  side.forEach((a, si) => a.forEach(({ it, y, ly, i }) => {
+    const left = si === 0, slot = cx + (left ? -1 : 1) * lane / 4, edge = cx + (left ? -1 : 1) * lane / 2, px = left ? cx - lane / 2 - 12 - pw : cx + lane / 2 + 12;
+    const nearX = left ? px + pw : px;
+    o += '<g' + tipA(it.tip) + hrefA(it.href) + '><line x1="' + slot + '" y1="' + y.toFixed(1) + '" x2="' + edge + '" y2="' + y.toFixed(1) + '" stroke="' + it.color + '" stroke-width="1.5" opacity=".7"/>' +
+      '<polyline points="' + edge + ',' + y.toFixed(1) + ' ' + (nearX + (left ? 10 : -10)) + ',' + ly.toFixed(1) + ' ' + nearX + ',' + ly.toFixed(1) + '" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".6"/>' +
+      '<rect x="' + (slot - 5) + '" y="' + (y - 10).toFixed(1) + '" width="10" height="20" rx="3" fill="' + it.color + '" stroke="var(--card)" stroke-width="1.5"/>' +
+      '<rect x="' + px + '" y="' + (ly - ph / 2).toFixed(1) + '" width="' + pw + '" height="' + ph + '" rx="5" fill="' + (i ? 'var(--card)' : 'var(--red)') + '" stroke="var(--line)"/>' +
+      '<rect x="' + (left ? px + pw - 4 : px) + '" y="' + (ly - ph / 2).toFixed(1) + '" width="4" height="' + ph + '" rx="2" fill="' + it.color + '"/>' +
+      txt(left ? px + 8 : px + 10, ly + 4, it.code, { fill: i ? 'var(--text)' : '#fff', extra: ' style="font-size:11px;font-weight:800;letter-spacing:.04em"' }) +
+      txt(left ? px + pw - 9 : px + pw - 7, ly + 4, it.text, { a: 'end', fill: i ? 'var(--muted)' : '#fff', extra: ' style="font-size:11px;font-variant-numeric:tabular-nums"' }) + '</g>';
+  }));
+  return o + '</svg>';
+};
 DRAW.trackmap = function (s, W) {
   const t = s.track, m = mobile(), pad = m ? 26 : 56, Hmax = s.hmax || (m ? 460 : 560);
   const k = Math.min((W - 2 * pad) / t.w, (Hmax - 2 * pad) / t.h);

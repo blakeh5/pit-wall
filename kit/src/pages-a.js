@@ -181,6 +181,7 @@ function lineupOf(rcs) {
   });
   return { teams, drv };
 }
+let QV = null;
 async function lineupSection(y, rcs) {
   if (!rcs.length) return '';
   const prevR = await seasonResults(y - 1).catch(() => []); if (!prevR.length) return '';
@@ -189,26 +190,26 @@ async function lineupSection(y, rcs) {
   const newIds = [...B.drv.keys()].filter(id => !A.drv.has(id));
   const hist = await Promise.all(newIds.map(id => J('drivers/' + id + '/seasons.json').then(t => (t.Seasons || []).map(s => +s.season).filter(v => v < y)).catch(() => [])));
   const before = new Map(newIds.map((id, i) => [id, hist[i]]));
-  let same = 0, moved = 0, rookies = 0, back = 0;
+  let same = 0, moved = 0, rookies = 0, back = 0; const kOf = new Map();
   const tag = e => {
     const id = e.D.driverId, a = A.drv.get(id);
-    if (a && a.C.constructorId === e.C.constructorId) { same++; return ''; }
-    if (a) { moved++; return '<em class="lu-t mv">from ' + esc(a.C.name) + '</em>'; }
+    if (a && a.C.constructorId === e.C.constructorId) { same++; kOf.set(id, 'same'); return ''; }
+    if (a) { moved++; kOf.set(id, 'moved'); return '<em class="lu-t mv">from ' + esc(a.C.name) + '</em>'; }
     const b = before.get(id) || [];
-    if (!b.length) { rookies++; return '<em class="lu-t rk">rookie</em>'; }
-    back++; const last = Math.max(...b); return '<em class="lu-t bk">' + (last === y - 1 ? 'full-time after standing in' : 'back, last raced ' + last) + '</em>';
+    if (!b.length) { rookies++; kOf.set(id, 'rookie'); return '<em class="lu-t rk">rookie</em>'; }
+    back++; kOf.set(id, 'back'); const last = Math.max(...b); return '<em class="lu-t bk">' + (last === y - 1 ? 'full-time after standing in' : 'back, last raced ' + last) + '</em>';
   };
-  const chip = (e, t) => '<a class="lu-d" href="#/driver/' + e.D.driverId + '">' + esc(dname(e.D)) + (t || '') + '</a>';
+  const chip = (e, t, k) => '<a class="lu-d" data-k="' + k + '" href="#/driver/' + e.D.driverId + '">' + esc(dname(e.D)) + (t || '') + '</a>';
   const left = [...A.drv.values()].filter(e => !B.drv.has(e.D.driverId));
   const ids = uniq([...B.teams.keys(), ...A.teams.keys()]);
   const rows = ids.map(cid => {
     const a = A.teams.get(cid), b = B.teams.get(cid), C = (b || a).C;
     return '<div class="lu-r" style="--tc:' + tcYear(cid, y) + '"><div class="lu-team">' + clink(C) + '</div>' +
-      '<div class="lu-c">' + (a ? a.D.map(e => chip(e, B.drv.get(e.D.driverId)?.C.constructorId === cid ? '' : '<em class="lu-t out">' + (B.drv.has(e.D.driverId) ? 'to ' + esc(B.drv.get(e.D.driverId).C.name) : 'left') + '</em>')).join('') : '<span class="muted small">New team</span>') + '</div>' +
-      '<div class="lu-c">' + (b ? b.D.map(e => chip(e, tag(e))).join('') : '<span class="muted small">Gone</span>') + '</div></div>';
+      '<div class="lu-c">' + (a ? a.D.map(e => chip(e, B.drv.get(e.D.driverId)?.C.constructorId === cid ? '' : '<em class="lu-t out">' + (B.drv.has(e.D.driverId) ? 'to ' + esc(B.drv.get(e.D.driverId).C.name) : 'left') + '</em>', B.drv.has(e.D.driverId) ? (B.drv.get(e.D.driverId).C.constructorId === cid ? 'same' : 'moved') : 'left')).join('') : '<span class="muted small">New team</span>') + '</div>' +
+      '<div class="lu-c">' + (b ? b.D.map(e => { const t = tag(e); return chip(e, t, kOf.get(e.D.driverId)); }).join('') : '<span class="muted small">Gone</span>') + '</div></div>';
   }).join('');
   const out = left.filter(e => true).length;
-  return sec('lineup', 'Line-up changes', 'swap', '<div class="grid g4" style="margin-bottom:12px">' + tile('Same team', same) + tile('Changed team', moved) + tile('Rookies', rookies, back ? back + ' more new to a full-time seat' : '') + tile('Left', out, 'raced in ' + (y - 1) + ', not in ' + y) + '</div>' +
+  return sec('lineup', 'Line-up changes', 'swap', '<div class="grid g4 lu-tiles" style="margin-bottom:12px">' + [['same', tile('Same team', same)], ['moved', tile('Changed team', moved)], ['rookie back', tile('Rookies', rookies, back ? back + ' more new to a full-time seat' : '')], ['left', tile('Left', out, 'raced in ' + (y - 1) + ', not in ' + y)]].map(x => '<div class="lu-tl" tabindex="0" role="button" data-f="' + x[0] + '" title="Show these drivers in the table">' + x[1] + '</div>').join('') + '</div>' +
     '<div class="card lu"><div class="lu-r lu-h"><div>Team</div><div>' + (y - 1) + '</div><div>' + y + '</div></div>' + rows +
     '<p class="explain">Regular drivers only: anyone who started at least a third of the races for that team. Stand-ins are left out.</p></div>');
 }
@@ -217,6 +218,20 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!SEAS) return;
   if ($('#drivers') && $('#teams')) { $('#drivers').classList.add('half'); $('#teams').classList.add('half'); }
   setChips([['calc', 'Title maths'], ['title', 'Title fight'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid'], ['lineup', 'Line-ups']].filter(([id]) => document.getElementById(id)));
+  const lu = $('#lineup .lu'); if (lu) {
+    let pin = null;
+    const show = f => { lu.classList.toggle('hl', !!f); lu.querySelectorAll('a.lu-d').forEach(a => a.classList.toggle('on', !!f && f.split(' ').includes(a.dataset.k))); document.querySelectorAll('.lu-tl').forEach(t => t.classList.toggle('sel', !!f && t.dataset.f === f)); };
+    document.querySelectorAll('.lu-tl').forEach(t => {
+      const f = t.dataset.f;
+      t.addEventListener('mouseenter', () => { if (!pin) show(f); });
+      t.addEventListener('mouseleave', () => { if (!pin) show(null); });
+      t.addEventListener('focus', () => { if (!pin) show(f); });
+      t.addEventListener('blur', () => { if (!pin) show(null); });
+      const go = () => { tick(); pin = pin === f ? null : f; show(pin); if (pin) { const r = lu.getBoundingClientRect(); if (r.top > innerHeight * .7 || r.bottom < 80) lu.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+      t.addEventListener('click', go);
+      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
   onSeg(main, 'sp', v => { $('#spc').innerHTML = progressChart(SEAS.prog, SEAS.rcs.length, v, SEAS.rcs, 10); drawCharts($('#spc')); });
 };
 function calendar(sched, rcs) {
@@ -290,8 +305,11 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
       const best = x => Math.min(...[x.Q1, x.Q2, x.Q3].map(lapSecs).filter(v => v));
       const pole = best(Q[0]);
       const qs = Q.map(x => ({ x, b: best(x) })).filter(o => isFinite(o.b));
-      qh = '<div class="card">' + chart('hbar', { items: qs.map((o, i) => ({ label: dlast(o.x.Driver), value: i ? Math.max(0.001, o.b - pole) : 0.001, bold: !i, color: i ? tc(o.x.Constructor) : 'var(--red)', tip: dname(o.x.Driver) + ': qualified ' + ordinal(o.x.position) + ', best ' + fmtLap(o.b) })), fmt: (v, it) => it.bold ? fmtLap(pole) : '+' + v.toFixed(3) }) +
-        '<p class="explain">Gap from each driver’s best lap in any session to the ' + abbr('Pole time', 'pole time') + '.</p>' + table([
+      const gapItems = qs.map((o, i) => ({ code: dshort(o.x.Driver), color: tc(o.x.Constructor), gap: i ? Math.max(0.001, o.b - pole) : 0, text: i ? '+' + (o.b - pole).toFixed(3) : fmtLap(pole), href: '#/driver/' + o.x.Driver.driverId, tip: dname(o.x.Driver) + ' (' + o.x.Constructor.name + '): qualified ' + ordinal(o.x.position) + ', best ' + fmtLap(o.b) + (i ? ', ' + (o.b - pole).toFixed(3) + ' off pole' : '') }));
+      const barSpec = { items: qs.map((o, i) => ({ label: dlast(o.x.Driver), value: i ? Math.max(0.001, o.b - pole) : 0.001, bold: !i, color: i ? tc(o.x.Constructor) : 'var(--red)', tip: dname(o.x.Driver) + ': qualified ' + ordinal(o.x.position) + ', best ' + fmtLap(o.b) })), fmt: (v, it) => it.bold ? fmtLap(pole) : '+' + v.toFixed(3) };
+      QV = { gapItems, barSpec };
+      qh = '<div class="card"><div class="row" style="justify-content:flex-end;margin-bottom:6px">' + seg('qv', [['map', 'Gap map'], ['bars', 'Bars']], 'map') + '</div><div id="qvc">' + chart('qgap', { items: gapItems }, 'Qualifying gaps to pole for the whole grid')  + '</div>' +
+        '<p class="explain">Gap from each driver’s best lap in any session to the ' + abbr('Pole time', 'pole time') + '. Cars sit where they would on a straight, so the further down, the further off pole.</p>' + table([
           { k: 'pos', label: abbr('Pos'), n: 1, val: r => +r.position, fmt: r => r.position },
           { k: 'nm', label: 'Driver', cls: 'nm', val: r => r.Driver.familyName, fmt: r => sw(tc(r.Constructor)) + dlink(r.Driver) },
           { k: 'q1', label: abbr('Q1'), n: 1, val: r => lapSecs(r.Q1), fmt: r => esc(r.Q1 || '') },
@@ -327,6 +345,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
   if (y >= 2011) loadPits(y, rd, race, tok);
   const lb = $('#lblgo'); if (lb) lb.onclick = () => loadLaps(y, rd, race, tok);
   const tb = $('#tyrego'); if (tb) tb.onclick = () => loadTyres(race, tok);
+  if (QV && $('#qvc')) onSeg(main, 'qv', v => { $('#qvc').innerHTML = v === 'map' ? chart('qgap', { items: QV.gapItems }, 'Qualifying gaps to pole for the whole grid') : chart('hbar', QV.barSpec, 'Gap to pole'); drawCharts($('#qvc')); });
 };
 async function loadPits(y, rd, race, tok) {
   const box = $('#pitbox'); if (!box) return;

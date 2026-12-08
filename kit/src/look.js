@@ -71,7 +71,7 @@ function xhero(o) {
 function tower(rows, o = {}) {
   const max = Math.max(...rows.map(r => r.v || 0), 1);
   return '<div class="tower' + (o.cls ? ' ' + o.cls : '') + '">' + (o.title ? '<div class="twh"><span>' + o.title + '</span>' + (o.right ? '<em>' + o.right + '</em>' : '') + '</div>' : '') +
-    rows.map((r, i) => '<a class="twr' + (i < 3 ? ' top' : '') + (r.hide ? ' more' : '') + '" href="' + r.href + '" style="--tc:' + r.col + ';--p:' + Math.round((r.v || 0) / max * 100) + '%"><span class="tp">' + r.pos + '</span><i></i><b>' + esc(r.code) + '</b><span class="tn">' + esc(r.name) + '</span><span class="tb">' + (r.badge || '') + '</span><span class="tv">' + r.val + '</span>' + (o.gap === false ? '' : '<span class="tg">' + (r.gap || '') + '</span>') + '</a>').join('') +
+    rows.map((r, i) => '<a class="twr' + (i < 3 ? ' top' : '') + (r.hide ? ' more' : '') + '" href="' + r.href + '" style="--tc:' + r.col + ';--p:' + Math.round((r.v || 0) / max * 100) + '%"><span class="tp">' + r.pos + '</span><span class="tb">' + (r.badge || '') + '</span><i></i><b>' + esc(r.code) + '</b><span class="tn">' + esc(r.name) + '</span><span class="tv">' + r.val + '</span>' + (o.gap === false ? '' : '<span class="tg">' + (r.gap || '') + '</span>') + '</a>').join('') +
     (rows.some(r => r.hide) ? '<button class="twmore" onclick="this.parentNode.classList.add(\'all\');tick()">Show all ' + rows.length + '</button>' : '') + '</div>';
 }
 

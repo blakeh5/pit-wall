@@ -58,3 +58,8 @@ To rebuild: clone (blob-less) TracingInsights/2019, 2020, 2021, 2025, 2026 as ti
 - `kit/data/pirelli.json` holds Pirelli's compound choices and the asphalt levels read from Pirelli's race-preview text. Update it each season.
 - `public/data/pits.json` (built by build_hist.py): per circuit, median pit-stop loss under green and under neutralised laps, plus the share of recent races with a safety car, VSC or red flag (detected from lap times: field median ≥ 20% slower than normal).
 - Tyre load per corner of the car (`tyres` in tyre.json): braking 40/40/10/10 front/rear, slow-corner traction on the rears, cornering 80% on the outside pair (acc_y > 0 is a left-hander), front/rear 55/45.
+
+## Trends and gap map
+- `pages-d.js`: Trends page. Per rules era (`ERAS`), compares each team/driver's qualifying and race positions with their own era average, then correlates with the tyre-guide track scores. Add a new era by appending to `ERAS` and keep eras apart.
+- `world.js`: Natural Earth 110m land outline (half-degree, delta-encoded) for the circuit map.
+- `DRAW.qgap` (charts.js): qualifying gap map on race pages, with a Bars toggle.

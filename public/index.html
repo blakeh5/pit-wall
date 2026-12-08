@@ -162,6 +162,7 @@ input[type=search]{width:100%}
 .chart text{fill:var(--muted);font-size:11px;font-family:var(--font)}
 .chart .ax{stroke:var(--line);stroke-width:1}
 .chart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.chart .land{fill:var(--line);opacity:.55;stroke:none}
 .chart .lbl-strong{fill:var(--text);font-weight:700}
 .chart [data-tip],.chart [data-href]{cursor:pointer}
 .chart .hov:hover{opacity:.8}
@@ -340,7 +341,7 @@ svg.tart path.tdraw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s v
 .tower{background:#121419;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.22);margin:0 0 12px;border:1px solid #23262E}
 .tower .twh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 50%,#121419));font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;color:var(--acc-ink)}
 .tower .twh em{font-style:normal;font-weight:700;opacity:.85;letter-spacing:.02em;text-transform:none}
-a.twr{display:grid;grid-template-columns:30px 4px 44px minmax(0,1fr) auto auto auto;align-items:center;gap:0 8px;padding:0 12px 0 0;height:36px;text-decoration:none;color:#fff;position:relative;border-top:1px solid rgba(255,255,255,.06);font-size:.86rem}
+a.twr{display:grid;grid-template-columns:30px 40px 4px 44px minmax(0,1fr) auto auto;align-items:center;gap:0 8px;padding:0 12px 0 0;height:36px;text-decoration:none;color:#fff;position:relative;border-top:1px solid rgba(255,255,255,.06);font-size:.86rem}
 a.twr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tc) 22%,transparent));transition:width 1s var(--ease)}
 a.twr>*{position:relative}
 a.twr:hover{background:rgba(255,255,255,.05)}
@@ -351,7 +352,7 @@ a.twr b{font-weight:900;letter-spacing:.08em;font-size:.9rem}
 a.twr .tn{opacity:.62;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 a.twr .tv{font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
 a.twr .tg{font-size:.74rem;opacity:.6;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
-a.twr .tb{display:flex;justify-content:flex-end;min-width:0}a.twr .tb:empty{display:block}
+a.twr .tb{display:flex;justify-content:center;min-width:0}a.twr .tb:empty{display:block}
 a.twr .badge{margin:0;white-space:nowrap}
 .tower .twr.more{display:none}.tower.all .twr.more{display:grid}
 .twmore{display:block;width:100%;border:0;background:rgba(255,255,255,.06);color:#fff;padding:10px;font-weight:800;cursor:pointer;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
@@ -611,6 +612,13 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
   #main>.wrap>*{grid-column:1/-1;min-width:0}
   #main>.wrap>section.half{grid-column:auto}
 }
+
+.lu-tl{cursor:pointer;border-radius:var(--radius);outline:none;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.lu-tl:hover,.lu-tl:focus-visible,.lu-tl.sel{box-shadow:0 0 0 2px var(--acc)}
+.lu.hl a.lu-d{opacity:.3;transition:opacity .15s}
+.lu.hl a.lu-d.on{opacity:1;font-weight:700;background:color-mix(in srgb,var(--acc) 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent);border-radius:6px}
+.lu-tl>.tile{height:100%}
+.t td.wrapc{white-space:normal;min-width:150px}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem('pw.theme')||'"system"');var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.size=JSON.parse(localStorage.getItem('pw.size')||'"normal"')}catch(e){}</script>
 </head>
@@ -619,7 +627,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <nav id="bar" aria-label="Main"><div class="wrap">
   <a id="barlogo" href="#/" aria-label="Pit Wall home"></a>
   <div class="tabs-wrap"><div id="tabs">
-    <a href="#/" data-tab="home">Home</a><a href="#/season" data-tab="season">Season</a><a href="#/drivers" data-tab="drivers">Drivers</a><a href="#/teams" data-tab="teams">Teams</a><a href="#/tracks" data-tab="tracks">Tracks</a><a href="#/records" data-tab="records">Records</a><a href="#/guide" data-tab="more">Guide</a><a href="#/settings" data-tab="set">Settings</a>
+    <a href="#/" data-tab="home">Home</a><a href="#/season" data-tab="season">Season</a><a href="#/drivers" data-tab="drivers">Drivers</a><a href="#/teams" data-tab="teams">Teams</a><a href="#/tracks" data-tab="tracks">Tracks</a><a href="#/records" data-tab="records">Records</a><a href="#/trends" data-tab="trends">Trends</a><a href="#/guide" data-tab="more">Guide</a><a href="#/settings" data-tab="set">Settings</a>
   </div><div class="tabs-more" aria-hidden="true">›</div></div>
   <div id="sidesecs" aria-label="On this page"></div>
 </div></nav>
@@ -627,7 +635,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261208.0238';
+const BUILD='20261208.0328';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -1100,7 +1108,7 @@ function footer() {
 function setupHeader() {
   $('#banner .biglogo').innerHTML = logoSVG(); $('#barlogo').innerHTML = logoSVG();
   /* icons for the desktop sidebar (hidden in the mobile tab bar) */
-  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', more: 'book', set: 'cog' };
+  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', trends: 'chart', more: 'book', set: 'cog' };
   $$('#tabs a').forEach(a => { if (TI[a.dataset.tab]) a.insertAdjacentHTML('afterbegin', icon(TI[a.dataset.tab], 'ti', 18)); });
   const io = new IntersectionObserver(([e]) => document.body.classList.toggle('condensed', !e.isIntersecting), { threshold: 0 });
   io.observe($('#banner'));
@@ -1341,6 +1349,11 @@ const LOCAL = {
   }
 };
 
+/* world land outline: Natural Earth 110m, half-degree delta-encoded */
+const WORLD='-136,-108 3,-1 3,0 -1,-1 -2,0 -1,0 -1,-1 -1,0 -2,0 -2,1 -2,0 -3,1 -2,1 -2,2 1,0 3,-1 3,-1 1,1 0,1 2,1 2,0 1,-1 0,-2;-117,-102 1,-1 0,-1 -3,0 -1,0 -1,-1 -1,1 2,2 2,-1 1,1;141,-99 -4,-1 0,2 1,0 0,1 1,-1 2,0 0,-1;291,-82 2,0 1,0 1,0 2,0 0,-2 -1,-1 0,-1 -1,0 -1,-1 -1,0 -1,0 -1,2 0,1 -2,2 0,1 2,-1;346,-82 0,-1 2,1 0,-1 0,-1 -2,-2 -1,-1 1,-1 -1,0 -2,0 -1,-2 -1,-2 -1,-1 -1,0 -2,0 -1,0 -3,1 1,2 3,2 1,0 1,1 2,1 1,1 1,1 1,1 0,1 2,1 0,-1;349,-72 2,-2 0,1 1,-1 0,-1 2,-1 1,0 1,1 1,0 0,-2 -1,-1 -2,0 0,-1 0,-1 -1,-1 -1,-2 -2,0 -1,0 1,2 0,1 -2,1 0,1 1,0 0,2 0,1 0,2 -1,1 -2,2 -1,1 1,0 1,-1 2,-1 0,-1;334,-44 -1,-1 -1,1 -1,1 -1,1 -2,1 0,1 1,0 1,-1 1,-1 1,0 1,-1 1,-1;357,-35 0,-1 -1,-1 -1,1 0,1 1,0 1,0;359,-34 -2,0 0,1 1,0 1,0 1,1 0,-1 -1,-1;336,-33 -1,0 -1,1 2,-1;334,-30 1,-1 -1,0 -1,0 0,2 1,-1;100,-27 0,-3 1,0 0,-1 -1,-1 0,1 -1,0 1,-2 0,-1 -1,0 0,-2 -1,-2 -1,-3 -1,-4 -1,-3 -1,-2 -1,0 -2,-1 -1,0 -2,1 0,1 -1,2 0,1 0,2 0,1 1,1 1,2 0,1 -1,1 0,1 0,2 1,1 0,2 1,0 1,0 1,0 1,0 1,2 1,1 1,1 0,1 1,-1 1,2 0,1 0,1 1,-1 1,-1 0,-1;287,-28 1,-1 1,1 1,-1 1,-1 0,-1 0,-2 0,-1 1,0 0,-2 0,-1 1,-1 2,-1 1,-1 2,-1 -1,0 2,-2 0,-2 1,1 1,-1 1,-2 1,-1 1,-1 2,-2 0,-1 0,-1 0,-2 1,-1 0,-2 0,-1 -1,-2 0,-1 0,-1 -1,-2 -2,-1 0,-2 -1,-1 -1,-1 0,-1 -1,-2 0,-1 0,-1 -1,-1 -2,0 -2,0 -1,-1 -1,-1 -2,1 -1,0 0,1 -1,0 -2,-2 -2,1 -1,0 -1,0 -2,1 -1,1 0,2 -1,1 -1,1 -2,0 1,1 -1,1 -1,-1 -1,-1 1,2 0,1 1,1 0,1 -2,-2 -1,0 -1,-2 -2,1 0,1 -1,2 -1,0 1,1 -3,1 -1,0 -2,1 -4,0 -3,-1 -2,-1 -2,1 -2,-1 -2,-1 0,-1 -1,-1 -1,0 -2,0 -1,0 -2,0 -1,0 -1,-1 -1,0 -1,0 -1,-1 -1,0 -2,0 -2,1 -1,1 0,1 1,0 0,1 1,2 -1,1 -1,2 0,1 0,1 -1,1 0,1 -1,1 0,1 -1,2 0,1 1,-1 -1,2 1,-1 0,-1 0,1 -1,2 0,1 0,1 0,1 1,1 -1,1 1,1 0,-1 1,1 2,1 1,1 1,1 1,0 1,0 1,0 2,0 0,1 1,0 1,0 2,1 1,1 0,1 1,1 1,0 0,1 1,2 1,-2 1,1 -1,1 1,1 1,-1 0,2 1,1 0,1 1,0 0,1 1,-1 0,1 1,0 1,0 2,-1 1,-1 1,0 1,0 0,1 1,2 1,0 -1,1 1,1 1,1 1,-1 2,1 0,1 -1,0 1,1 1,-1 1,-1 2,0 2,0 1,0 1,0 1,-1 -1,-1 0,-1 -1,0 0,-1 -1,-1 0,-1 2,-1 1,-1 1,0 2,-2 1,0 1,-1 1,0 2,0 0,1 1,1 0,1 0,2 0,1 0,2 0,1 1,1 -1,0 1,1 0,1 0,1 1,1 1,-1 0,-2 0,-1 1,-1 0,-1 0,-1;324,-21 1,-1 -2,0 0,2 1,-1;241,-20 0,-1 -3,2 2,0 1,0 1,-1 -1,0;322,-20 -1,0 -1,0 -1,1 0,1 2,-1 1,-1;323,-19 0,-1 -1,2 -1,1 1,0 1,-1 0,-1;249,-20 -2,-1 0,1 1,1 2,1 0,1 2,0 1,0 1,0 1,0 -1,0 -2,-1 -2,-1 -1,-1;236,-16 1,-1 1,0 -2,-1 -1,0 -2,0 1,1 1,0 1,1;246,-16 0,-1 -3,-1 -3,0 0,1 1,1 2,-1 1,0 2,1;320,-17 -2,1 -1,0 -1,1 1,0 1,0 1,-1 1,-1;315,-15 -1,1 -1,0 0,1 1,-1 1,-1;217,-14 4,0 1,1 3,-1 1,-1 3,-1 2,-1 -2,-1 -2,1 -2,0 -2,0 -2,1 -2,1 -2,0 0,-1 -4,1 0,1 -2,0 1,2 3,0 1,-1 1,0 0,-1;269,-12 -1,-2 0,2 1,0 0,1 0,-1;312,-14 -1,0 -1,1 -1,1 0,2 1,-1 1,-1 1,-1 0,-1;304,-11 -1,0 0,-1 -1,0 -2,-1 -1,0 -1,1 -1,1 2,0 1,0 0,1 0,-1 2,0 0,1 1,0 0,2 1,0 1,-1 0,-1 -1,-1;254,-7 0,-1 -2,1 0,1 2,0 0,-1;261,-6 1,-2 -2,1 -2,0 -1,0 -1,0 0,1 3,0 2,0;306,-9 0,-1 -1,2 -1,1 -1,1 -2,1 1,0 1,-1 1,0 1,-1 1,-1 0,-1;268,-2 1,-4 2,-1 2,2 2,2 2,0 1,-1 2,-1 2,0 3,-2 4,-1 2,-1 1,-1 0,-1 3,-1 1,-1 -2,0 0,-2 2,-1 1,-2 2,0 0,-1 1,0 -1,-1 3,-1 -1,0 -1,0 -2,0 -2,1 -2,1 -1,1 -1,2 -3,1 -1,-1 -1,0 0,-2 -2,-1 -1,1 -2,0 -2,1 -2,1 0,-1 -3,0 1,2 1,0 0,3 -1,1 -4,2 -2,0 -3,2 0,-1 -1,0 0,1 -2,1 2,1 2,0 -1,1 -3,0 0,1 -2,0 -1,1 3,1 1,0 3,-1;250,3 -1,-2 -2,-1 -2,1 -3,0 -2,-1 0,-1 2,-2 1,1 4,1 0,-1 -1,0 -1,-1 -2,-1 2,-2 0,-1 1,-2 0,-2 -1,0 -1,0 1,2 -2,-1 0,1 0,1 -1,1 0,2 -1,-1 0,-2 0,-3 -1,0 -1,0 0,2 0,2 -1,0 0,1 0,2 1,1 1,3 0,1 2,2 1,-1 3,0 2,0 2,1;257,2 0,-1 -1,0 0,-2 1,-1 -1,0 -1,1 0,3 0,2 1,0 0,-1 1,0 0,-1;212,-12 -3,0 -1,2 -3,2 -1,1 -1,1 -1,2 -2,3 -1,1 -1,2 -1,2 -2,1 -1,2 -1,1 -2,2 0,1 1,0 3,-1 2,-1 1,-2 1,-1 2,-2 2,0 2,-1 1,-2 2,-1 -1,-1 1,-1 1,0 0,-2 1,-1 1,0 1,-1 0,-3 0,-3;236,4 2,-2 -2,0 -1,-2 0,-2 -2,-1 0,-2 -1,-3 0,1 -2,-1 -1,1 -1,0 -1,1 -3,-1 -1,1 -1,0 -2,0 0,3 -1,0 -1,2 0,2 0,2 1,1 2,-1 1,1 1,1 1,1 2,0 1,2 1,1 1,1 2,1 1,1 1,2 1,0 1,-1 0,-1 2,-1 1,0 0,-1 -1,0 0,-1 -1,-1 -1,-2 1,-1 0,-1;253,17 0,-1 0,-2 -1,-1 0,2 -1,-1 0,-2 0,-1 -3,1 0,2 0,1 -1,1 0,-1 -1,0 -2,-1 1,2 1,1 1,0 1,-1 1,1 1,1 1,0 0,2 1,-1 1,-1 0,-1;162,12 -1,0 -1,2 -1,2 1,4 2,-1 1,-2 1,-2 -1,-2 -1,-1;-122,20 -2,0 1,1 0,1 1,0 0,-2;248,21 -1,-1 0,-1 -1,-1 -1,1 0,1 1,1 0,1 1,0 0,-1 1,1 0,-1;237,19 -3,-2 1,1 2,1 1,2 1,2 0,-2 -1,-1 -1,-1;244,24 1,-1 1,0 0,-1 -1,-1 -1,0 0,1 0,1 0,1;251,24 1,-2 -2,1 0,-1 1,-1 -1,-1 0,2 -1,0 0,1 1,0 0,1 -1,1 1,0 1,-1;243,26 0,-2 -1,1 -1,2 1,0 1,-1;243,37 1,-1 0,1 1,-1 -1,0 1,-2 0,-1 -2,-1 0,-2 0,-1 2,-1 0,1 3,-1 0,-2 0,-1 -1,1 -1,1 -1,-1 -1,2 -2,-1 -1,1 0,1 1,0 -1,1 0,-1 -1,1 0,1 0,2 1,-1 0,3 0,2 2,0;-131,36 -1,0 -1,0 -1,0 0,1 1,0 1,0 1,-1;-154,36 0,-1 -2,1 -1,0 1,1 1,0 1,0 1,-1 1,0 -2,0;-145,40 2,-1 0,1 1,0 2,-1 2,0 -1,-1 1,0 1,-1 0,-1 -1,1 -1,0 -1,0 0,-1 -1,0 0,1 -1,0 -1,-2 0,1 -2,0 -1,0 -1,0 -1,0 -1,1 2,0 2,0 -1,1 0,1 -1,0 1,1 1,0;221,37 -2,-1 -2,1 0,2 1,1 2,0 2,0 0,-1 -1,0 0,-2;-311,38 -1,0 0,1 0,1 0,1 0,-1 1,0 1,0 0,-1 0,-1 -1,0;-312,41 -1,0 0,1 1,0 0,-1;-315,43 -1,0 -1,0 1,0 1,0;-159,46 0,-1 2,0 1,0 2,-2 1,-1 1,0 1,0 0,-1 1,0 2,0 -1,-1 -1,0 -1,0 -2,0 -3,0 2,1 -1,0 -1,0 -1,1 0,1 -2,0 -1,1 -1,0 -3,0 0,1 -2,0 -1,-1 -1,0 -1,0 -1,0 1,0 1,1 0,1 1,0 2,0 2,0 2,0 2,0;-155,48 -1,-1 0,2 -1,0 1,1 1,-1 0,-1;242,46 -1,-2 -1,2 0,1 1,2 2,2 1,-1 0,-1 -2,-3;-156,53 -2,0 0,1 1,0 1,0 0,-1;-154,53 0,-1 -1,0 0,1 -1,1 2,-1;269,68 1,0 -2,-2 0,1 -1,0 -1,-2 -1,1 0,1 1,1 1,0 1,1 1,-1;69,71 -1,-1 -2,-1 -1,0 0,1 1,0 0,1 1,0 2,0;47,71 1,0 2,0 2,0 -1,-1 2,1 -1,-1 -3,0 -2,1;31,76 -1,-1 1,-1 -1,-1 -1,1 -1,0 -3,1 0,1 2,0 3,0 1,0;18,82 2,-1 -1,-3 -1,0 -1,0 0,3 -1,1 1,0 1,0;282,74 -1,-1 1,-1 -1,-2 -3,-1 -4,0 -2,-2 -2,1 0,1 -3,0 -3,-1 -2,0 2,-2 -1,-3 -2,-1 -1,1 1,2 -1,0 -1,2 2,0 1,1 2,1 1,2 4,0 2,0 2,4 2,-1 3,2 1,0 1,3 0,2 1,1 2,1 1,-3 0,-2 -2,-2 0,-2;19,84 -1,-1 -1,2 2,1 0,-2;288,88 1,0 2,1 0,-2 -3,-1 -2,-2 -3,1 -1,-2 -2,0 0,2 1,2 2,0 0,3 1,1 2,-2 2,-1;-127,93 1,0 2,0 -1,-1 -1,0 -2,1 -1,0 1,1 1,-1;-124,98 -1,0 -2,1 -2,1 1,0 2,-1 2,0 0,-1;-247,97 -1,0 -3,1 -1,0 -2,1 0,1 -2,0 -1,1 0,1 2,-1 2,0 1,0 1,-1 1,-1 2,-1 1,-1;-112,101 -2,-1 2,0 1,0 -1,-1 2,0 1,0 2,-1 -1,-1 2,0 0,-1 1,-1 -1,-2 -1,0 -1,1 0,1 0,1 -3,-2 -1,0 1,1 -2,0 -2,0 -4,0 0,1 1,1 1,1 2,3 2,2 1,0 1,0 -1,-2;-265,108 2,0 -1,-2 2,-2 -1,0 -1,1 -1,1 -1,1 0,1 1,0;287,101 2,-3 -3,1 -1,-3 2,-2 0,-2 -2,1 -1,-1 0,2 0,2 0,2 0,1 0,3 -1,2 0,3 2,1 -1,0 1,1 1,-2 1,-2 -1,-1 1,-3;-14,105 -3,-2 -3,1 2,2 -1,2 2,1 2,1 2,0 2,-1 -1,-1 0,-2 -2,-1;25,111 -1,-1 -2,1 0,1 3,0 0,-1;-306,114 -2,-1 -1,1 0,1 1,1 2,0 1,0 1,-1 -2,-1;-6,117 -2,-2 2,0 2,0 0,-1 -2,-2 2,0 2,-3 1,0 1,-2 1,-1 2,-1 0,-1 -1,0 1,-1 -2,-1 -3,0 -3,-1 -1,0 -1,-1 -2,1 -1,-1 -2,0 3,2 2,1 -3,0 -1,1 3,1 -2,1 1,1 3,0 0,1 -1,1 -3,1 1,1 -1,1 -1,-1 0,2 -1,1 0,2 2,1 2,0 2,0;-331,120 -1,0 -2,0 -1,0 2,1 2,0 0,-1;-159,124 0,-1 -1,0 -1,1 1,1 1,0 0,-1;-164,125 -2,-1 -2,0 0,1 1,1 3,0 0,-1;-343,128 1,-1 1,0 2,0 2,0 -1,-1 -1,0 -2,0 0,1 -2,0 -1,0 1,1;-170,131 0,-1 1,1 1,-1 2,0 3,-1 0,-1 1,0 2,-1 -2,0 -3,0 -1,1 -2,-1 -3,-1 -1,1 -2,0 1,1 1,2 0,1 2,0;-29,133 0,-1 2,-2 -3,-1 -6,-2 -1,0 -3,0 -6,1 2,1 -4,1 4,0 0,1 -5,0 2,2 3,0 3,-2 3,2 2,-1 4,1 3,0;-152,134 -2,0 0,1 0,1 2,1 2,-1 0,-1 -2,-1;-350,133 1,0 0,1 5,0 4,-2 -2,-1 -3,0 0,-2 -1,0 -2,0 -1,0 -3,1 0,1 -2,0 -3,0 -1,0 1,1 -3,0 1,-1 -1,-1 0,8 5,-2 5,-2 0,-1;-191,138 -2,0 -2,0 -2,0 -3,1 2,0 2,1 2,0 1,-1 2,-1;360,142 -2,0 -1,0 3,1 0,-1;-357,142 -3,0 0,1 2,0 3,0 0,-1 -2,0;-181,139 0,-2 3,2 2,-2 -1,-1 2,-2 2,2 2,2 0,2 3,0 3,-1 2,-1 1,-1 -2,-1 1,-1 0,-1 -4,-1 -2,0 -3,0 0,-1 -2,-2 -1,0 -2,-2 -3,0 -1,-1 -1,-1 -2,0 -2,-2 -2,-2 -1,-2 0,-2 3,0 0,-2 1,-2 3,1 4,-1 2,-1 1,-1 3,-1 2,0 3,-1 2,0 0,-1 1,-2 1,-3 3,-2 2,1 1,2 -1,3 -2,1 4,1 2,2 1,1 0,1 -2,2 -2,2 2,2 -1,2 0,3 1,0 4,0 2,-1 1,1 2,-1 3,-1 0,-1 4,0 0,-2 0,-2 2,0 2,-2 3,2 2,2 1,1 1,-2 3,-3 2,-2 -1,-1 3,-1 2,-2 3,0 1,-1 1,-1 2,-1 1,-3 -2,0 -1,-1 -4,-1 -2,-2 -3,0 -5,1 -3,0 -2,-1 -1,-1 -3,-1 -3,-3 -2,-1 1,0 4,3 4,1 3,0 2,-1 -2,-1 0,-2 1,-2 3,-1 3,1 2,2 0,-1 1,-1 -2,-1 -5,-2 -1,0 -3,-2 -1,0 0,2 3,2 -3,0 -2,-1 -2,-1 -2,-1 -2,-1 -1,-1 -1,0 0,-1 1,-1 1,0 0,-1 -1,0 -1,0 -2,0 -1,0 -1,-1 -1,0 3,0 -3,-1 -1,0 0,1 -1,-1 1,0 0,-2 -2,-1 -1,1 0,-1 1,0 0,-1 -1,-1 -1,-2 0,1 1,1 -1,1 -1,1 0,-1 0,-1 -1,0 1,0 0,-2 1,0 0,-1 1,-2 -2,-1 -2,-1 -1,-1 -1,0 -1,-1 0,-1 -3,-1 -1,-1 -1,-1 0,-2 0,-1 1,-2 1,-1 0,-1 1,-2 0,-2 -1,-2 -1,0 -1,1 0,1 -1,1 -1,2 -1,1 1,1 -1,1 -1,2 -1,0 -2,-1 -1,0 -1,1 -1,1 -2,0 -2,0 -1,0 -1,-1 0,-1 1,0 -1,-1 -1,1 0,-1 -2,0 -1,1 -2,0 -1,1 -2,-1 -1,0 -2,-2 -2,0 -1,-1 -1,-1 0,-2 0,-1 1,0 -1,-2 0,-1 -1,-3 0,-1 1,-1 0,-1 1,-2 1,-1 0,-1 1,-1 2,-1 1,-1 2,1 1,0 2,0 1,1 1,1 1,1 0,1 0,1 2,1 2,0 2,0 1,0 0,-1 -1,-1 0,-2 0,-1 -1,-1 -1,0 1,0 0,-1 -1,-1 1,0 -1,-1 1,0 -1,-1 0,-1 -1,0 1,-1 0,1 1,-1 0,1 1,0 1,0 1,0 1,0 1,0 1,0 1,0 1,-1 1,0 1,-1 -1,-1 1,0 -1,-1 0,-1 0,-1 0,-1 0,-1 0,-1 -1,0 0,-1 1,0 0,-1 1,-1 1,-1 1,-1 1,0 1,0 1,0 1,1 1,0 1,0 1,0 1,-1 1,0 0,-1 1,0 2,2 1,0 0,1 0,1 1,1 1,0 1,1 1,-1 2,1 1,1 0,1 1,0 1,-1 -1,0 0,-1 -1,0 1,-1 0,-1 -1,-1 1,-2 1,2 -1,0 0,2 3,1 -1,1 1,0 1,-1 1,0 2,-1 0,-1 1,0 3,0 1,-1 1,0 1,1 3,0 2,0 -1,0 0,-1 2,0 1,-1 1,-2 1,0 2,-1 1,-1 0,-1 1,0 1,-1 1,-1 2,0 2,0 2,0 1,-1 1,0 2,-2 1,-1 1,-1 1,-3 1,-1 0,-1 -1,-2 4,0 0,-2 1,1 3,-1 3,-1 1,-1 0,-1 2,0 4,-1 3,0 3,-1 3,-3 1,0 2,0 1,-1 0,-2 1,-2 -1,-3 -1,-1 -3,-3 -1,-2 -2,-2 -1,-2 0,-3 0,-3 -1,-2 0,-1 -1,-2 -2,-3 0,-2 -2,-1 0,-1 -2,0 -3,-1 -2,-1 -2,0 -2,-2 -2,-2 0,-1 0,-1 0,-2 -1,-1 -1,-1 -2,-4 -2,-2 -2,0 0,-2 -2,-2 -1,-1 -2,-1 -1,0 -1,0 -2,1 -2,0 -1,1 0,-1 3,-2 -1,-1 2,-1 -1,-1 -1,-2 -3,-1 -4,-1 -3,0 1,-1 -1,-1 1,-1 -1,-1 -3,0 -1,0 -1,0 0,-2 1,-1 1,1 1,-1 -2,-1 -1,-1 -1,-2 0,-1 -2,0 -2,-1 0,-2 2,-1 2,0 -1,-2 -2,-1 -2,-3 -1,-1 -1,0 0,-3 2,-1 -1,0 -2,0 -1,0 -2,-1 0,-2 -1,0 -2,1 -2,1 -3,1 -1,2 1,1 -1,1 0,4 1,2 2,1 -3,1 2,1 0,4 3,-1 1,4 -2,1 0,-3 -2,1 1,2 1,4 1,1 -1,2 0,3 1,0 1,3 1,3 1,3 0,3 0,2 0,2 1,3 1,4 0,4 1,4 0,3 -1,3 -2,1 0,1 -4,2 -3,2 -2,2 -1,1 0,1 -1,3 -2,3 -2,4 -1,1 -1,2 -1,1 -1,1 0,1 -1,2 1,1 1,1 1,2 0,1 -1,-1 -1,1 0,2 1,0 0,1 1,2 0,1 1,0 1,1 1,1 0,1 1,0 1,2 1,1 -1,0 0,1 0,2 0,1 0,1 -1,1 0,1 -1,1 1,1 -1,0 -1,1 -1,0 -1,-1 -1,0 0,-1 1,-1 -1,0 -1,-1 0,2 0,-1 -1,0 0,1 -1,0 -1,1 -1,0 0,-1 -1,1 0,1 -1,1 -1,0 0,1 -1,0 0,-1 -1,1 -1,0 0,1 1,1 -1,0 1,0 -1,1 -1,1 -1,1 -1,1 0,1 -1,0 0,-1 -1,0 -1,1 -1,0 -1,0 -1,1 -1,0 -1,0 -1,1 -3,2 -1,1 -1,0 -2,0 -1,0 -1,-1 -2,1 -1,0 -2,1 -1,0 -3,1 -1,1 -1,1 -1,0 -2,1 -1,0 -2,2 -1,1 0,1 0,1 0,1 0,1 0,1 -1,1 -2,2 -2,1 -1,1 -2,1 0,1 0,1 -1,0 -1,1 0,2 -1,0 -2,1 0,1 -1,1 -1,1 0,2 -2,1 -2,1 0,-1 0,-1 1,-2 2,-2 1,-1 0,-1 1,-1 1,-1 1,-1 0,-2 1,0 1,-1 0,-1 1,0 0,-1 1,-1 0,-1 -1,0 -1,1 -1,1 -1,1 -1,0 0,2 -1,1 -1,1 -1,1 0,-1 -1,1 -1,0 -1,1 0,1 1,-1 1,1 0,1 -2,2 -1,0 -1,1 -1,2 0,1 -1,2 -1,1 -1,1 -1,0 0,1 -1,0 -1,1 -2,0 0,1 -2,2 -2,3 0,1 -1,0 -1,2 -1,2 -1,1 1,1 0,2 -1,2 1,1 0,4 0,3 -1,1 0,1 0,1 3,-1 1,-2 0,1 0,1 -1,2 -4,2 -1,1 -4,1 -1,1 0,2 -2,1 -1,1 -2,2 0,1 -1,0 -2,1 0,2 -3,1 -1,2 -2,0 -3,0 -3,1 -4,2 -2,0 -3,1 -3,0 -4,1 -2,1 -2,-1 0,-1 -1,0 -2,-1 -2,0 -2,-1 -1,1 1,2 2,1 0,1 -3,-2 -1,-1 -3,-1 1,-1 -1,-2 -3,-1 -2,0 0,-1 -3,-1 -1,-1 -2,-1 -2,0 -1,0 -2,-1 -2,-1 -4,0 2,1 2,1 2,1 3,0 1,1 3,1 2,1 0,2 1,1 -2,-1 -1,1 -1,-1 -1,1 -1,-1 -1,1 -2,-1 -1,0 0,2 -1,1 -3,0 -1,1 -2,0 0,1 -1,1 1,1 1,1 1,1 1,0 2,0 1,1 2,0 1,1 -1,1 1,1 -1,0 -2,-1 -1,0 -1,0 -3,0 -3,0 -1,1 -2,1 3,1 4,1 2,0 -1,-1 5,0 -2,1 -2,1 -2,1 -2,1 -3,1 2,1 3,0 3,1 0,1 2,1 2,0 4,1 2,0 3,1 3,-1 1,-1 1,1 4,0 -1,-1 4,0 2,0 4,-1 4,0 1,0 3,0 3,0 2,-1 4,0 3,-1 2,0 2,1 2,0 3,0 3,1 3,0 2,0 1,0 1,1 1,0 3,-2 3,1 0,-1 3,0 1,1 2,0 3,-1 5,-1 3,0 2,0 2,-1 -3,-1 4,-1 5,1 2,0 2,-1 2,1 -2,1 2,0 2,0 2,1 1,-1 2,-1 3,0 3,-1 3,1 3,0 0,1 2,0 3,-1 0,-1 1,1 2,0 1,2 -3,1 -2,1 0,2 3,2 2,0 2,-1 3,-3 -2,-1 4,0;-228,146 -1,-1 4,1 3,-1 2,1 2,-1 2,-2 1,1 -2,2 2,0 2,0 2,-1 1,-2 1,-1 3,-1 4,-1 0,-1 -3,0 1,-1 -1,0 -3,0 -4,0 -2,0 -4,0 -6,-1 -3,0 -1,1 -2,1 -2,-1 -3,2 2,0 3,0 3,0 2,1 -4,0 -4,0 -3,0 -1,1 5,1 -3,0 -4,0 2,2 1,0 6,2 2,-1;-209,147 -2,-1 -3,1 1,0 2,0 2,0;-153,146 -2,0 -2,0 -2,-1 -1,1 -2,1 1,1 5,-1 3,-1;-173,146 1,-1 2,2 5,1 4,-3 0,-1 3,1 2,0 5,-1 3,0 0,-1 4,0 2,-1 4,-1 2,-1 2,-2 -4,-1 5,-1 3,0 3,-2 3,0 0,-2 -4,-2 -2,1 -3,2 -3,0 0,-2 2,-1 3,-1 2,-2 -1,-2 -3,1 -5,1 3,-1 2,-1 1,-1 -6,1 -4,1 -2,1 -3,1 -3,1 -5,-1 -2,1 1,2 4,0 4,0 -1,1 1,1 3,2 -1,0 -1,1 -3,1 -4,1 2,0 -3,2 -1,0 -2,0 -1,0 -4,-1 -7,1 -4,1 -3,0 -2,1 2,0 -3,0 0,2 1,2 2,1 5,1 -1,-2;-201,148 3,-1 3,1 1,-1 -2,-1 3,-1 0,-2 -4,0 -2,0 -1,0 -5,2 0,1 4,-1 -2,2 2,1;287,146 -3,0 -4,1 2,1 2,0 3,-1 0,-1;-186,146 -3,-2 -2,0 -1,2 0,1 1,1 2,0 4,0 4,0 -3,-2 -2,0;-241,143 -5,-1 -1,1 -5,1 1,0 1,2 2,1 -2,2 7,0 3,-1 5,0 2,0 2,-1 -3,-1 -4,-1 -3,-1 0,-1;301,150 -2,-1 -3,1 -4,0 1,1 3,0 5,-1;-187,150 -1,-1 -3,0 -3,1 1,1 3,0 2,0 1,-1;290,151 -1,-1 -8,0 -3,-1 -4,2 1,1 3,0 5,0 7,-1;-197,153 2,0 0,-2 -1,-1 -4,0 -2,0 0,1 -3,0 0,2 2,0 3,0 3,0;-216,152 2,0 2,0 1,-1 -2,-1 -6,0 -5,-1 -3,0 -1,0 4,1 -9,0 -2,0 2,2 2,1 6,-1 3,-1 4,0 -3,2 2,1 2,-1 1,-1;115,141 -1,0 -7,1 -4,1 0,1 2,0 0,2 4,1 -2,0 5,2 -1,1 5,1 6,2 7,0 3,1 4,0 2,-1 -2,-1 -7,-1 -6,0 -6,-2 -3,-2 -3,-2 0,-2 4,-2;-189,154 2,0 4,0 2,-1 -1,-1 2,0 2,-1 2,0 3,0 3,0 4,1 4,-1 2,0 0,-1 -1,-1 -3,0 -2,0 -6,0 -4,0 -4,0 -5,1 -1,1 0,1 -2,1 -4,0 -2,1 1,0 4,0;-232,155 -1,-1 -1,-1 -2,0 -4,-1 -3,0 -3,0 4,2 4,1 3,0 3,0;214,154 0,-1 2,0 6,0 5,-1 1,0 0,-1 -2,-1 -6,-1 -1,-1 2,0 3,0 2,0 1,-1 1,0 3,1 7,-1 0,-1 8,0 1,1 4,0 3,0 3,-1 1,-1 -1,-1 2,-2 4,0 2,2 3,-1 3,0 4,0 1,0 4,0 -2,2 3,1 18,-2 2,-1 5,-1 8,0 4,0 2,-1 -1,-2 3,0 3,0 3,0 4,0 4,0 3,-2 3,1 -2,1 1,1 6,0 4,0 6,-1 3,-1 0,-8 -3,-1 -2,0 2,-1 1,-1 1,-1 0,-1 -1,0 -3,0 -6,-1 -2,-1 -3,-1 -3,-1 0,-1 -3,1 -5,-1 -1,0 -2,-1 -3,1 -1,-2 -2,-2 2,-1 0,-3 -2,0 -1,-1 1,-1 -3,-1 -1,-3 -3,0 -1,-2 -2,-2 -1,1 -1,3 -1,5 1,3 2,1 0,1 3,0 3,3 4,2 3,1 2,3 -2,0 -2,-2 -5,-2 -1,3 -6,-1 -5,-3 2,-2 -4,0 -3,0 0,1 -3,0 -3,-1 -6,1 -7,-1 -6,-4 -8,-5 3,0 1,-1 2,0 2,1 2,-1 3,-2 0,-2 -2,-2 0,-2 -1,-3 -3,-3 -1,-1 -2,-3 -3,-2 -1,-1 -3,-1 -1,0 -1,1 -3,-2 0,-1 -1,1 -1,-1 -1,-1 0,-1 -1,-1 -1,-1 -1,0 -1,0 0,-1 0,-1 1,0 1,-1 1,-2 1,-1 0,-3 -1,-1 -2,0 -1,-1 -2,0 0,1 0,1 -1,2 2,1 -2,1 -1,1 0,-1 -1,1 -1,0 1,1 0,1 1,1 -2,0 0,1 -3,-1 -2,-1 -2,0 1,1 0,1 1,1 -1,1 -1,-1 -3,-1 -1,-1 -2,-1 -1,-1 1,-1 2,0 0,-1 1,-1 3,2 1,-1 2,0 0,-1 -3,-1 -1,-1 -2,-1 -1,-1 2,-1 1,-2 1,-2 2,-2 0,-1 -1,-1 0,-1 1,0 0,-2 -1,-2 -1,0 -1,-2 -2,-3 -2,-2 -2,-2 -3,-1 -2,-1 -2,-1 0,1 -2,-1 -2,-1 -2,0 -1,-2 -1,0 -1,1 1,1 -3,0 -1,0 -3,-2 -1,-1 -1,-2 2,-2 2,-3 2,-1 1,-1 1,-4 -1,-4 -1,-1 -3,-1 -1,-2 -3,-2 0,1 0,2 -1,1 -2,0 -1,1 -1,2 -2,1 -1,0 0,2 -2,0 0,-2 -1,-3 -1,-2 0,-2 2,0 1,-1 0,-2 1,-1 1,-1 1,-1 1,0 1,-1 1,-1 0,-2 0,-1 0,-1 1,-1 0,-2 -1,-1 -2,2 -2,2 0,1 -2,1 0,2 -1,1 1,1 -1,1 -1,1 0,1 -1,1 -1,1 0,-1 -1,1 1,1 0,2 0,1 1,2 -1,1 0,2 -1,1 0,3 -1,2 -1,2 -1,-1 -2,-2 -1,1 -2,0 1,3 0,1 -2,3 -1,1 -1,1 -1,1 0,1 0,1 -1,2 -2,0 0,-1 0,-1 -1,0 -1,0 -1,0 0,-1 -2,0 -2,0 0,-2 -1,-1 -3,-1 -2,-2 -2,-2 -2,-1 0,-1 -1,0 -1,-1 -1,0 -1,-2 0,-2 1,-2 -1,-2 0,-3 -1,0 -1,-2 0,-1 -1,0 -1,-1 -1,-1 -2,2 -1,3 -1,2 0,1 -1,1 -1,3 0,1 -2,3 -1,4 0,2 0,3 -1,2 -3,-1 -1,0 -3,2 1,1 0,1 -3,1 -1,1 -1,1 -1,2 -4,-1 -3,0 -3,0 -4,1 -2,0 -2,0 -1,3 -1,0 -2,0 -2,-1 -2,1 -2,1 -2,1 -1,2 -2,2 -1,0 -1,1 -1,-1 -1,0 0,-1 1,-2 1,-2 1,0 0,-1 1,-1 0,-1 0,-1 1,0 0,-1 1,0 -1,1 1,1 1,0 0,-2 0,-1 0,-1 1,1 0,-1 1,0 2,0 1,0 1,2 2,1 1,1 1,1 0,-1 0,-1 0,-1 1,-2 1,0 1,-1 1,0 1,-1 1,-1 1,0 -1,-2 -1,-1 -1,-1 -1,0 0,-1 -1,-1 1,-1 -1,0 -1,0 -1,-1 0,-1 -2,0 0,-1 0,-1 -1,0 -2,0 -1,-1 -1,0 -1,0 -1,-1 0,-1 -2,-1 -3,-1 -2,-1 -1,0 -1,-1 -2,0 -1,0 -1,0 0,-1 -1,0 0,-1 -1,0 -1,0 -1,0 -1,1 1,2 -1,0 0,2 -1,0 1,1 -1,0 1,1 0,1 -1,1 0,1 -1,1 -2,1 0,2 -2,1 0,1 -2,2 0,1 0,1 -1,2 -1,1 -1,1 -1,1 0,1 -1,1 -1,1 -1,2 -1,1 -1,0 1,1 0,1 0,1 -1,-1 0,-1 -1,-1 0,-1 -1,1 -1,1 -1,3 0,-3 2,-2 1,-3 1,-1 1,-1 1,-2 0,-2 2,-2 1,0 0,-2 0,-2 1,-3 1,0 1,-1 1,-2 1,-2 1,-1 2,-2 1,-1 2,-1 0,-1 1,-1 1,0 0,-1 -2,-1 1,0 1,0 0,-1 1,-1 1,0 2,0 2,1 2,0 1,0 1,1 1,0 1,0 2,0 0,1 1,0 0,-1 0,-1 0,-1 -1,-3 -1,-2 -1,-2 -2,-3 -2,-3 -2,-2 -2,-2 -3,-2 -2,-1 -2,-3 0,-1 -1,0 -1,-1 -1,-1 -1,-2 -1,-2 -1,0 -1,-3 1,-1 1,-1 -1,-1 1,-1 -1,-1 1,-1 1,-2 1,-1 0,-1 0,-2 0,-1 0,-3 1,-1 -1,-2 -1,-1 -1,-1 -2,-1 -2,-1 -2,-2 -1,-1 -2,-1 0,-1 -1,-1 1,-2 1,-1 0,-2 0,-1 0,-1 -1,-1 -2,-1 -2,-1 -1,0 0,-1 1,0 0,-1 -1,-2 0,-2 -1,-1 -1,-1 -1,-1 -1,-1 -1,-1 -2,-2 -2,-2 -1,0 -2,-1 -1,0 0,-1 -2,0 -1,0 -2,0 -1,0 -1,0 -2,-1 -2,0 -1,-1 -1,0 -1,1 -1,1 -1,0 1,1 -1,2 0,2 -1,2 -1,1 -1,3 -2,1 -1,2 0,2 -1,1 0,3 0,3 0,1 -1,1 -1,1 -1,3 -1,1 -1,2 -1,1 0,2 1,1 0,2 0,1 1,2 0,1 2,1 0,1 0,1 0,2 -1,1 0,2 0,1 0,2 -1,1 -1,1 1,1 -1,0 0,2 -2,2 -2,2 -1,2 -1,2 0,1 1,2 0,1 0,3 1,1 -1,1 -1,1 -1,1 0,1 -2,-1 -1,0 -1,-1 -1,1 -1,1 -1,1 -1,2 -2,0 -2,0 -1,-1 -2,0 -3,-1 -1,-1 -2,-1 -2,1 -1,0 -1,0 -1,0 -3,0 -1,-1 -2,0 -1,0 -2,1 -2,1 -2,1 -1,2 -2,1 -1,1 0,2 -1,1 -1,1 -1,0 0,1 -1,1 -1,1 -1,0 -1,1 0,1 -1,1 1,1 -1,2 -1,0 1,1 1,1 0,1 0,1 0,1 1,2 -1,2 0,1 0,1 0,1 -1,1 0,1 0,1 1,0 0,1 0,1 1,1 1,2 1,0 0,1 0,1 1,2 1,0 2,2 1,1 2,0 1,2 1,0 2,2 -1,2 1,2 0,1 2,1 2,1 1,1 2,2 0,2 2,0 1,-1 2,0 2,-1 1,0 2,1 2,1 1,1 2,0 3,1 4,0 1,-1 2,1 2,0 2,0 2,1 1,-1 0,-1 2,1 -1,-1 0,-1 1,-1 0,-1 -2,-1 1,-1 1,0 0,-1 1,-1 2,0 1,0 2,-1 2,0 1,-2 2,-1 3,0 2,-1 1,0 1,1 0,2 2,1 1,1 3,-1 0,-1 1,0 1,0 2,0 0,-1 3,0 2,0 2,-1 1,0 1,0 1,1 2,0 1,0 1,-1 0,1 2,-1 2,0 1,0 0,1 1,1 0,2 1,2 1,1 0,2 0,1 0,1 -1,0 -2,1 -1,-2 -3,0 -2,1 -2,0 -2,-1 -2,1 -2,0 -1,2 -1,1 1,2 -2,1 3,2 3,0 0,1 4,0 3,1 2,1 3,0 4,-1 3,-1 2,0 2,0 2,1 0,1 0,1 -1,1 -1,0 -1,1 -3,2 -2,0 -2,1 2,1 1,1 -1,1 3,1 0,1 -2,-1 -1,0 -1,-1 -2,0 -2,0 0,-2 1,0 2,0 0,-1 -3,0 -2,-1 -1,0 0,1 -2,1 2,1 -4,1 -2,0 0,-1 -2,-1 0,-1 -1,0 -1,-3 -1,0 -1,-2 1,-1 0,-1 2,0 0,-1 -3,0 -1,-1 -1,-1 -1,1 0,1 -1,0 -1,0 -3,-1 2,-1 -1,0 -1,0 -1,1 -1,0 1,-2 1,-1 -1,0 1,-1 1,-1 0,-1 -2,1 1,-1 -1,0 0,-2 -1,0 -2,1 0,1 -1,2 -1,1 -1,1 0,1 -1,1 0,2 0,1 -1,0 0,1 -1,0 -2,1 -1,0 -2,1 -2,1 1,1 -1,0 0,1 -1,0 -1,0 -1,0 0,1 1,0 -2,0 -1,0 0,-1 0,-1 0,-1 2,-1 1,-1 2,-2 2,0 0,-1 2,-1 1,0 2,-1 0,-1 -2,1 -1,0 -1,-1 1,-1 0,-1 -1,0 -1,-2 -1,0 1,2 -1,1 0,1 -1,0 -1,1 -1,1 -1,0 -1,1 -2,0 -2,2 -1,1 -1,2 -1,0 -1,1 -1,-1 -1,0 -1,-1 -2,-1 -4,1 -3,-1 0,-1 0,-1 -2,-2 -2,0 -1,-1 -1,-1 -1,-1 1,-2 -1,0 0,-2 -2,0 -1,-2 -3,0 -2,0 -1,0 -1,-1 -1,0 0,1 -1,1 -2,0 -1,0 -1,0 -1,0 1,1 -1,2 -1,0 0,2 1,1 0,2 0,1 0,1 0,1 -1,1 3,1 2,0 3,0 2,0 2,0 3,0 1,1 1,4 -2,2 -2,1 -3,1 0,1 2,1 4,-1 -1,3 2,-1 5,1 0,2 2,0 2,1 1,0 1,3 3,1 2,0 2,0 2,1 -1,1 0,1 -1,1 0,2 1,1 2,0 1,1 1,0 0,-1 0,-1 1,0 -1,-1 -2,-1 1,-1 0,-1 2,0 0,-1 2,0 1,1 2,-1 1,0 2,0 3,1 2,1 2,-1 2,0 1,1 3,0 -1,2 0,2 1,1 2,1 2,-2 1,0 1,2 0,1 -1,0 -1,0 0,1 2,1 3,0 2,0 2,0 2,1 -2,1 -3,0 -4,-1 -3,0 -1,1 -2,0 0,2 -1,2 1,1 2,2 4,2 2,0 0,1 -3,1 -4,-1 -2,-1 1,-1 -3,-2 -4,-2 -2,-2 2,-2 2,-1 -2,-2 -2,-1 -1,-3 -1,-2 -3,0 -1,-1 -2,0 -1,2 -1,2 -2,3 -1,1 -4,-2 -3,-1 -3,1 0,2 -1,5 2,1 5,2 4,2 4,3 5,4 3,1 5,3 5,1 3,-1 3,2 4,0 3,0 7,-1 -3,-1 2,-1 2,1 4,-1 5,-1 8,-2 1,-1 0,-1 -2,-1 -3,-1 -9,2 -2,-1 4,-1 0,-3 2,-1 2,0 0,1 -1,1 1,0 5,-1 2,1 -1,1 4,2 2,0 2,-1 1,2 -2,1 1,1 -1,1 6,0 1,-2 -3,0 0,-1 2,-1 3,1 0,1 4,1 7,2 2,0 -2,-2 2,0 2,1 4,0 3,1 2,-1 2,1 -2,1 1,1 6,-1 3,-1 7,-2 1,1 -2,1 0,1 -2,0 1,1 -2,1 0,1 4,2 1,2 2,0 5,0 1,-2 -2,-1 1,-1 1,-1 -1,-3 2,-1 -1,-2 -3,-2 2,-1 1,1 2,1 0,1 2,1 -1,1 1,1 -2,0 -1,1 2,2 -3,2 4,1 -1,2 1,0 1,-1 0,-2 2,-1 -1,2 3,1 4,0 4,-1 -2,1 0,2 4,1 4,0 5,0 -2,1 2,1 3,0 4,1 5,1 6,0 1,0 5,1 4,0 0,1 2,1 5,0 3,0 -3,-1 5,0;-188,155 -1,0 -3,0 -1,1 4,0 2,-1 -1,0;-220,155 -4,0 -3,0 2,1 2,0 3,0 0,-1;49,156 -4,-1 -4,0 2,1 -1,1 4,0 1,-1 2,0;-219,157 -3,0 -3,0 2,1 1,0 3,-1;-192,156 -3,0 -1,0 -1,1 0,1 2,0 1,0 3,-1 -1,-1;-200,157 1,-1 -4,0 -3,1 -4,0 2,0 -3,1 0,1 4,-1 5,0 2,-1;210,157 -11,-1 4,2 1,1 2,0 5,-2 -1,0;37,159 6,-1 -5,-1 -1,-1 -2,-1 -1,-1 -2,0 -4,1 1,0 -3,1 -4,2 -1,1 5,1 1,-1 3,0 1,1 3,0 3,-1;51,161 4,-1 -3,-1 -6,0 -6,0 0,1 -3,0 -2,1 6,0 3,0 2,0 5,0;102,161 -2,0 -2,0 0,-1 -3,0 -2,0 1,1 -4,0 4,1 3,0 0,-1 1,1 2,0 3,-1 -1,0;200,158 -4,0 -6,0 -3,1 -2,1 -3,1 6,1 4,1 4,-2 4,-1 0,-2;-174,159 2,0 -2,-1 -4,-1 -4,-1 -4,1 -2,1 2,1 -4,0 -2,0 -1,1 1,1 1,1 2,0 4,1 3,-2 3,0 3,0 2,-2;-137,166 5,0 5,0 3,-1 -5,-1 -5,-1 -1,0 4,0 -5,-1 -3,-1 -3,-1 -4,-1 -2,0 -6,0 3,-1 -1,0 1,-1 -2,-1 -3,0 -1,-1 -3,-1 1,0 3,0 -5,-2 -5,1 -6,0 -3,0 -4,0 0,1 3,0 -1,2 2,0 5,-1 -3,1 -3,1 2,1 3,0 1,1 -3,0 -1,2 6,-1 1,0 3,1 -4,0 -7,0 -4,1 -1,1 -3,0 0,1 3,0 2,0 4,1 3,0 2,0 3,0 1,1 3,0 3,0 7,0 1,0 5,0 5,0 4,0;-54,167 12,-2 -3,0 -8,0 -11,-1 1,0 7,0 6,0 4,0 2,-1 -2,-1 5,1 9,1 6,-1 2,0 -9,-2 -1,0 -6,-1 5,0 -3,-1 -1,-1 0,-3 2,-1 -3,0 -3,-1 3,-1 1,-2 -2,0 2,-1 -4,-1 2,0 -1,-1 -2,0 -3,0 2,-2 0,-1 -4,1 -1,0 3,-1 3,-1 0,-2 -3,0 -2,1 -2,1 1,-1 -3,-2 6,0 2,0 -5,-1 -5,-2 -6,-1 -3,0 -2,-1 -2,-2 -5,-1 -1,0 -3,-1 -3,0 -1,-1 0,-2 -1,-1 -4,-2 1,-1 -1,-2 -1,-2 -3,0 -3,2 -4,0 -1,1 -2,2 -3,2 -1,2 -1,1 -2,2 0,2 -1,0 2,3 3,0 1,1 0,2 -2,-1 -1,0 -2,0 -2,0 -1,2 1,1 2,0 4,-1 -3,1 -2,1 -2,0 -2,0 3,2 -2,1 -1,1 -3,2 -2,1 0,1 -6,1 -4,0 -5,0 -5,0 -2,1 -4,1 5,1 4,0 -8,0 -5,1 1,1 7,1 8,1 0,1 -5,0 2,1 7,1 3,1 -1,1 4,0 7,0 6,0 2,0 5,1 5,-1 3,0 4,-1 -5,1 0,1 7,1 7,0 3,1 7,0 16,0';
+let WORLDP=null;
+function worldPath(X,Y){const rs=WORLD.split(';');let d='';for(const r of rs){let x=0,y=0,f=1;for(const t of r.split(' ')){const a=t.split(',');x+=+a[0];y+=+a[1];d+=(f?'M':'L')+X(x/2).toFixed(1)+' '+Y(y/2).toFixed(1);f=0}d+='Z'}return d}
+
 /* ===== Pit Wall charts: inline SVG, drawn at real container width ===== */
 const CH = {}; let chN = 0;
 function chart(type, spec, alt) {
@@ -1464,18 +1477,22 @@ const DRAW = {
     let o = svgOpen(W, H);
     if (s.geo) {
       o += '<rect x="' + L + '" y="' + T + '" width="' + (R - L) + '" height="' + (B - T) + '" rx="10" fill="var(--card2)"/>';
+      o += '<clipPath id="wclip"><rect x="' + L + '" y="' + T + '" width="' + (R - L) + '" height="' + (B - T) + '" rx="10"/></clipPath><path d="' + worldPath(X, Y) + '" clip-path="url(#wclip)" class="land"/>';
       for (let lon = -150; lon <= 180; lon += 30) o += '<line class="gl" x1="' + X(lon) + '" x2="' + X(lon) + '" y1="' + T + '" y2="' + B + '"/>';
       for (let lat = -60; lat <= 75; lat += 15) o += '<line class="' + (lat === 0 ? 'ax' : 'gl') + '" x1="' + L + '" x2="' + R + '" y1="' + Y(lat) + '" y2="' + Y(lat) + '"/>';
       (s.areas || []).forEach(a => o += txt(X(a[0]), Y(a[1]), a[2], { a: 'middle', extra: ' opacity=".55" style="font-size:' + (mobile() ? 11 : 12) + 'px;letter-spacing:.12em"' }));
     } else {
       niceTicks(s.yDom[0], s.yDom[1], 4).forEach(v => o += '<line class="gl" x1="' + L + '" x2="' + R + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>' + txt(L - 5, Y(v) + 4, v, { a: 'end' }));
     }
+    if (!s.geo && s.xTicks) s.xTicks.forEach(v => o += txt(X(v), H - 6, v, { a: 'middle' }));
+    if (!s.geo && s.zero) o += '<line class="ax" x1="' + L + '" x2="' + R + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+    if (s.line) o += '<line x1="' + X(s.line[0][0]) + '" y1="' + Y(s.line[0][1]) + '" x2="' + X(s.line[1][0]) + '" y2="' + Y(s.line[1][1]) + '" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>';
     s.pts.slice().sort((a, b) => (a.bold ? 1 : 0) - (b.bold ? 1 : 0)).forEach(p => o += '<circle class="hov" cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + (p.r || 5) + '" fill="' + (p.color || 'var(--red)') + '" stroke="var(--card)" stroke-width="1.5"' + (p.op ? ' opacity="' + p.op + '"' : '') + tipA(p.tip) + hrefA(p.href) + '/>');
     return o + '</svg>';
   },
   heat(s, W) {
     const rows = s.rows; if (!rows.length) return '<div class="empty">No data for this chart</div>';
-    const LW = s.labelW || (mobile() ? 50 : 120), n = s.cols.length, cw = Math.max(mobile() ? 20 : 22, Math.min(36, (W - LW) / n)), rh = mobile() ? 22 : 20;
+    const LW = s.labelW || (mobile() ? 50 : 120), n = s.cols.length, cw = s.cw || Math.max(mobile() ? 20 : 22, Math.min(36, (W - LW) / n)), rh = mobile() ? 22 : 20;
     const Wd = LW + n * cw + 4, H = rows.length * rh + 22;
     let o = '<div style="overflow-x:auto">' + svgOpen(Wd, H).replace('class="chart"', 'class="chart heat"');
     s.cols.forEach((c, j) => o += txt(LW + j * cw + cw / 2, 13, c, { a: 'middle', extra: ' style="font-size:10px"' }));
@@ -1535,6 +1552,32 @@ function spdCol(v) {
 const GEAR_COLS = ['#f6e34b', '#c7dc3c', '#84cc52', '#38b37a', '#1f98a0', '#2b78a8', '#3e53a0', '#5a2d82'];
 const gearCol = g => GEAR_COLS[Math.max(0, Math.min(7, Math.round(g) - 1))];
 const darkFill = c => { const m = c.match(/\d+/g); if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) < 130; } return m ? (m[0] * .3 + m[1] * .59 + m[2] * .11) < 130 : false; };
+/* qualifying gap map: cars laid out along a straight, spaced by gap to pole */
+DRAW.qgap = function (s, W) {
+  const items = s.items, n = items.length; if (!n) return '<div class="empty">No qualifying times</div>';
+  const mob = mobile(), top = 26, rowMin = mob ? 20 : 21, H0 = Math.max(320, n * 22), max = Math.max(...items.map(i => i.gap), .001);
+  const Y = g => top + g / max * H0, cx = W / 2, lane = mob ? 40 : 56, pw = mob ? 92 : 112, ph = 18;
+  const side = [[], []]; items.forEach((it, i) => side[i % 2].push({ it, y: Y(it.gap), i }));
+  let lastY = top + H0;
+  side.forEach(a => { let last = -1e9; a.forEach(o => { o.ly = Math.max(o.y, last + rowMin); last = o.ly; lastY = Math.max(lastY, o.ly); }); });
+  const H = lastY + 28;
+  let o = svgOpen(W, H).replace('class="chart"', 'class="chart qgap"');
+  o += '<rect x="' + (cx - lane / 2) + '" y="' + (top - 12) + '" width="' + lane + '" height="' + (H - top - 6) + '" rx="8" fill="var(--card2)" stroke="var(--line)"/>';
+  niceTicks(0, max, 6).filter(v => v > 0 && v <= max).forEach(v => o += '<line class="gl" x1="4" x2="' + (W - 4) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>' + txt(4, Y(v) - 3, '+' + v.toFixed(1) + 's', { extra: ' style="font-size:10px" opacity=".6"' }));
+  o += txt(cx, top - 16, 'POLE', { a: 'middle', fill: 'var(--red)', extra: ' style="font-size:10px;font-weight:800;letter-spacing:.1em"' });
+  side.forEach((a, si) => a.forEach(({ it, y, ly, i }) => {
+    const left = si === 0, slot = cx + (left ? -1 : 1) * lane / 4, edge = cx + (left ? -1 : 1) * lane / 2, px = left ? cx - lane / 2 - 12 - pw : cx + lane / 2 + 12;
+    const nearX = left ? px + pw : px;
+    o += '<g' + tipA(it.tip) + hrefA(it.href) + '><line x1="' + slot + '" y1="' + y.toFixed(1) + '" x2="' + edge + '" y2="' + y.toFixed(1) + '" stroke="' + it.color + '" stroke-width="1.5" opacity=".7"/>' +
+      '<polyline points="' + edge + ',' + y.toFixed(1) + ' ' + (nearX + (left ? 10 : -10)) + ',' + ly.toFixed(1) + ' ' + nearX + ',' + ly.toFixed(1) + '" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".6"/>' +
+      '<rect x="' + (slot - 5) + '" y="' + (y - 10).toFixed(1) + '" width="10" height="20" rx="3" fill="' + it.color + '" stroke="var(--card)" stroke-width="1.5"/>' +
+      '<rect x="' + px + '" y="' + (ly - ph / 2).toFixed(1) + '" width="' + pw + '" height="' + ph + '" rx="5" fill="' + (i ? 'var(--card)' : 'var(--red)') + '" stroke="var(--line)"/>' +
+      '<rect x="' + (left ? px + pw - 4 : px) + '" y="' + (ly - ph / 2).toFixed(1) + '" width="4" height="' + ph + '" rx="2" fill="' + it.color + '"/>' +
+      txt(left ? px + 8 : px + 10, ly + 4, it.code, { fill: i ? 'var(--text)' : '#fff', extra: ' style="font-size:11px;font-weight:800;letter-spacing:.04em"' }) +
+      txt(left ? px + pw - 9 : px + pw - 7, ly + 4, it.text, { a: 'end', fill: i ? 'var(--muted)' : '#fff', extra: ' style="font-size:11px;font-variant-numeric:tabular-nums"' }) + '</g>';
+  }));
+  return o + '</svg>';
+};
 DRAW.trackmap = function (s, W) {
   const t = s.track, m = mobile(), pad = m ? 26 : 56, Hmax = s.hmax || (m ? 460 : 560);
   const k = Math.min((W - 2 * pad) / t.w, (Hmax - 2 * pad) / t.h);
@@ -1673,7 +1716,7 @@ function xhero(o) {
 function tower(rows, o = {}) {
   const max = Math.max(...rows.map(r => r.v || 0), 1);
   return '<div class="tower' + (o.cls ? ' ' + o.cls : '') + '">' + (o.title ? '<div class="twh"><span>' + o.title + '</span>' + (o.right ? '<em>' + o.right + '</em>' : '') + '</div>' : '') +
-    rows.map((r, i) => '<a class="twr' + (i < 3 ? ' top' : '') + (r.hide ? ' more' : '') + '" href="' + r.href + '" style="--tc:' + r.col + ';--p:' + Math.round((r.v || 0) / max * 100) + '%"><span class="tp">' + r.pos + '</span><i></i><b>' + esc(r.code) + '</b><span class="tn">' + esc(r.name) + '</span><span class="tb">' + (r.badge || '') + '</span><span class="tv">' + r.val + '</span>' + (o.gap === false ? '' : '<span class="tg">' + (r.gap || '') + '</span>') + '</a>').join('') +
+    rows.map((r, i) => '<a class="twr' + (i < 3 ? ' top' : '') + (r.hide ? ' more' : '') + '" href="' + r.href + '" style="--tc:' + r.col + ';--p:' + Math.round((r.v || 0) / max * 100) + '%"><span class="tp">' + r.pos + '</span><span class="tb">' + (r.badge || '') + '</span><i></i><b>' + esc(r.code) + '</b><span class="tn">' + esc(r.name) + '</span><span class="tv">' + r.val + '</span>' + (o.gap === false ? '' : '<span class="tg">' + (r.gap || '') + '</span>') + '</a>').join('') +
     (rows.some(r => r.hide) ? '<button class="twmore" onclick="this.parentNode.classList.add(\'all\');tick()">Show all ' + rows.length + '</button>' : '') + '</div>';
 }
 
@@ -2247,6 +2290,7 @@ function lineupOf(rcs) {
   });
   return { teams, drv };
 }
+let QV = null;
 async function lineupSection(y, rcs) {
   if (!rcs.length) return '';
   const prevR = await seasonResults(y - 1).catch(() => []); if (!prevR.length) return '';
@@ -2255,26 +2299,26 @@ async function lineupSection(y, rcs) {
   const newIds = [...B.drv.keys()].filter(id => !A.drv.has(id));
   const hist = await Promise.all(newIds.map(id => J('drivers/' + id + '/seasons.json').then(t => (t.Seasons || []).map(s => +s.season).filter(v => v < y)).catch(() => [])));
   const before = new Map(newIds.map((id, i) => [id, hist[i]]));
-  let same = 0, moved = 0, rookies = 0, back = 0;
+  let same = 0, moved = 0, rookies = 0, back = 0; const kOf = new Map();
   const tag = e => {
     const id = e.D.driverId, a = A.drv.get(id);
-    if (a && a.C.constructorId === e.C.constructorId) { same++; return ''; }
-    if (a) { moved++; return '<em class="lu-t mv">from ' + esc(a.C.name) + '</em>'; }
+    if (a && a.C.constructorId === e.C.constructorId) { same++; kOf.set(id, 'same'); return ''; }
+    if (a) { moved++; kOf.set(id, 'moved'); return '<em class="lu-t mv">from ' + esc(a.C.name) + '</em>'; }
     const b = before.get(id) || [];
-    if (!b.length) { rookies++; return '<em class="lu-t rk">rookie</em>'; }
-    back++; const last = Math.max(...b); return '<em class="lu-t bk">' + (last === y - 1 ? 'full-time after standing in' : 'back, last raced ' + last) + '</em>';
+    if (!b.length) { rookies++; kOf.set(id, 'rookie'); return '<em class="lu-t rk">rookie</em>'; }
+    back++; kOf.set(id, 'back'); const last = Math.max(...b); return '<em class="lu-t bk">' + (last === y - 1 ? 'full-time after standing in' : 'back, last raced ' + last) + '</em>';
   };
-  const chip = (e, t) => '<a class="lu-d" href="#/driver/' + e.D.driverId + '">' + esc(dname(e.D)) + (t || '') + '</a>';
+  const chip = (e, t, k) => '<a class="lu-d" data-k="' + k + '" href="#/driver/' + e.D.driverId + '">' + esc(dname(e.D)) + (t || '') + '</a>';
   const left = [...A.drv.values()].filter(e => !B.drv.has(e.D.driverId));
   const ids = uniq([...B.teams.keys(), ...A.teams.keys()]);
   const rows = ids.map(cid => {
     const a = A.teams.get(cid), b = B.teams.get(cid), C = (b || a).C;
     return '<div class="lu-r" style="--tc:' + tcYear(cid, y) + '"><div class="lu-team">' + clink(C) + '</div>' +
-      '<div class="lu-c">' + (a ? a.D.map(e => chip(e, B.drv.get(e.D.driverId)?.C.constructorId === cid ? '' : '<em class="lu-t out">' + (B.drv.has(e.D.driverId) ? 'to ' + esc(B.drv.get(e.D.driverId).C.name) : 'left') + '</em>')).join('') : '<span class="muted small">New team</span>') + '</div>' +
-      '<div class="lu-c">' + (b ? b.D.map(e => chip(e, tag(e))).join('') : '<span class="muted small">Gone</span>') + '</div></div>';
+      '<div class="lu-c">' + (a ? a.D.map(e => chip(e, B.drv.get(e.D.driverId)?.C.constructorId === cid ? '' : '<em class="lu-t out">' + (B.drv.has(e.D.driverId) ? 'to ' + esc(B.drv.get(e.D.driverId).C.name) : 'left') + '</em>', B.drv.has(e.D.driverId) ? (B.drv.get(e.D.driverId).C.constructorId === cid ? 'same' : 'moved') : 'left')).join('') : '<span class="muted small">New team</span>') + '</div>' +
+      '<div class="lu-c">' + (b ? b.D.map(e => { const t = tag(e); return chip(e, t, kOf.get(e.D.driverId)); }).join('') : '<span class="muted small">Gone</span>') + '</div></div>';
   }).join('');
   const out = left.filter(e => true).length;
-  return sec('lineup', 'Line-up changes', 'swap', '<div class="grid g4" style="margin-bottom:12px">' + tile('Same team', same) + tile('Changed team', moved) + tile('Rookies', rookies, back ? back + ' more new to a full-time seat' : '') + tile('Left', out, 'raced in ' + (y - 1) + ', not in ' + y) + '</div>' +
+  return sec('lineup', 'Line-up changes', 'swap', '<div class="grid g4 lu-tiles" style="margin-bottom:12px">' + [['same', tile('Same team', same)], ['moved', tile('Changed team', moved)], ['rookie back', tile('Rookies', rookies, back ? back + ' more new to a full-time seat' : '')], ['left', tile('Left', out, 'raced in ' + (y - 1) + ', not in ' + y)]].map(x => '<div class="lu-tl" tabindex="0" role="button" data-f="' + x[0] + '" title="Show these drivers in the table">' + x[1] + '</div>').join('') + '</div>' +
     '<div class="card lu"><div class="lu-r lu-h"><div>Team</div><div>' + (y - 1) + '</div><div>' + y + '</div></div>' + rows +
     '<p class="explain">Regular drivers only: anyone who started at least a third of the races for that team. Stand-ins are left out.</p></div>');
 }
@@ -2283,6 +2327,20 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!SEAS) return;
   if ($('#drivers') && $('#teams')) { $('#drivers').classList.add('half'); $('#teams').classList.add('half'); }
   setChips([['calc', 'Title maths'], ['title', 'Title fight'], ['drivers', 'Drivers'], ['teams', 'Teams'], ['calendar', 'Calendar'], ['winners', 'Winners'], ['grid', 'Results grid'], ['lineup', 'Line-ups']].filter(([id]) => document.getElementById(id)));
+  const lu = $('#lineup .lu'); if (lu) {
+    let pin = null;
+    const show = f => { lu.classList.toggle('hl', !!f); lu.querySelectorAll('a.lu-d').forEach(a => a.classList.toggle('on', !!f && f.split(' ').includes(a.dataset.k))); document.querySelectorAll('.lu-tl').forEach(t => t.classList.toggle('sel', !!f && t.dataset.f === f)); };
+    document.querySelectorAll('.lu-tl').forEach(t => {
+      const f = t.dataset.f;
+      t.addEventListener('mouseenter', () => { if (!pin) show(f); });
+      t.addEventListener('mouseleave', () => { if (!pin) show(null); });
+      t.addEventListener('focus', () => { if (!pin) show(f); });
+      t.addEventListener('blur', () => { if (!pin) show(null); });
+      const go = () => { tick(); pin = pin === f ? null : f; show(pin); if (pin) { const r = lu.getBoundingClientRect(); if (r.top > innerHeight * .7 || r.bottom < 80) lu.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+      t.addEventListener('click', go);
+      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
   onSeg(main, 'sp', v => { $('#spc').innerHTML = progressChart(SEAS.prog, SEAS.rcs.length, v, SEAS.rcs, 10); drawCharts($('#spc')); });
 };
 function calendar(sched, rcs) {
@@ -2356,8 +2414,11 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
       const best = x => Math.min(...[x.Q1, x.Q2, x.Q3].map(lapSecs).filter(v => v));
       const pole = best(Q[0]);
       const qs = Q.map(x => ({ x, b: best(x) })).filter(o => isFinite(o.b));
-      qh = '<div class="card">' + chart('hbar', { items: qs.map((o, i) => ({ label: dlast(o.x.Driver), value: i ? Math.max(0.001, o.b - pole) : 0.001, bold: !i, color: i ? tc(o.x.Constructor) : 'var(--red)', tip: dname(o.x.Driver) + ': qualified ' + ordinal(o.x.position) + ', best ' + fmtLap(o.b) })), fmt: (v, it) => it.bold ? fmtLap(pole) : '+' + v.toFixed(3) }) +
-        '<p class="explain">Gap from each driver’s best lap in any session to the ' + abbr('Pole time', 'pole time') + '.</p>' + table([
+      const gapItems = qs.map((o, i) => ({ code: dshort(o.x.Driver), color: tc(o.x.Constructor), gap: i ? Math.max(0.001, o.b - pole) : 0, text: i ? '+' + (o.b - pole).toFixed(3) : fmtLap(pole), href: '#/driver/' + o.x.Driver.driverId, tip: dname(o.x.Driver) + ' (' + o.x.Constructor.name + '): qualified ' + ordinal(o.x.position) + ', best ' + fmtLap(o.b) + (i ? ', ' + (o.b - pole).toFixed(3) + ' off pole' : '') }));
+      const barSpec = { items: qs.map((o, i) => ({ label: dlast(o.x.Driver), value: i ? Math.max(0.001, o.b - pole) : 0.001, bold: !i, color: i ? tc(o.x.Constructor) : 'var(--red)', tip: dname(o.x.Driver) + ': qualified ' + ordinal(o.x.position) + ', best ' + fmtLap(o.b) })), fmt: (v, it) => it.bold ? fmtLap(pole) : '+' + v.toFixed(3) };
+      QV = { gapItems, barSpec };
+      qh = '<div class="card"><div class="row" style="justify-content:flex-end;margin-bottom:6px">' + seg('qv', [['map', 'Gap map'], ['bars', 'Bars']], 'map') + '</div><div id="qvc">' + chart('qgap', { items: gapItems }, 'Qualifying gaps to pole for the whole grid')  + '</div>' +
+        '<p class="explain">Gap from each driver’s best lap in any session to the ' + abbr('Pole time', 'pole time') + '. Cars sit where they would on a straight, so the further down, the further off pole.</p>' + table([
           { k: 'pos', label: abbr('Pos'), n: 1, val: r => +r.position, fmt: r => r.position },
           { k: 'nm', label: 'Driver', cls: 'nm', val: r => r.Driver.familyName, fmt: r => sw(tc(r.Constructor)) + dlink(r.Driver) },
           { k: 'q1', label: abbr('Q1'), n: 1, val: r => lapSecs(r.Q1), fmt: r => esc(r.Q1 || '') },
@@ -2393,6 +2454,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
   if (y >= 2011) loadPits(y, rd, race, tok);
   const lb = $('#lblgo'); if (lb) lb.onclick = () => loadLaps(y, rd, race, tok);
   const tb = $('#tyrego'); if (tb) tb.onclick = () => loadTyres(race, tok);
+  if (QV && $('#qvc')) onSeg(main, 'qv', v => { $('#qvc').innerHTML = v === 'map' ? chart('qgap', { items: QV.gapItems }, 'Qualifying gaps to pole for the whole grid') : chart('hbar', QV.barSpec, 'Gap to pole'); drawCharts($('#qvc')); });
 };
 async function loadPits(y, rd, race, tok) {
   const box = $('#pitbox'); if (!box) return;
@@ -3007,6 +3069,167 @@ ROUTES[ROUTES.length - 1].fn.after = () => {
       const b = store.get('bestReact', null); if (!b || ms < b) { store.set('bestReact', ms); $('#best').textContent = 'New best: ' + ms + ' ms'; }
     }
   };
+};
+
+/* ===== Trends: what suits whom, within a rules era ===== */
+const ERAS = [{ id: '2026', label: '2026 rules', from: 2026, to: 9999, note: 'New power units, active aerodynamics and smaller, lighter cars arrived for 2026.' }];
+const TR_CODE = { albert_park: 'AUS', shanghai: 'CHN', suzuka: 'JPN', miami: 'MIA', villeneuve: 'CAN', monaco: 'MON', catalunya: 'BCN', red_bull_ring: 'AUT', silverstone: 'GBR', spa: 'BEL', hungaroring: 'HUN', zandvoort: 'NED', monza: 'ITA', madring: 'MAD', baku: 'AZE', sepang: 'MAS', marina_bay: 'SIN', americas: 'USA', rodriguez: 'MEX', interlagos: 'BRA', vegas: 'LAS', losail: 'QAT', yas_marina: 'ABU' };
+const TR = { ent: 'team', met: 'both', era: ERAS[ERAS.length - 1], D: null, pick: null, trait: null };
+const TR_MIN = 8;
+const mean = a => a.length ? sum(a) / a.length : null;
+const signed = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+function pearson(xs, ys) {
+  const n = xs.length; if (n < 6) return null;
+  const mx = mean(xs), my = mean(ys); let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
+  return sxx && syy ? sxy / Math.sqrt(sxx * syy) : null;
+}
+function divCol(v, max) { const t = Math.min(1, Math.abs(v) / max); return 'color-mix(in srgb,' + (v >= 0 ? 'var(--good)' : 'var(--bad)') + ' ' + Math.round(t * 85) + '%,var(--card2))'; }
+
+/* weekend-by-weekend positions for every team and driver in the era */
+async function trendData(era) {
+  const top = Math.min(era.to, +CUR || era.from), ents = { team: new Map(), driver: new Map() }, cols = [];
+  for (let y = era.from; y <= top; y++) {
+    const [rcs, qs] = await Promise.all([seasonResults(y).catch(() => []), races(y + '/qualifying.json').catch(() => [])]);
+    const qm = new Map(qs.map(r => [+r.round, r.QualifyingResults || []]));
+    for (const r of rcs) {
+      const R = r.Results || []; if (R.length < 10) continue;
+      const cid = r.Circuit.circuitId, key = y + '-' + r.round, Q = qm.get(+r.round) || [];
+      if (!cols.find(c => c.id === cid)) cols.push({ id: cid, name: r.Circuit.circuitName, loc: r.Circuit.Location.locality, code: TR_CODE[cid] || fold(r.Circuit.Location.locality).slice(0, 3).toUpperCase() });
+      const add = (kind, id, name, colour, href, q, f) => {
+        let e = ents[kind].get(id); if (!e) ents[kind].set(id, e = { id, name, kind, href, wk: new Map() });
+        e.colour = colour; e.last = y;
+        e.wk.set(key, { cid, q, r: f });
+      };
+      const grp = (arr, f) => { const m = new Map(); arr.forEach(x => { const k = f(x); (m.get(k) || m.set(k, []).get(k)).push(x); }); return m; };
+      const fin = x => /^\d+$/.test(x.positionText || '') ? +x.position : null;
+      const teams = grp(R, x => x.Constructor.constructorId);
+      teams.forEach((rows, id) => {
+        const C = rows[0].Constructor, qq = Q.filter(x => x.Constructor.constructorId === id).map(x => +x.position);
+        add('team', id, C.name, tcYear(id, y), '#/team/' + id, mean(qq), mean(rows.map(fin).filter(v => v != null)));
+      });
+      R.forEach(x => {
+        const D = x.Driver, qd = Q.find(z => z.Driver.driverId === D.driverId);
+        add('driver', D.driverId, dname(D), tcYear(x.Constructor.constructorId, y), '#/driver/' + D.driverId, qd ? +qd.position : null, fin(x));
+      });
+    }
+  }
+  /* per entity: own averages, then each weekend as places better (+) or worse (−) than that average */
+  const tyres = await tyreData();
+  for (const kind of ['team', 'driver']) {
+    const list = [...ents[kind].values()].filter(e => e.wk.size >= TR_MIN);
+    list.forEach(e => {
+      const w = [...e.wk.values()];
+      e.aq = mean(w.map(x => x.q).filter(v => v != null)); e.ar = mean(w.map(x => x.r).filter(v => v != null));
+      e.avg = mean([e.aq, e.ar].filter(v => v != null));
+      e.d = {}; /* metric -> circuit -> mean delta */
+      for (const m of ['quali', 'race', 'both']) {
+        const by = new Map();
+        w.forEach(x => {
+          const dq = x.q != null && e.aq != null ? e.aq - x.q : null, dr = x.r != null && e.ar != null ? e.ar - x.r : null;
+          const v = m === 'quali' ? dq : m === 'race' ? dr : mean([dq, dr].filter(z => z != null));
+          if (v == null) return; (by.get(x.cid) || by.set(x.cid, []).get(x.cid)).push(v);
+        });
+        e.d[m] = new Map([...by].map(([c, a]) => [c, mean(a)]));
+      }
+      e.r = {};
+      for (const m of ['quali', 'race', 'both']) {
+        e.r[m] = {};
+        TY_METRICS.forEach(([k]) => {
+          const pts = cols.filter(c => e.d[m].has(c.id) && tyres[c.id] && tyres[c.id].score[k] != null).map(c => [tyres[c.id].score[k], e.d[m].get(c.id)]);
+          e.r[m][k] = pearson(pts.map(p => p[0]), pts.map(p => p[1]));
+        });
+      }
+    });
+    list.sort(by(e => e.avg)); ents[kind] = list;
+  }
+  return { ents, cols, tyres, seasons: top - era.from + 1 };
+}
+
+const trShort = e => e.kind === 'driver' ? e.name.split(' ').slice(-1)[0] : e.name.replace(' F1 Team', '').replace('Aston Martin', 'Aston');
+function trLabelTop(e, m, n, dir) {
+  const a = [...e.d[m]].filter(([, v]) => dir > 0 ? v > 0 : v < 0).sort(by(x => x[1] * -dir));
+  return a.slice(0, n).map(([c, v]) => (TY_NAME[c] || c) + ' ' + signed(v));
+}
+function trPattern(e, m) {
+  const f = TY_METRICS.map(([k, l]) => [k, l, e.r[m][k]]).filter(x => x[2] != null && Math.abs(x[2]) >= .4).sort(by(x => -Math.abs(x[2]))).slice(0, 2);
+  if (!f.length) return '<span class="muted">No clear pattern</span>';
+  return f.map(x => '<b>' + (x[2] > 0 ? 'High ' : 'Low ') + esc(x[1].toLowerCase()) + '</b> <span class="muted">' + signed(x[2], 2).replace(/([+−])0\./, '$1.') + '</span>').join(', ');
+}
+function trBody(T) {
+  const E = T.ents[TR.ent], m = TR.met, name = TR.ent === 'team' ? 'team' : 'driver';
+  if (!E.length) return '<div class="card empty">Not enough races yet. A ' + name + ' needs at least ' + TR_MIN + ' race weekends in this era.</div>';
+  const max = 3;
+  const heat = {
+    cols: T.cols.map(c => c.code),
+    labelW: mobile() ? 78 : 130,
+    cw: mobile() ? 28 : 0,
+    rows: E.map(e => ({
+      label: e.name, short: trShort(e), href: e.href,
+      cells: T.cols.map(c => { const v = e.d[m].get(c.id); return v == null ? null : { color: divCol(v, max), text: Math.abs(v) >= 0.5 ? signed(v, 0).replace('+0', '') : '', tc: Math.abs(v) > 2 ? '#fff' : 'var(--text)', tip: e.name + ' at ' + c.name + ': ' + signed(v) + ' places ' + (v >= 0 ? 'better' : 'worse') + ' than their own average' }; })
+    }))
+  };
+  const rheat = {
+    cols: TY_METRICS.map(x => TY_SHORT[x[0]]), labelW: heat.labelW, cw: mobile() ? 40 : 0,
+    rows: E.map(e => ({
+      label: e.name, short: trShort(e), href: e.href,
+      cells: TY_METRICS.map(([k, l]) => { const r = e.r[m][k]; return r == null ? null : { color: divCol(r, .7), text: r.toFixed(1).replace('0.', '.').replace('-', '−'), tc: Math.abs(r) > .45 ? '#fff' : 'var(--text)', tip: e.name + ': ' + (r >= 0 ? 'better' : 'worse') + ' than their own average at tracks that score high on ' + l.toLowerCase() + ' (correlation ' + r.toFixed(2) + ')' }; })
+    }))
+  };
+  /* strongest single link to feature */
+  if (!TR.pick || !E.find(e => e.id === TR.pick)) {
+    let best = null; E.forEach(e => TY_METRICS.forEach(([k]) => { const r = e.r[m][k]; if (r != null && (!best || Math.abs(r) > Math.abs(best[2]))) best = [e.id, k, r]; }));
+    TR.pick = best ? best[0] : E[0].id; TR.trait = best ? best[1] : TY_METRICS[0][0];
+  }
+  const rows = E.map(e => ({ e }));
+  let h = sec('where', 'Where they beat their own average', 'bolt',
+    '<div class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px"><b>Places better or worse than their ' + name + ' average</b>' + seg('trm', [['both', 'Qualifying and race'], ['quali', 'Qualifying'], ['race', 'Race']], m) + '</div>' +
+    chart('heat', heat, 'Places gained or lost against their own season average at each circuit') +
+    '<p class="explain">Green means they did better here than they usually do, red means worse. Numbers are places. ' + (TR.ent === 'team' ? 'A team’s figure is the average of its two cars.' : 'Race figures leave out races the driver didn’t finish.') + '</p></div>');
+  h += sec('themes', 'What suits each ' + name, 'track',
+    '<div class="card"><b>Do they like a type of track?</b>' + chart('heat', rheat, 'How each ' + name + '’s results move with each track trait') +
+    '<p class="explain">Each box links a ' + name + '’s results to a track trait. Green: they beat their own average where the trait is high. Red: they do better where it is low. Strong links start around .4. The trait scores come from the <a href="#/tracks">tyre guide</a>.</p></div>' +
+    '<div class="card" style="margin-top:12px">' + table([
+      { k: 'nm', label: name === 'team' ? 'Team' : 'Driver', cls: 'nm', val: r => r.e.name, fmt: r => sw(r.e.colour) + '<a href="' + r.e.href + '">' + esc(r.e.name) + '</a>' },
+      { k: 'best', label: 'Best tracks', cls: 'nm wrapc', val: r => r.e.name, fmt: r => esc(trLabelTop(r.e, m, 3, 1).join(', ')) },
+      { k: 'worst', label: 'Hardest tracks', cls: 'nm wrapc', val: r => r.e.name, fmt: r => esc(trLabelTop(r.e, m, 3, -1).join(', ')) },
+      { k: 'pat', label: 'Leans towards', cls: 'nm wrapc', val: r => r.e.name, fmt: r => trPattern(r.e, m) }
+    ], rows, { sort: null }) + '</div>');
+  const ent = E.find(e => e.id === TR.pick), tk = TR.trait, tn = TY_METRICS.find(x => x[0] === tk)[1];
+  h += sec('evidence', 'See the pattern', 'chart', '<div class="card"><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><select id="trent" aria-label="' + name + '">' + E.map(e => '<option value="' + esc(e.id) + '"' + (e.id === TR.pick ? ' selected' : '') + '>' + esc(e.name) + '</option>').join('') + '</select>' +
+    '<select id="trtrait" aria-label="Track trait">' + TY_METRICS.map(x => '<option value="' + x[0] + '"' + (x[0] === tk ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select></div><div id="trev">' + trScatter(T, ent, tk) + '</div></div>');
+  return h;
+}
+function trScatter(T, e, k) {
+  const m = TR.met, tn = TY_METRICS.find(x => x[0] === k)[1];
+  const pts = T.cols.filter(c => e.d[m].has(c.id) && T.tyres[c.id] && T.tyres[c.id].score[k] != null).map(c => ({ x: T.tyres[c.id].score[k], y: e.d[m].get(c.id), c }));
+  if (pts.length < 4) return '<div class="empty">Not enough circuits to plot.</div>';
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y), mx = mean(xs), my = mean(ys); let sxx = 0, sxy = 0; pts.forEach(p => { sxx += (p.x - mx) ** 2; sxy += (p.x - mx) * (p.y - my); });
+  const sl = sxx ? sxy / sxx : 0, ic = my - sl * mx, ymax = Math.max(3, Math.ceil(Math.max(...ys.map(Math.abs)))), r = e.r[m][k];
+  const spec = { xDom: [.5, 5.5], yDom: [-ymax, ymax], ratio: .55, xTicks: [1, 2, 3, 4, 5], zero: true, line: [[1, ic + sl], [5, ic + sl * 5]], pts: pts.map(p => ({ x: p.x, y: p.y, r: 6, bold: true, color: p.y >= 0 ? 'var(--good)' : 'var(--bad)', tip: p.c.name + ': ' + tn.toLowerCase() + ' ' + p.x.toFixed(1) + ' out of 5, ' + signed(p.y) + ' places vs own average', href: '#/track/' + p.c.id })) };
+  return chart('scatter', spec, e.name + ' against track ' + tn.toLowerCase()) + '<p class="explain"><b>' + esc(e.name) + '</b>: each dot is a circuit, further right means more ' + esc(tn.toLowerCase()) + '. ' + (r == null ? '' : Math.abs(r) < .25 ? 'Hardly any link here (' + r.toFixed(2).replace('0.', '.') + ').' : 'The line slopes ' + (sl > 0 ? 'up' : 'down') + ': they do ' + (sl > 0 ? 'better' : 'worse') + ' as ' + esc(tn.toLowerCase()) + ' rises (' + signed(r, 2).replace(/([+−])0\./, '$1.') + ').') + '</p>';
+}
+route(/^\/trends$/, async (p, q, tok) => {
+  if (!CUR) await loadCurrent();
+  const era = TR.era, T = await trendData(era); if (stale(tok)) return;
+  TR.D = T;
+  return '<h1 class="page">Trends</h1><p class="sub">Which tracks suit which ' + (TR.ent === 'team' ? 'teams' : 'drivers') + ', judged inside one set of rules. ' + esc(era.label) + ': ' + esc(era.note) + '</p>' +
+    '<div class="row" style="gap:10px;flex-wrap:wrap;margin:6px 0 12px">' + seg('tre', [['team', 'Teams'], ['driver', 'Drivers']], TR.ent) + '<span class="muted small">' + T.seasons + (T.seasons === 1 ? ' season' : ' seasons') + ' so far, ' + T.cols.length + ' circuits</span></div>' +
+    '<div id="trbody">' + trBody(T) + '</div>' +
+    '<div class="card" style="margin-top:12px">' + collapsible('Small samples, so treat these as leanings.', 'There are only about ' + T.cols.length + ' circuits per season, so one odd weekend (a crash, a safety car, rain) can swing a result. A pattern that holds across several traits, or across seasons, is more believable than a single strong box. Rules eras are kept apart on purpose: cars from different rules would blur the answer. Each team’s or driver’s own average sets the baseline, so a slow team that is unusually good at one circuit still shows green.') + '</div>';
+}, 'trends');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  setChips([['where', 'Where they shine'], ['themes', 'What suits them'], ['evidence', 'The pattern']]);
+  const T = TR.D; if (!T) return;
+  const redo = () => { $('#trbody').innerHTML = trBody(T); drawCharts($('#trbody')); wire(); };
+  const wire = () => {
+    const a = $('#trent'), b = $('#trtrait'); if (!a) return;
+    const upd = () => { TR.pick = a.value; TR.trait = b.value; const e = T.ents[TR.ent].find(x => x.id === TR.pick); $('#trev').innerHTML = trScatter(T, e, TR.trait); drawCharts($('#trev')); };
+    a.onchange = b.onchange = upd;
+  };
+  onSeg(main, 'tre', v => { TR.ent = v; TR.pick = null; const s = $('.sub'); if (s) s.innerHTML = s.innerHTML.replace(/Which tracks suit which \w+/, 'Which tracks suit which ' + (v === 'team' ? 'teams' : 'drivers')); redo(); });
+  onSeg(main, 'trm', v => { TR.met = v; redo(); });
+  wire();
 };
 
 Settings.apply();
