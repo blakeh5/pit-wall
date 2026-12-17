@@ -162,7 +162,7 @@ function xsBreakChart(groups, m, team) {
     const dot = c => '<i style="--c:' + c + ';height:9px;width:9px;border-radius:50%"></i>';
     return chart('dumbbell', { rows: rows.map(g => ({ label: g.label, a: A(g), b: B(g), href: g.href,
       tip: g.name + ': ' + (qf ? 'qualified ' + x1(g.a.q) + ' on average, finished ' + x1(g.a.f) : 'avg finish ' + x1(g.a.f) + ', ' + x1(g.a.o) + ' counting DNF') + ' (' + g.a.fin + ' finishes from ' + g.a.starts + ' starts)',
-      note: A(g) != null && B(g) != null ? xS(A(g) - B(g)) : '' })), min: 1, max: hi, lowerBetter: true, alt: qf ? 'Average qualifying and finishing position' : 'Average finish without and with DNF' })
+      note: A(g) != null && B(g) != null ? xS(A(g) - B(g)) : '' })).map(r => r.b == null ? Object.assign(r, { b: r.a, a: null }) : r), min: 1, max: hi, lowerBetter: true, alt: qf ? 'Average qualifying and finishing position' : 'Average finish without and with DNF' })
       + '<div class="legend"><span>' + dot('var(--cmp)') + (qf ? 'Avg qualifying' : 'Avg finish, no DNF') + '</span><span>' + dot('var(--good)') + (qf ? 'Avg finish, better' : 'With DNF, better') + '</span><span>' + dot('var(--red)') + (qf ? 'Avg finish, worse' : 'With DNF, worse') + '</span></div>';
   }
   const val = g => m === 'fr' ? g.a.finRate : g.a.ptsPer;
@@ -217,7 +217,8 @@ async function xsMount(box, mode, key) {
     const pass = o => xsSeasonOk(st.y, o.y) && (cid == null || o.ci === cid);
     const rows = mine.filter(o => pass(o) && (oid == null || (team ? o.d : o.t) === oid));
     const field = D.rows.filter(pass);
-    const desc = [xsSeasonName(st.y), cid != null ? c.cir[cid].circuitName : '', oid != null ? oName(oid) : ''].filter(Boolean).join(', ');
+    const fdesc = [xsSeasonName(st.y), cid != null ? c.cir[cid].circuitName : ''].filter(Boolean).join(', ');
+    const desc = [fdesc, oid != null ? oName(oid) : ''].filter(Boolean).join(', ');
     $('#xsnote').textContent = (desc ? desc + ' · ' : 'Every race · ') + 'results to ' + D.upTo[3].replace(/ Grand Prix$/, ' GP') + ' ' + D.upTo[0];
     const main = $('#xsmain');
     if (!rows.length) { main.innerHTML = '<div class="card empty">No races match these filters.</div>'; return; }
@@ -250,7 +251,7 @@ async function xsMount(box, mode, key) {
       const per = ys.map(y => { const l = gy[y] || [], top = Object.entries(groupBy(l, o => o.cat)).sort(by(e => -e[1].length)).slice(0, 3).map(e => e[0] + ' ' + e[1].length).join(', ');
         return { label: xyr(y), value: l.length, color: 'var(--red)', tip: y + ': ' + l.length + ' DNF/DNS' + (top ? ' (' + top + ')' : ''), href: '#/season/' + y }; });
       h += '<div class="grid g2"><div class="card"><div class="cardtitle">Reasons</div>' + xsWhyDonut(rows, field) +
-        '<p class="small muted">Inner ring: ' + esc(team ? c.con[idx].name : dlast(c.drv[idx])) + '. Outer ring: every driver in the same races' + (desc ? '' : ' over the same years') + '.</p></div>' +
+        '<p class="small muted">Inner ring: ' + esc(team ? c.con[idx].name : dlast(c.drv[idx])) + '. Outer ring: all drivers' + (fdesc ? ', ' + esc(fdesc) : ', every season') + '.</p></div>' +
         '<div class="card"><div class="cardtitle">' + (ys.length > 1 ? 'DNF and DNS by season' : 'DNF and DNS') + '</div>' + (ys.length > 1 ? chart('vbar', { items: per, h: 200, alt: 'Retirements by season' }) : '<div class="tile" style="box-shadow:none"><div class="val">' + nf.filter(o => o.start).length + '</div></div>') +
         '<div class="kv" style="margin-top:10px;grid-template-columns:repeat(4,auto 1fr)"><dt>' + abbr('DNF') + '</dt><dd>' + a.dnf + '</dd><dt>' + abbr('DNS') + '</dt><dd>' + a.dns + '</dd><dt>' + abbr('DSQ') + '</dt><dd>' + a.dsq + '</dd><dt>' + abbr('DNQ') + '</dt><dd>' + a.dnq + '</dd></div></div></div>';
       h += '<div class="card"><div class="cardtitle">Every DNF, DNS, DSQ and DNQ</div><div id="xslog">' + xsLog(rows, team, st.all) + '</div></div>';
