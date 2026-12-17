@@ -209,7 +209,8 @@ async function xsMount(box, mode, key) {
   const breaks = [['y', 'By season'], ['c', 'By track'], ['o', team ? 'By driver' : 'By team']];
   box.innerHTML = '<div class="card"><div class="xsf">' + fSeason + fTrack + fOther + '</div><p class="small muted" id="xsnote" style="margin:8px 0 0"></p></div><div id="xsmain"></div>';
 
-  const draw = () => {
+  const draw = () => { try { drawX(); } catch (e) { console.warn(e); $('#xsmain').innerHTML = '<div class="err">' + esc(String(e && e.stack || e)) + '</div>'; } };
+  const drawX = () => {
     const cid = st.c === 'all' ? null : c.ciIdx.get(st.c), oid = st.o === 'all' ? null : (team ? c.dIdx.get(st.o) : c.cIdx.get(st.o));
     const pass = o => xsSeasonOk(st.y, o.y) && (cid == null || o.ci === cid);
     const rows = mine.filter(o => pass(o) && (oid == null || (team ? o.d : o.t) === oid));
