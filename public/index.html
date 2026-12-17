@@ -639,7 +639,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261217.2314';
+const BUILD='20261217.2316';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -1776,7 +1776,7 @@ function countUp(root = document) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const run = el => {
     const to = +el.dataset.count; if (!to) return; const t0 = performance.now(), dur = Math.min(1400, 500 + to * 6);
-    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e); if (p < 1) requestAnimationFrame(step); };
+    const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e); if (p < 1) requestAnimationFrame(step); };
     el.textContent = '0'; requestAnimationFrame(step);
   };
   cntIO = cntIO || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cntIO.unobserve(e.target); run(e.target); } }), { threshold: .4 });

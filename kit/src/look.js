@@ -52,7 +52,7 @@ function countUp(root = document) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const run = el => {
     const to = +el.dataset.count; if (!to) return; const t0 = performance.now(), dur = Math.min(1400, 500 + to * 6);
-    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e); if (p < 1) requestAnimationFrame(step); };
+    const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e); if (p < 1) requestAnimationFrame(step); };
     el.textContent = '0'; requestAnimationFrame(step);
   };
   cntIO = cntIO || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cntIO.unobserve(e.target); run(e.target); } }), { threshold: .4 });
