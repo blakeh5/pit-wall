@@ -183,7 +183,7 @@ function xsBreakTable(groups, team, keyLabel) {
     { k: 'wins', label: 'Wins', n: 1, val: g => g.a.wins },
     { k: 'pod', label: abbr('Podium', 'Pod'), n: 1, cls: 'hide-m', val: g => g.a.pod },
     { k: 'pp', label: abbr('Pts', 'Pts/race'), n: 1, val: g => g.a.ptsPer, fmt: g => g.a.ptsPer == null ? '—' : g.a.ptsPer.toFixed(1) }
-  ], groups, { sort: 'sort', dir: 1 });
+  ], groups, { sort: 'name', dir: 1 });
 }
 
 /* ---------- Analysis section on a driver or team page ---------- */
