@@ -17,7 +17,7 @@ route(/^\/drivers$/, async (p, q, tok) => {
       '<div class="code">' + esc(dshort(s.Driver)) + '<span class="flagc">' + esc(C?.name || '') + '</span></div><div class="fn">' + esc(s.Driver.givenName) + '</div><div class="ln">' + esc(s.Driver.familyName) + '</div>' +
       '<div class="ds"><div><b>' + ordinal(s.position) + '</b><span>Position</span></div><div><b>' + cnt(Math.round(num(s.points)) === num(s.points) ? num(s.points) : fmtPts(s.points)) + '</b><span>Points</span></div><div><b>' + cnt(+s.wins) + '</b><span>Wins</span></div></div>' +
       '<div class="small" style="margin-top:8px;opacity:.8">' + esc(s.Driver.nationality || '') + '</div></a>'; }).join('') + '</div>');
-  h += sec('find', 'Find any driver', 'search', searchBox('dsearch', 'Search by name, e.g. Senna, Brabham, Piastri'));
+  h += sec('find', 'Find any driver', 'search', searchBox('dsearch', 'Search by name, e.g. Senna, Brabham, Piastri'), '<a class="rlink" href="#/drivers/stats">Compare drivers ›</a>');
   return h;
 }, 'drivers');
 ROUTES[ROUTES.length - 1].fn.after = () => wireSearch('dsearch', () => J('drivers.json', { ttl: 7 * DAYMS }).then(t => t.Drivers || []),
@@ -61,12 +61,13 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   h += '<div class="grid g4">' + tile(abbr('WDC', 'Titles'), titles.length, titles.map(t => t.y).join(', ') || 'none yet') + tile('Wins', wins.length, winPct + '% of ' + R.length + ' races', sparkSVG(seasonSeries(R, o => o.x.position === '1'))) +
     tile(abbr('Podium', 'Podiums'), pods.length, Math.round(pods.length / R.length * 100) + '% of races', sparkSVG(seasonSeries(R, o => isFin(o.x) && +o.x.position <= 3))) + tile(abbr('Pole', 'Poles'), poles.length, 'started from the front') +
     tile(abbr('Fastest lap', 'Fastest laps'), fls.length, 'recorded from 2004') + tile('Points', fmtPts(pts), 'points systems vary by era', sparkSVG(S.map(o => num(o.s.points)))) + tile('Best finish', R.some(o => isFin(o.x)) ? ordinal(Math.min(...R.filter(o => isFin(o.x)).map(o => +o.x.position))) : '\u2014', wins.length ? wins.length + ' times' : '') + tile(abbr('DNF', 'Retirements'), dnf.length, Math.round(dnf.length / R.length * 100) + '% of races') + '</div>';
-  const secs = [['career', 'Career'], ['mix', 'Results'], ['teams', 'Teams'], ['circuits', 'Best tracks'], ['mate', 'Teammates'], ['seasons', 'Seasons']];
-  h += jumpTiles(secs.map(([a, b], i) => [a, b, ['line', 'chart', 'car', 'track', 'swap', 'cal'][i]]));
+  const secs = [['career', 'Career'], ['mix', 'Results'], ['xs', 'Analysis'], ['teams', 'Teams'], ['circuits', 'Best tracks'], ['mate', 'Teammates'], ['seasons', 'Seasons']];
+  h += jumpTiles(secs.map(([a, b], i) => [a, b, ['line', 'chart', 'grid', 'car', 'track', 'swap', 'cal'][i]]));
   h += sec('career', 'Career summary', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Season by season</b>' + seg('dv', [['pos', 'Championship'], ['pts', 'Points'], ['wins', 'Wins']], 'pos') + '</div><div id="dvc"></div></div>');
   const mix = [['Wins', wins.length, '#C9A227'], ['Other podiums', pods.length - wins.length, '#9AA3AD'], ['Points finishes', R.filter(o => isFin(o.x) && +o.x.position > 3 && num(o.x.points) > 0).length, 'var(--good)'], ['Other finishes', R.filter(o => isFin(o.x) && +o.x.position > 3 && !num(o.x.points)).length, '#6E8CA8'], ['Did not finish', dnf.length, 'var(--grey)']];
   const posDist = Array.from({ length: 20 }, (_, i) => ({ label: String(i + 1), value: R.filter(o => isFin(o.x) && +o.x.position === i + 1).length, color: i < 3 ? posColour(i + 1) : 'var(--red)', tip: ordinal(i + 1) + ': ' + R.filter(o => isFin(o.x) && +o.x.position === i + 1).length + ' times' }));
   h += sec('mix', 'Race results', 'chart', '<div class="grid g2"><div class="card"><div class="cardtitle">Result mix</div>' + chart('donut', { parts: mix.map(([l, v, c]) => ({ label: l, value: v, color: c })), center: R.length, sub: 'races' }) + '</div><div class="card"><div class="cardtitle">Finishing positions</div>' + chart('vbar', { items: posDist, h: 200 }) + '</div></div>');
+  h += xsSection('d', '#/drivers/stats');
   const yMin = Math.min(...teams.map(t => t.from)), yMax = Math.max(...teams.map(t => t.to)) + 1;
   const trows = uniq(teams.map(t => t.C.constructorId)).map(cid => { const ts = teams.filter(t => t.C.constructorId === cid); return { label: ts[0].C.name.length > 12 && mobile() ? ts[0].C.name.slice(0, 11) + '…' : ts[0].C.name, color: tc(ts[0].C), segs: ts.map(t => ({ from: t.from, to: t.to + 1, color: tc(t.C), tip: t.C.name + ': ' + t.from + (t.to > t.from ? '–' + t.to : '') + ', ' + t.n + ' races' })) }; });
   {
@@ -99,7 +100,8 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
 function seasonSeries(R, f) { const g = groupBy(R, o => o.r.season); return Object.keys(g).sort().map(y => g[y].filter(f).length); }
 ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!DRV) return;
-  setChips([['career', 'Career'], ['mix', 'Results'], ['teams', 'Teams'], ['circuits', 'Best tracks'], ['mate', 'Teammates'], ['seasons', 'Seasons']]);
+  setChips([['career', 'Career'], ['mix', 'Results'], ['xs', 'Analysis'], ['teams', 'Teams'], ['circuits', 'Best tracks'], ['mate', 'Teammates'], ['seasons', 'Seasons']]);
+  xsMount($('#xsbox'), 'd', DRV.D.driverId);
   const drawCareer = m => {
     const rows = DRV.seasonRows.slice().sort(by(r => r.y));
     let c;
@@ -147,7 +149,7 @@ route(/^\/teams$/, async () => {
   let h = '<h1 class="page">Teams</h1><p class="sub">This year’s ' + abbr('Constructor', 'constructors') + ', and every team since 1950. Tap a team to see it in its own colours, with every line-up year by year.</p>';
   if (!list.length) h += '<div class="err" style="margin:12px 0">The team standings didn’t load (the free data service is busy). You can still search for any team below. <a href="#" onclick="event.preventDefault();Router.go()">Try again</a></div>';
   else h += sec('now', y + ' grid', 'car', '<div class="tcards">' + list.map(s => teamCard(s.Constructor, { pos: s.position, pts: fmtPts(s.points), sub: s.wins + ' win' + (s.wins === '1' ? '' : 's') + ' · ' + s.Constructor.nationality, drivers: (byTeam[s.Constructor.constructorId] || []).slice(0, 3).join(' · '), bar: Math.round(num(s.points) / max * 100) })).join('') + '</div>');
-  h += sec('find', 'Find any team', 'search', searchBox('tsearch', 'Search, e.g. Lotus, Tyrrell, Brawn'));
+  h += sec('find', 'Find any team', 'search', searchBox('tsearch', 'Search, e.g. Lotus, Tyrrell, Brawn'), '<a class="rlink" href="#/teams/stats">Compare teams ›</a>');
   return h;
 }, 'teams');
 ROUTES[ROUTES.length - 1].fn.after = () => wireSearch('tsearch', () => J('constructors.json', { ttl: 7 * DAYMS }).then(t => t.Constructors || []),
@@ -183,6 +185,7 @@ route(/^\/team\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   }
   if (!S.length && !W.length && !PARTIAL) h += '<div class="card empty">This team has no championship standings or wins on record (the constructors’ title began in 1958).</div>';
   if (S.length) { h += sec('hist', 'Championship history', 'line', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Season by season</b>' + seg('tv', [['pos', 'Position'], ['pts', 'Points'], ['wins', 'Wins']], 'pos') + '</div><div id="tvc"></div><p class="explain">Points systems have changed many times, so compare positions across eras rather than points. Tap a season to open it.</p></div>'); secs.push(['hist', 'History']); }
+  h += xsSection('t', '#/teams/stats'); secs.push(['xs', 'Analysis']);
   if (W.length) {
     const byD = Object.values(groupBy(W, o => o.x.Driver.driverId)).map(a => ({ D: a[0].x.Driver, n: a.length })).sort(by(o => -o.n));
     const byC = Object.values(groupBy(W, o => o.r.Circuit.circuitId)).map(a => ({ C: a[0].r.Circuit, n: a.length })).sort(by(o => -o.n)).slice(0, 10);
@@ -239,12 +242,13 @@ async function loadLineup(y) {
     '<div class="rgrid-leg"><span><i style="background:' + posColour(1) + '"></i>Win</span><span><i style="background:' + posColour(2) + '"></i>Podium</span><span><i style="background:' + posColour(6) + '"></i>Top 10</span><span><i style="background:' + posColour(15) + '"></i>Outside top 10</span><span><i style="border:1.5px dashed var(--line)"></i>R = retired</span></div></div>';
   box.innerHTML = h; drawCharts(box); countUp(box);
   const ob = $('#ybar button.on'); if (ob) ob.scrollIntoView({ block: 'nearest', inline: 'center' });
-  try { history.replaceState(null, '', '#/team/' + id + '?y=' + y + '&keep=1'); } catch (e) { }
+  setQ({ y, keep: 1 });
 }
 function winsPerSeason(W, S) { const g = groupBy(W, o => o.r.season); const ys = uniq(S.map(o => o.y).concat(Object.keys(g).map(Number))).sort((a, b) => a - b); return ys.map(y => ({ y, n: (g[y] || []).length })); }
 ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!TEAM) return;
   setChips(TEAM.secs);
+  xsMount($('#xsbox'), 't', TEAM.C.constructorId);
   const yb = $('#ybar'); if (yb) { yb.addEventListener('click', e => { const bt = e.target.closest('button'); if (bt) { tick(); loadLineup(+bt.dataset.y); } }); loadLineup(TEAM_Y); }
   if (!TEAM.S.length) return;
   const draw = m => {
