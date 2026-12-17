@@ -639,7 +639,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261217.2316';
+const BUILD='20261217.2317';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -3585,23 +3585,24 @@ async function xsMount(box, mode, key) {
         '<div class="kv" style="margin-top:10px;grid-template-columns:repeat(4,auto 1fr)"><dt>' + abbr('DNF') + '</dt><dd>' + a.dnf + '</dd><dt>' + abbr('DNS') + '</dt><dd>' + a.dns + '</dd><dt>' + abbr('DSQ') + '</dt><dd>' + a.dsq + '</dd><dt>' + abbr('DNQ') + '</dt><dd>' + a.dnq + '</dd></div></div></div>';
       h += '<div class="card"><div class="cardtitle">Every DNF, DNS, DSQ and DNQ</div><div id="xslog">' + xsLog(rows, team, st.all) + '</div></div>';
     }
-    main.innerHTML = h; drawCharts(main); countUp(main);
+    main.innerHTML = h; drawCharts(main); if (anim) countUp(main); anim = true;
     XS_CUR = { rows, team };
   };
-  let XS_CUR = null;
+  let XS_CUR = null, anim = true;
   const save = () => setQ({ xy: st.y, xc: st.c, xo: st.o, xb: st.b === 'y' ? null : st.b, xm: st.m === 'qf' ? null : st.m });
-  const fix = (el, fn) => { const t0 = el.getBoundingClientRect().top; fn(); const d = el.getBoundingClientRect().top - t0; if (Math.abs(d) > 2) scrollTo(scrollX, scrollY + d); };
+  /* keep the control that was used at the same spot on screen; segs are redrawn, so find them again by name */
+  const fix = (sel, fn) => { const e0 = $(sel, box), t0 = e0 ? e0.getBoundingClientRect().top : null; fn(); const e1 = $(sel, box); if (t0 == null || !e1) return; const d = e1.getBoundingClientRect().top - t0; if (Math.abs(d) > 2) scrollTo(scrollX, scrollY + d); };
   box.addEventListener('change', e => {
     const s = e.target.closest('select'); if (!s) return;
     if (s.id === 'xsy') st.y = s.value; else if (s.id === 'xsc') st.c = s.value; else if (s.id === 'xso') st.o = s.value; else return;
-    st.all = false; tick(); save(); fix(s, draw);
+    st.all = false; tick(); save(); fix('#' + s.id, draw);
   });
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-seg] button');
     if (b) {
       const g = b.parentNode.dataset.seg; if (g !== 'xsb' && g !== 'xsm') return;
       tick(); if (g === 'xsb') st.b = b.dataset.v; else st.m = b.dataset.v;
-      save(); fix(b, draw); return;
+      save(); anim = false; fix('[data-seg="' + g + '"]', draw); return;
     }
     const m = e.target.closest('.xsmore');
     if (m && XS_CUR) { tick(); st.all = true; $('#xslog').innerHTML = xsLog(XS_CUR.rows, XS_CUR.team, true); }
