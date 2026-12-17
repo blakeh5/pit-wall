@@ -88,13 +88,17 @@ const DRAW = {
   },
   donut(s, W) {
     const parts = s.parts.filter(p => p.value > 0); if (!parts.length) return '<div class="empty">No data for this chart</div>';
-    const size = Math.min(200, W * .5), r = size / 2 - 4, ir = r * .62, cx = size / 2, cy = size / 2;
+    /* optional outer ring: the comparison group, same labels, drawn paler around the subject */
+    const ring = s.ring ? s.ring.filter(p => p.value > 0) : null, rtot = ring ? sum(ring.map(p => p.value)) : 0;
+    const size = Math.min(200, W * .5), R0 = size / 2 - 4, r = ring && rtot ? R0 * .8 : R0, ir = r * .62, cx = size / 2, cy = size / 2;
     const tot = sum(parts.map(p => p.value)); let a = -Math.PI / 2;
     const arc = (r1, r2, a0, a1) => { const big = a1 - a0 > Math.PI ? 1 : 0; const p = (rr, aa) => (cx + rr * Math.cos(aa)).toFixed(2) + ' ' + (cy + rr * Math.sin(aa)).toFixed(2); return 'M' + p(r1, a0) + 'A' + r1 + ' ' + r1 + ' 0 ' + big + ' 1 ' + p(r1, a1) + 'L' + p(r2, a1) + 'A' + r2 + ' ' + r2 + ' 0 ' + big + ' 0 ' + p(r2, a0) + 'Z'; };
     let o = '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' + svgOpen(size, size);
     parts.forEach(p => { const a1 = a + (p.value / tot) * Math.PI * 2 - (parts.length > 1 ? .015 : 0); o += '<path d="' + arc(r, ir, a, Math.max(a + .001, a1 - 0.0001)) + '" fill="' + p.color + '"' + tipA(p.tip || (p.label + ': ' + p.value + ' (' + Math.round(p.value / tot * 100) + '%)')) + hrefA(p.href) + '/>'; a += (p.value / tot) * Math.PI * 2; });
     if (s.center != null) o += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" class="lbl-strong" style="font-size:22px">' + esc(s.center) + '</text>' + (s.sub ? '<text x="' + cx + '" y="' + (cy + 22) + '" text-anchor="middle">' + esc(s.sub) + '</text>' : '');
-    o += '</svg><div class="legend" style="flex-direction:column;flex:1;min-width:120px">' + parts.map(p => '<span><i style="--c:' + p.color + ';height:10px;width:10px;border-radius:3px"></i>' + esc(p.label) + ' <b style="color:var(--text)">' + p.value + '</b></span>').join('') + '</div></div>';
+    if (ring && rtot) { let b = -Math.PI / 2; ring.forEach(p => { const b1 = b + (p.value / rtot) * Math.PI * 2 - (ring.length > 1 ? .012 : 0); o += '<path d="' + arc(R0, r + 3, b, Math.max(b + .001, b1 - 0.0001)) + '" fill="' + p.color + '" opacity=".45"' + tipA((s.ringLabel ? s.ringLabel + ', ' : '') + p.label + ': ' + Math.round(p.value / rtot * 100) + '%') + '/>'; b += (p.value / rtot) * Math.PI * 2; }); }
+    const rpct = l => { if (!ring || !rtot) return ''; const p = ring.find(x => x.label === l); return ' <small>· ' + Math.round((p ? p.value : 0) / rtot * 100) + '%' + (s.ringLabel ? ' ' + esc(s.ringLabel) : '') + '</small>'; };
+    o += '</svg><div class="legend" style="flex-direction:column;flex:1;min-width:120px">' + parts.map(p => '<span><i style="--c:' + p.color + ';height:10px;width:10px;border-radius:3px"></i>' + esc(p.label) + ' <b style="color:var(--text)">' + p.value + '</b> ' + Math.round(p.value / tot * 100) + '%' + rpct(p.label) + '</span>').join('') + '</div></div>';
     return o;
   },
   dumbbell(s, W) {

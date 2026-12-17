@@ -601,3 +601,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 .lu.hl a.lu-d.on{opacity:1;font-weight:700;background:color-mix(in srgb,var(--acc) 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent);border-radius:6px}
 .lu-tl>.tile{height:100%}
 .t td.wrapc{white-space:normal;min-width:150px}
+
+/* analysis filters: three slim selects side by side */
+.xsf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.xsf.two{grid-template-columns:repeat(2,minmax(0,1fr))}.xsf select{width:100%;min-width:0;padding:6px 8px;text-overflow:ellipsis}
+#xsmain .subh:first-child{margin-top:0}.xsmore{font:inherit;font-size:.85rem;font-weight:600;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
