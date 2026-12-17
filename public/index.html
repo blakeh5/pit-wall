@@ -639,7 +639,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261217.2309';
+const BUILD='20261217.2311';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -3418,7 +3418,9 @@ function xsAgg(rows, team) {
 /* ---------- formatting ---------- */
 const x1 = v => v == null ? '—' : v.toFixed(1);
 const xP = v => v == null ? '—' : Math.round(v) + '%';
-const xS = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const xS = v => { if (v == null) return '—'; v = Math.round(v * 10) / 10; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1); };
+/* table() prints r[k] unless a column has fmt, so give value-only columns a plain fmt */
+const xtable = (cols, rows, opts) => table(cols.map(c => c.val && !c.fmt ? Object.assign({}, c, { fmt: r => { const v = c.val(r); return v == null ? '—' : esc(v); } }) : c), rows, opts);
 const xyr = y => "'" + String(y).slice(2);
 
 /* ---------- filters kept in the page link ---------- */
@@ -3478,7 +3480,7 @@ function xsLog(rows, team, all) {
     { k: 'laps', label: abbr('Laps'), n: 1, fmt: o => o.start ? o.laps + '<small class="muted">/' + o.ml + '</small>' : '—' },
     { k: 'st', label: 'Reason', cls: 'nm', val: o => o.st, fmt: o => '<span class="sw" style="--tc:' + XS_COL[o.cat] + '"></span>' + esc(o.st || 'Not given') }
   ];
-  return table(cols, shown) + (list.length > 25 && !all ? '<div class="row" style="margin-top:8px"><button class="xsmore" data-xs="all">Show all ' + list.length + '</button></div>' : '');
+  return xtable(cols, shown) + (list.length > 25 && !all ? '<div class="row" style="margin-top:8px"><button class="xsmore" data-xs="all">Show all ' + list.length + '</button></div>' : '');
 }
 
 function xsBreakChart(groups, m, team) {
@@ -3498,7 +3500,7 @@ function xsBreakChart(groups, m, team) {
 }
 
 function xsBreakTable(groups, team, keyLabel) {
-  return table([
+  return xtable([
     { k: 'name', label: keyLabel, cls: 'nm', val: g => g.sort, fmt: g => (g.color ? sw(g.color) : '') + (g.href ? '<a href="' + g.href + '">' + esc(g.name) + '</a>' : esc(g.name)) },
     { k: 'n', label: team ? 'Races' : 'Starts', n: 1, val: g => team ? g.a.races : g.a.starts },
     { k: 'q', label: abbr('Avg qualifying', 'Qual'), n: 1, val: g => g.a.q, fmt: g => x1(g.a.q) },
@@ -3654,7 +3656,7 @@ async function xsBoardMount(main, team) {
     const hi = top.length ? Math.max(...top.map(r => Math.abs(r.a[met[0]]))) : 1;
     const span = r => r.span.length > 1 ? Math.min(...r.span) + '–' + Math.max(...r.span) : String(r.span[0]);
     $('#xlc').innerHTML = top.length ? '<div class="cardtitle">' + esc(met[1]) + (lowFirst ? ', lowest first' : '') + '</div>' + chart('hbar', { items: top.map(r => ({ label: r.label, value: Math.abs(r.a[met[0]]), color: r.color, href: r.href + linkQ, raw: r.a[met[0]], tip: r.name + ' (' + span(r) + '): ' + met[3](r.a[met[0]]) + ' from ' + r.n + (team ? ' races' : ' starts') })), fmt: (v, it) => met[3](it.raw), max: met[0].endsWith('Rate') || met[0] === 'qh' ? Math.min(100, Math.ceil(hi / 10) * 10) : undefined, alt: met[1] }) : '<div class="empty">No one matches these filters.</div>';
-    $('#xlt').innerHTML = list.length ? table([
+    $('#xlt').innerHTML = list.length ? xtable([
       { k: 'name', label: team ? 'Team' : 'Driver', cls: 'nm', val: r => r.name, fmt: r => sw(r.color) + '<a href="' + r.href + linkQ + '">' + esc(r.name) + '</a>' },
       { k: 'yrs', label: 'Years', cls: 'hide-m', val: r => Math.min(...r.span), fmt: r => span(r) },
       { k: 'n', label: team ? 'Races' : 'Starts', n: 1 },
