@@ -639,7 +639,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261217.2312';
+const BUILD='20261217.2314';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -3639,7 +3639,7 @@ async function xsBoardMount(main, team) {
   const mets = XS_METRICS.filter(m => !team || m[0] !== 'qh');
   box.innerHTML = '<div class="card"><div class="xsf' + (team ? ' two' : '') + '">' + fSeason + fTrack + fTeam + '</div>' +
     '<div class="row" style="justify-content:space-between;margin-top:8px"><span class="small muted" id="xlnote"></span>' + seg('xln', [['1', 'Any'], ['10', '10+'], ['50', '50+'], ['100', '100+']], st.min) + '</div></div>' +
-    '<div class="card"><div class="row" style="margin-bottom:8px">' + xsSelect('xlm', 'Measure', mets.map(m => [m[0], m[1]]), st.m) + '</div><div id="xlc"></div><div id="xlt"></div></div>';
+    '<div class="card"><div class="row" style="margin-bottom:8px">' + xsSelect('xlm', 'Measure', mets.map(m => [m[0], m[1]]), st.m) + '</div><div id="xlchart"></div><div id="xlt"></div></div>';
   const draw = () => {
     const cid = st.c === 'all' ? null : c.ciIdx.get(st.c), oid = team || st.o === 'all' ? null : c.cIdx.get(st.o);
     const rows = D.rows.filter(o => xsSeasonOk(st.y, o.y) && (cid == null || o.ci === cid) && (oid == null || o.t === oid));
@@ -3656,7 +3656,7 @@ async function xsBoardMount(main, team) {
     const top = ranked.slice(0, 20);
     const hi = top.length ? Math.max(...top.map(r => Math.abs(r.a[met[0]]))) : 1;
     const span = r => r.span.length > 1 ? Math.min(...r.span) + '–' + Math.max(...r.span) : String(r.span[0]);
-    $('#xlc').innerHTML = top.length ? '<div class="cardtitle">' + esc(met[1]) + (lowFirst ? ', lowest first' : '') + '</div>' + chart('hbar', { items: top.map(r => ({ label: r.label, value: Math.abs(r.a[met[0]]), color: r.color, href: r.href + linkQ, raw: r.a[met[0]], tip: r.name + ' (' + span(r) + '): ' + met[3](r.a[met[0]]) + ' from ' + r.n + (team ? ' races' : ' starts') })), fmt: (v, it) => met[3](it.raw), max: met[0].endsWith('Rate') || met[0] === 'qh' ? Math.min(100, Math.ceil(hi / 10) * 10) : undefined, alt: met[1] }) : '<div class="empty">No one matches these filters.</div>';
+    $('#xlchart').innerHTML = top.length ? '<div class="cardtitle">' + esc(met[1]) + (lowFirst ? ', lowest first' : '') + '</div>' + chart('hbar', { items: top.map(r => ({ label: r.label, value: Math.abs(r.a[met[0]]), color: r.color, href: r.href + linkQ, raw: r.a[met[0]], tip: r.name + ' (' + span(r) + '): ' + met[3](r.a[met[0]]) + ' from ' + r.n + (team ? ' races' : ' starts') })), fmt: (v, it) => met[3](it.raw), max: met[0].endsWith('Rate') || met[0] === 'qh' ? Math.min(100, Math.ceil(hi / 10) * 10) : undefined, alt: met[1] }) : '<div class="empty">No one matches these filters.</div>';
     $('#xlt').innerHTML = list.length ? xtable([
       { k: 'name', label: team ? 'Team' : 'Driver', cls: 'nm', val: r => r.name, fmt: r => sw(r.color) + '<a href="' + r.href + linkQ + '">' + esc(r.name) + '</a>' },
       { k: 'yrs', label: 'Years', cls: 'hide-m', val: r => Math.min(...r.span), fmt: r => span(r) },
@@ -3670,7 +3670,7 @@ async function xsBoardMount(main, team) {
       { k: 'w', label: 'Wins', n: 1, val: r => r.a.wins },
       { k: 'pp', label: abbr('Pts', 'Pts/race'), n: 1, cls: 'hide-m', val: r => r.a.ptsPer, fmt: r => r.a.ptsPer == null ? '—' : r.a.ptsPer.toFixed(1) }
     ].concat(team ? [] : [{ k: 'qh', label: abbr('Head to head', 'H2H'), n: 1, cls: 'hide-m', val: r => r.a.qh, fmt: r => xP(r.a.qh) }]), ranked, { sort: { q: 'q', f: 'f', o: 'o', finRate: 'fr', gain: 'gain', ptsPer: 'pp', winRate: 'w', podRate: 'w', dnfRate: 'dnf', qh: 'qh' }[met[0]], dir: lowFirst ? 1 : -1 }) : '';
-    drawCharts($('#xlc'));
+    drawCharts($('#xlchart'));
   };
   const save = () => setQ({ xy: st.y, xc: st.c, xo: st.o, xn: st.min === '10' ? null : st.min, xm: st.m === 'f' ? null : st.m });
   box.addEventListener('change', e => {
