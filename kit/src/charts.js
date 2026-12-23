@@ -48,6 +48,7 @@ const DRAW = {
       if (s.endLabels && se.label !== false) { const p = pts[pts.length - 1]; ends.push({ y: Y(p[1]), t: se.label || se.name, c: se.color, bold: se.bold }); }
     });
     ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < fs + 1) ends[i].y = ends[i - 1].y + fs + 1;
+    if (ends.length && ends[ends.length - 1].y > B) { ends[ends.length - 1].y = B; for (let i = ends.length - 2; i >= 0; i--) if (ends[i + 1].y - ends[i].y < fs + 1) ends[i].y = ends[i + 1].y - fs - 1; }
     ends.forEach(e => o += txt(R + 6, e.y + 4, e.t, { fill: e.c, extra: e.bold ? ' font-weight="700"' : '' }));
     return o + '</svg>';
   },

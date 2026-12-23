@@ -623,6 +623,71 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 /* analysis filters: three slim selects side by side */
 .xsf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.xsf.two{grid-template-columns:repeat(2,minmax(0,1fr))}.xsf select{width:100%;min-width:0;padding:6px 8px;text-overflow:ellipsis}
 #xsmain .subh:first-child{margin-top:0}.xsmore{font:inherit;font-size:.85rem;font-weight:600;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+
+/* ---------- Race lab ---------- */
+.labtop h1.page{display:flex;align-items:center;gap:8px;margin-top:4px}.labtop h1 svg{color:var(--acc-text)}
+.back{display:inline-block;margin-top:14px;font-size:.84rem;font-weight:700;color:var(--acc-text);text-decoration:none}
+.labg{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.labg{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}}
+.labc{display:flex;flex-direction:column;gap:3px;text-decoration:none;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px;transition:transform .2s,box-shadow .2s}
+.labc i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--acc);color:var(--acc-ink);margin-bottom:5px}.labc b{font-size:.98rem}.labc span{font-size:.8rem;color:var(--muted);line-height:1.35}
+@media(hover:hover){.labc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.16)}}
+.labhero{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#1B1E24,#3A1418);border-radius:var(--radius);padding:16px 18px;overflow:hidden}
+.labhero svg.tart{width:130px;height:104px;flex:none}.labhero h2{margin:3px 0 4px;font-size:1.25rem}.labhero span{font-weight:700;font-size:.86rem;opacity:.85}
+@media(min-width:760px){.labhero svg.tart{width:220px;height:150px}.labhero h2{font-size:1.7rem}}
+.cvw{position:relative;width:100%;min-width:0;overflow:hidden}.cvw canvas{display:block}
+.ply{display:flex;align-items:center;gap:10px;margin-top:8px}.plb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;cursor:pointer}
+.pls{flex:1;position:relative;min-width:0;padding:4px 0}.pls input{width:100%;margin:0;accent-color:var(--acc);height:26px;display:block}.plm{position:absolute;left:0;right:0;top:0;height:5px;border-radius:3px;overflow:hidden}.plm i{position:absolute;top:0;bottom:0}
+.plr{flex:none;padding:6px 4px!important}
+.rpsel{display:flex;gap:8px;align-items:center}.rpsel select{min-width:0}.rpsel select:nth-child(2){flex:1}.rpsel .btn{white-space:nowrap;padding:8px 11px}
+.ghsel{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.ghsel label.full{display:flex;gap:8px;align-items:center;font-size:.84rem;color:var(--muted)}.ghsel label select{flex:1;min-width:0}
+.ghr{display:flex;gap:8px;align-items:center;min-width:0}.ghr i{flex:none;width:6px;align-self:stretch;border-radius:3px;background:var(--ca)}.ghr.b i{background:var(--cb)}.ghr select:first-of-type{flex:none;max-width:42%}.ghr select:last-of-type{flex:1;min-width:0}
+@media(min-width:760px){.ghsel{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.ghh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}.gp{border-left:5px solid var(--c);padding-left:9px;min-width:0}.gp.r{border-left:0;border-right:5px solid var(--c);padding:0 9px 0 0;text-align:right}
+.gp b,.gp span,.gp em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gp span{font-size:.74rem;color:var(--muted)}.gp em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.gd{text-align:center;min-width:86px}.gd b{display:block;font-size:1.4rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}.gd span{font-size:.74rem;color:var(--muted)}
+.ghg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ghg>div{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;background:var(--card2);border-radius:10px;padding:7px 9px;border-top:3px solid var(--c);font-size:.84rem}.ghg em{font-style:normal;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.ghg small{font-weight:500;color:var(--muted)}
+.gr{display:grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--text);color:var(--card);font-weight:900;font-size:.8rem}.pdl{display:block;grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.pdl i{display:block;height:100%}
+.rpgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.rpgrid{grid-template-columns:minmax(0,1fr) 270px;align-items:start}}
+.rph{display:flex;align-items:center;gap:10px}.rph b{font-size:1.2rem;font-weight:900;font-variant-numeric:tabular-nums}.rph b small{color:var(--muted);font-size:.8rem}.rph em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted)}.rpf{color:#fff;font-weight:800;font-size:.76rem;padding:3px 9px;border-radius:999px}
+.rpo{position:relative}.rpr{position:absolute;left:0;right:0;top:0;height:24px;display:grid;grid-template-columns:22px 4px 40px 20px 1fr;gap:7px;align-items:center;border:0;background:var(--card2);border-radius:6px;padding:0 8px 0 4px;cursor:pointer;transition:transform .45s ease;font-size:.84rem}.rpr b{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}.rpr i{height:15px;border-radius:2px;background:var(--tc)}.rpr strong{text-align:left}.rpr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-size:.8rem}.rpr.on{outline:2px solid var(--acc)}.rpr.out{opacity:.45}
+.ty{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ty,#888);font-size:.62rem;font-weight:900}
+.rpev{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;min-height:54px;align-content:flex-start}.rpev span{font-size:.78rem;background:var(--card2);border-left:3px solid var(--grey);border-radius:5px;padding:3px 8px}.rpev .sc{border-color:#F58220}.rpev .red,.rpev .out{border-color:var(--red)}.rpev .ot{border-color:var(--good)}.rpev .pen{border-color:#8B5CF6}.rpev .muted{border:0;background:none;padding-left:0}
+.t3ctl{margin-bottom:8px;gap:8px}.t3w{border-radius:12px}.t3hud{position:absolute;left:10px;bottom:10px;display:flex;align-items:flex-end;gap:8px;background:rgba(14,15,18,.72);color:#fff;border-radius:12px;padding:8px 12px}.t3hud b{font-size:1.5rem;font-weight:900;line-height:1;min-width:92px;font-variant-numeric:tabular-nums}.t3hud b small{font-size:.66rem;margin-left:3px;opacity:.7}.t3hud .gr{background:#fff;color:#111;height:28px;min-width:28px;font-size:1rem}.t3hud em{font-style:normal;font-weight:700;font-size:.84rem;line-height:1.2}.t3hud em small{display:block;opacity:.7;font-variant-numeric:tabular-nums}.pdl.v{width:8px;height:30px;display:flex;align-items:flex-end;background:rgba(255,255,255,.18)}.pdl.v i{width:100%}
+.rank{display:flex;flex-direction:column;gap:2px}.rank>*{display:flex;align-items:center;gap:10px;text-decoration:none;padding:8px 6px;border-radius:9px;border:0;background:none;text-align:left;width:100%}.rank a:hover,.rank button:hover{background:var(--card2)}.rank>*>b{min-width:26px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.rank span{flex:1;min-width:0}.rank strong{font-size:.92rem}.rank small{display:block;font-size:.78rem;color:var(--muted);line-height:1.3}.rank em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.rank>*+*{border-top:1px solid var(--line)}.rank.tight>*{padding:5px 4px}.rank .me{background:color-mix(in srgb,var(--acc) 12%,transparent)}.rank button{cursor:pointer}.ahl{max-height:330px;overflow-y:auto}.ahl span{display:flex;gap:8px;align-items:baseline}
+.swl{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.swl>div{background:var(--card2);border-radius:10px;padding:7px 10px;display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:.86rem}.swl b{font-size:.74rem;color:var(--muted);font-weight:600}.swl span{grid-row:2;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.swl em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:900;font-size:1.1rem;font-variant-numeric:tabular-nums}.swl .u{color:var(--good)}.swl .d{color:var(--red)}
+@media(min-width:760px){.swl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vs>div{border-top:4px solid var(--c);padding-top:6px;min-width:0}.vs>div+div{text-align:right}.vs b{display:block;font-size:2rem;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}.vs span{font-weight:700}.vs small{display:block;color:var(--muted)}.vsb{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0}
+.row select{min-width:0;flex:0 1 auto}
+.ssl{display:grid;gap:4px 24px;margin-bottom:10px}@media(min-width:760px){.ssl{grid-template-columns:1fr 1fr}}.ssl label{display:grid;grid-template-columns:104px 1fr 28px;gap:10px;align-items:center;font-size:.88rem;font-weight:600}.ssl span{border-left:4px solid var(--tc);padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssl input{accent-color:var(--tc);width:100%;height:28px;margin:0}.ssl em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.oneh{display:flex;gap:12px;align-items:center;margin:12px 0;padding:13px 15px;border-radius:var(--radius);background:color-mix(in srgb,var(--c) 14%,var(--card));border-left:6px solid var(--c)}.oneh svg{color:#C9A227;flex:none}.oneh b{display:block;font-size:1.15rem;font-weight:900}.oneh span{font-size:.86rem;color:var(--muted)}
+.onew{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:5px}.onew>div{background:var(--card2);border-top:3px solid var(--c);border-radius:7px;padding:4px 7px;min-width:0}.onew small{display:block;font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.onew b{font-size:.88rem}
+.stb{display:grid;grid-template-columns:46px 1fr;gap:5px 8px;align-items:center;margin-bottom:10px}.stb small{color:var(--muted)}.stb>div{display:flex;gap:2px;height:22px}.stb i{border-radius:5px;font-style:normal;font-size:.72rem;font-weight:800;color:#15171C;display:grid;place-items:center;min-width:0;overflow:hidden}
+.sgs>div{display:grid;grid-template-columns:52px minmax(0,1fr) auto 30px;gap:8px;align-items:center;padding:4px 0;font-size:.88rem}.sgs label{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:6px;align-items:center}.sgs input{width:100%;accent-color:var(--acc);height:28px;margin:0}.sgs em{font-style:normal;font-size:.8rem;font-variant-numeric:tabular-nums;white-space:nowrap}.cps{flex-wrap:nowrap}.cps button{padding:4px 5px!important;color:var(--text)!important}.cps button.on{background:var(--text)!important;box-shadow:none!important}.cps button.on .ty{color:var(--card)}.rm{border:0;background:none;font-size:1.3rem;color:var(--muted);cursor:pointer;height:30px}
+.ck{display:inline-flex;align-items:center;gap:7px;font-size:.88rem;font-weight:600}.ck input{width:18px;height:18px;accent-color:var(--acc)}
+.ahc{display:grid;gap:8px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}.ahc label{font-size:.76rem;color:var(--muted);display:grid;gap:3px}.ahc select{width:100%;min-width:0}.ahc .full{grid-column:1/-1}.ahc .full:empty{display:none}.pill{cursor:pointer;font-family:inherit}button.pill{padding:5px 11px;font-size:.8rem;color:var(--text)}
+@media(min-width:760px){.ahc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.labtop h1.page{font-size:1.45rem}.labtop h1.page:after{display:none!important}
+.rank>*>span:not(.badge){flex:1;min-width:0}.rank .badge{flex:none}
+.g3s{grid-template-columns:repeat(3,minmax(0,1fr))}.g3s .tile .val{font-size:1.2rem}
+.pls input,.ssl input,.sgs input{-webkit-appearance:none;appearance:none;background:none}.pls input::-webkit-slider-runnable-track,.ssl input::-webkit-slider-runnable-track,.sgs input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--line)}.pls input::-moz-range-track,.ssl input::-moz-range-track,.sgs input::-moz-range-track{height:5px;border-radius:3px;background:var(--line)}
+.pls input::-webkit-slider-thumb,.ssl input::-webkit-slider-thumb,.sgs input::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;margin-top:-7px;border-radius:50%;background:var(--tc,var(--acc));border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}.pls input::-moz-range-thumb,.ssl input::-moz-range-thumb,.sgs input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--tc,var(--acc));border:2px solid var(--card)}
+/* stories */
+.stc{display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;gap:3px;text-decoration:none;color:#fff;border-radius:var(--radius);padding:13px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 75%,#000),var(--d) 75%);position:relative;overflow:hidden}.stc em{position:absolute;right:8px;top:-4px;font-style:italic;font-weight:900;font-size:3.2rem;opacity:.2}.stc b{font-size:1.08rem;font-weight:900;line-height:1.15}.stc span{font-size:.8rem;opacity:.88;line-height:1.3}
+.scf{position:sticky;top:calc(var(--bar-h) + 6px);z-index:5}.scf .card{box-shadow:0 8px 24px rgba(0,0,0,.18);margin:0}.scs{padding:20px 0 12vh}.sst{min-height:46vh;padding:14px 16px;margin:0 0 10px;border-radius:var(--radius);background:var(--card);border-left:5px solid var(--line);opacity:.45;transition:opacity .3s,border-color .3s;display:flex;flex-direction:column;justify-content:center}.sst.on{opacity:1;border-color:var(--acc)}.sst h3{margin:0 0 6px;font-size:1.2rem}.sst p{margin:0;font-size:1.02rem;line-height:1.55}
+@media(min-width:900px){.scr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}.scf{top:90px}.scs{padding:8vh 0 34vh}.sst{min-height:38vh}}
+/* games */
+.gdl{display:grid;gap:4px;margin-top:6px}.gdl button{display:flex;justify-content:space-between;border:0;background:var(--card2);border-radius:8px;padding:10px 12px;font-weight:600;cursor:pointer;text-align:left}.gdl small{color:var(--muted);font-weight:400}
+.gdw{margin-top:12px}.gdw>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}.gdw span{background:var(--card2);border-radius:7px;padding:4px 7px;font-weight:800;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gdw small{display:block;font-weight:500;font-size:.64rem;opacity:.75}.gdw .y,.gk.y{background:#1F8A4C;color:#fff}.gdw .n,.gk.n{background:#D9A21B;color:#1b1400}.gk{border-radius:5px;padding:1px 6px;font-weight:700}
+@media(min-width:760px){.gdw>div{grid-template-columns:1fr 1.5fr repeat(5,1fr)}}
+.cqa{display:grid;place-items:center;height:250px;overflow:hidden}.cqa svg{width:230px;height:230px}.cqt i{width:100%!important;animation:cqt 10s linear forwards}@keyframes cqt{to{width:0}}.cqo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.cqo button{min-height:52px;border:1px solid var(--line);background:var(--card2);border-radius:12px;font-weight:700;cursor:pointer}.cqo .y{background:#1F8A4C;color:#fff}.cqo .x{background:var(--red);color:#fff}
+.cqr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}.cqr a{text-align:center;text-decoration:none;font-size:.68rem;border-radius:9px;padding:5px;background:var(--card2);min-width:0}.cqr svg{width:100%;height:44px}.cqr .y svg{color:var(--good)}.cqr .x svg{color:var(--red)}.cqr span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpp{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.tpp>button{border:2px solid var(--c);background:none;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}.tpp>button.on{background:var(--c);color:#fff}.tpp form{display:flex;gap:6px}.tpp input{width:128px}.lnk{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:.8rem;padding:8px 0 0;cursor:pointer}
+.tpf{display:grid;gap:7px}.tpf label{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;font-weight:700;font-size:.88rem;border-left:5px solid var(--tc);padding-left:9px}.tpf.two label{grid-template-columns:52px 1fr}@media(min-width:760px){.tpf{grid-template-columns:repeat(4,1fr)}.tpf.two{grid-template-columns:repeat(2,1fr)}}.tpch{border-left:4px solid var(--tc);padding-left:6px;font-weight:600}
+details.card summary{cursor:pointer}
+.rank .sw{display:inline-block;width:4px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:7px;background:var(--tc,var(--grey));flex:none}
+.tpf select{min-width:0;width:100%}.tpf label{min-width:0}
+.g3s{margin-bottom:12px}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem('pw.theme')||'"system"');var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.size=JSON.parse(localStorage.getItem('pw.size')||'"normal"')}catch(e){}</script>
 </head>
@@ -631,7 +696,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <nav id="bar" aria-label="Main"><div class="wrap">
   <a id="barlogo" href="#/" aria-label="Pit Wall home"></a>
   <div class="tabs-wrap"><div id="tabs">
-    <a href="#/" data-tab="home">Home</a><a href="#/season" data-tab="season">Season</a><a href="#/drivers" data-tab="drivers">Drivers</a><a href="#/teams" data-tab="teams">Teams</a><a href="#/tracks" data-tab="tracks">Tracks</a><a href="#/records" data-tab="records">Records</a><a href="#/trends" data-tab="trends">Trends</a><a href="#/guide" data-tab="more">Guide</a><a href="#/settings" data-tab="set">Settings</a>
+    <a href="#/" data-tab="home">Home</a><a href="#/season" data-tab="season">Season</a><a href="#/drivers" data-tab="drivers">Drivers</a><a href="#/teams" data-tab="teams">Teams</a><a href="#/tracks" data-tab="tracks">Tracks</a><a href="#/records" data-tab="records">Records</a><a href="#/trends" data-tab="trends">Trends</a><a href="#/lab" data-tab="lab">Race lab</a><a href="#/games" data-tab="games">Games</a><a href="#/guide" data-tab="more">Guide</a><a href="#/settings" data-tab="set">Settings</a>
   </div><div class="tabs-more" aria-hidden="true">›</div></div>
   <div id="sidesecs" aria-label="On this page"></div>
 </div></nav>
@@ -639,7 +704,7 @@ a.lu-d{text-decoration:none;color:var(--text);font-size:.86rem;line-height:1.25}
 <main id="main"></main>
 <button id="newver">New version available, tap to refresh</button>
 <script>
-const BUILD='20261217.2317';
+const BUILD='20261223.1140';
 /* ===== Pit Wall core: utils, settings, haptics, cache, data, router, header ===== */
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -978,6 +1043,7 @@ const GLOSS = {
   'Asphalt abrasion': 'How rough the track surface is, and so how much it wears the tyres. From Pirelli’s race preview: Low, Medium or High.',
   'Asphalt grip': 'How much grip the track surface itself offers. From Pirelli’s race preview: Low, Medium or High.'
 };
+Object.assign(GLOSS, { 'Win probability': 'The chance of winning the race, worked out at the end of each lap from position, gaps, pace, stops and form.', 'Ghost lap': 'Two laps from different times shown on the circuit together, as if the cars were racing.', Interval: 'The time gap to the car directly ahead.', Apex: 'The slowest, innermost point of a corner.', 'Safety car': 'A car that slows and bunches up the field while the track is cleared.', VSC: 'Virtual safety car: every driver must slow to a set pace, and the gaps between them stay about the same.' });
 const abbr = (k, label) => '<abbr data-g="' + esc(k) + '" tabindex="0">' + esc(label || k) + '</abbr>';
 
 /* ---------- Tooltip + glossary pop ---------- */
@@ -1121,14 +1187,14 @@ const Router = {
 };
 const stale = tok => tok !== Router.token;
 function footer() {
-  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/TracingInsights/RaceData" target="_blank" rel="noopener">TracingInsights RaceData</a>, <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
+  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/TracingInsights" target="_blank" rel="noopener">TracingInsights</a>, <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
 }
 
 /* ---------- Header behaviour ---------- */
 function setupHeader() {
   $('#banner .biglogo').innerHTML = logoSVG(); $('#barlogo').innerHTML = logoSVG();
   /* icons for the desktop sidebar (hidden in the mobile tab bar) */
-  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', trends: 'chart', more: 'book', set: 'cog' };
+  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', trends: 'chart', lab: 'lab', games: 'game', more: 'book', set: 'cog' };
   $$('#tabs a').forEach(a => { if (TI[a.dataset.tab]) a.insertAdjacentHTML('afterbegin', icon(TI[a.dataset.tab], 'ti', 18)); });
   const io = new IntersectionObserver(([e]) => document.body.classList.toggle('condensed', !e.isIntersecting), { threshold: 0 });
   io.observe($('#banner'));
@@ -1479,6 +1545,7 @@ const DRAW = {
       if (s.endLabels && se.label !== false) { const p = pts[pts.length - 1]; ends.push({ y: Y(p[1]), t: se.label || se.name, c: se.color, bold: se.bold }); }
     });
     ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < fs + 1) ends[i].y = ends[i - 1].y + fs + 1;
+    if (ends.length && ends[ends.length - 1].y > B) { ends[ends.length - 1].y = B; for (let i = ends.length - 2; i >= 0; i--) if (ends[i + 1].y - ends[i].y < fs + 1) ends[i].y = ends[i + 1].y - fs - 1; }
     ends.forEach(e => o += txt(R + 6, e.y + 4, e.t, { fill: e.c, extra: e.bold ? ' font-weight="700"' : '' }));
     return o + '</svg>';
   },
@@ -2281,6 +2348,7 @@ route(/^\/$/, async (p, q, tok) => {
   const tmax = num(csl[0]?.points) || 1;
   h += band(y + ' teams', 'car', null, '<a class="rlink" href="#/teams">All teams ›</a>');
   h += '<div class="tcards">' + csl.map(c => teamCard(c.Constructor, { pos: c.position, pts: fmtPts(c.points), sub: c.wins + ' win' + (c.wins === '1' ? '' : 's'), drivers: (byTeam[c.Constructor.constructorId] || []).slice(0, 3).join(' · '), bar: Math.round(num(c.points) / tmax * 100) })).join('') + '</div>';
+  h += band('Race lab', 'lab', null, '<a class="rlink" href="#/lab">Everything in the lab ›</a>') + '<div class="labg">' + [['#/lab/replay', 'Race replay', 'Watch every car', 'play'], ['#/lab/season', 'Season simulator', 'Who wins the next title?', 'dice'], ['#/lab/ghost', 'Ghost laps', 'Two laps, one circuit', 'ghost'], ['#/games', 'Games', 'Today’s mystery driver', 'game']].map(([hr, n, d, ic]) => '<a class="labc" href="' + hr + '"><i>' + icon(ic, '', 24) + '</i><b>' + n + '</b><span>' + d + '</span></a>').join('') + '</div>';
   h += band('Explore', 'globe') + '<div class="jumps" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
     [['#/records', 'Lap records', 'timer'], ['#/tracks', 'Every circuit', 'track'], ['#/drivers', 'Driver profiles', 'helmet'], ['#/teams', 'Team histories', 'car'], ['#/drivers/stats', 'Driver stats', 'chart'], ['#/teams/stats', 'Team stats', 'grid'], ['#/season/' + y, 'Season ' + y, 'cal'], ['#/guide', 'How it works', 'info']]
       .map(([hr, l, ic]) => '<a href="' + hr + '">' + icon(ic) + l + '</a>').join('') + '</div>';
@@ -2461,6 +2529,7 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
       tile(abbr('Fastest lap'), fl ? esc(fl.FastestLap.Time?.time || '') : '—', fl ? esc(dname(fl.Driver)) + ', lap ' + fl.FastestLap.lap : 'not recorded before 2004') +
       tile('Finishers', R.filter(fin).length + '<small>/' + n + '</small>', R.filter(x => !fin(x)).length + ' didn’t finish') +
       tile('Biggest climb', gained && gained.g > 0 ? '+' + gained.g : '—', gained && gained.g > 0 ? esc(dname(gained.x.Driver)) + ', ' + ordinal(gained.x.grid) + ' to ' + ordinal(gained.x.position) : '') + '</div>';
+    h += '<div id="lablinks" class="jumps"></div>';
     h += jumpTiles([['result', 'Result', 'flag'], ['gained', 'Places gained', 'swap'], ['quali', 'Qualifying', 'timer'], ['laps', 'Fastest laps', 'bolt'], ['pits', 'Pit stops', 'pit'], ['lbl', 'Lap by lap', 'line']].concat(y >= 2023 ? [['tyres', 'Tyres', 'tyre']] : []).concat(sr[0] ? [['sprint', 'Sprint', 'flag']] : []));
     h += sec('result', 'Race result', 'flag', '<div class="card">' + table([
       { k: 'pos', label: abbr('Pos'), n: 1, val: r => fin(r) ? +r.position : 99 + +r.position, fmt: r => fin(r) ? r.position : esc(r.positionText) },
@@ -2473,6 +2542,7 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
       { k: 'pts', label: abbr('Pts'), n: 1, val: r => num(r.points), fmt: r => fmtPts(r.points) }
     ], R, { sort: 'pos', dir: 1 }) + '</div>');
     secs.push(['result', 'Result']);
+    if (y >= 1982) { h += sec('wp', 'Win probability', 'line', '<div id="wpbox">' + loading('Working out the odds…') + '</div>'); secs.push(['wp', 'Win probability']); }
     const gr = R.filter(x => fin(x));
     h += sec('gained', 'Places gained and lost', 'swap', '<div class="card">' + chart('dumbbell', {
       min: 1, max: n, lowerBetter: true, tfmt: v => ordinal(v),
@@ -2510,7 +2580,7 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
   }
   if (race) {
     h += sec('pits', 'Pit stops', 'pit', y >= 2011 ? '<div id="pitbox">' + loading('Loading pit stops…') + '</div>' : '<div class="card empty">Pit stop data starts in 2011.</div>'); secs.push(['pits', 'Pit stops']);
-    h += sec('lbl', 'Lap by lap', 'line', y >= 1996 ? '<div class="card" id="lblbox"><p class="small muted">Every driver’s position and lap time, lap by lap. This needs a dozen or so requests, so it loads when you ask.</p><button class="btn pri" id="lblgo">' + icon('line', '', 16) + ' Load lap-by-lap charts</button></div>' : '<div class="card empty">Lap-by-lap timing starts in 1996.</div>'); secs.push(['lbl', 'Lap by lap']);
+    h += sec('lbl', 'Lap by lap', 'line', y >= 1982 ? '<div class="card" id="lblbox"><p class="small muted">Every driver’s position and lap time, lap by lap.</p><button class="btn pri" id="lblgo">' + icon('line', '', 16) + ' Load lap-by-lap charts</button></div>' : '<div class="card empty">Lap-by-lap timing starts in 1982.</div>'); secs.push(['lbl', 'Lap by lap']);
     if (y >= 2023) { h += sec('tyres', 'Tyre strategy', 'tyre', '<div class="card" id="tyrebox"><p class="small muted">Tyre stints from OpenF1.</p><button class="btn pri" id="tyrego">' + icon('tyre', '', 16) + ' Load tyre strategy</button></div>'); secs.push(['tyres', 'Tyres']); }
     if (sr[0]) {
       h += sec('sprint', 'Sprint', 'flag', '<div class="card">' + table([
@@ -2531,6 +2601,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
   setChips(RACE.secs);
   const { y, rd, race } = RACE, tok = Router.token;
   if (y >= 2011) loadPits(y, rd, race, tok);
+  loadWP(y, rd, race, tok); labLinks(y, rd);
   const lb = $('#lblgo'); if (lb) lb.onclick = () => loadLaps(y, rd, race, tok);
   const tb = $('#tyrego'); if (tb) tb.onclick = () => loadTyres(race, tok);
   if (QV && $('#qvc')) onSeg(main, 'qv', v => { $('#qvc').innerHTML = v === 'map' ? chart('qgap', { items: QV.gapItems }, 'Qualifying gaps to pole for the whole grid') : chart('hbar', QV.barSpec, 'Gap to pole'); drawCharts($('#qvc')); });
@@ -2673,7 +2744,7 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const mix = [['Wins', wins.length, '#C9A227'], ['Other podiums', pods.length - wins.length, '#9AA3AD'], ['Points finishes', R.filter(o => isFin(o.x) && +o.x.position > 3 && num(o.x.points) > 0).length, 'var(--good)'], ['Other finishes', R.filter(o => isFin(o.x) && +o.x.position > 3 && !num(o.x.points)).length, '#6E8CA8'], ['Did not finish', dnf.length, 'var(--grey)']];
   const posDist = Array.from({ length: 20 }, (_, i) => ({ label: String(i + 1), value: R.filter(o => isFin(o.x) && +o.x.position === i + 1).length, color: i < 3 ? posColour(i + 1) : 'var(--red)', tip: ordinal(i + 1) + ': ' + R.filter(o => isFin(o.x) && +o.x.position === i + 1).length + ' times' }));
   h += sec('mix', 'Race results', 'chart', '<div class="grid g2"><div class="card"><div class="cardtitle">Result mix</div>' + chart('donut', { parts: mix.map(([l, v, c]) => ({ label: l, value: v, color: c })), center: R.length, sub: 'races' }) + '</div><div class="card"><div class="cardtitle">Finishing positions</div>' + chart('vbar', { items: posDist, h: 200 }) + '</div></div>');
-  h += xsSection('d', '#/drivers/stats');
+  h += xsSection('d', '#/drivers/stats') + '<div id="dlab" class="jumps"></div>';
   const yMin = Math.min(...teams.map(t => t.from)), yMax = Math.max(...teams.map(t => t.to)) + 1;
   const trows = uniq(teams.map(t => t.C.constructorId)).map(cid => { const ts = teams.filter(t => t.C.constructorId === cid); return { label: ts[0].C.name.length > 12 && mobile() ? ts[0].C.name.slice(0, 11) + '…' : ts[0].C.name, color: tc(ts[0].C), segs: ts.map(t => ({ from: t.from, to: t.to + 1, color: tc(t.C), tip: t.C.name + ': ' + t.from + (t.to > t.from ? '–' + t.to : '') + ', ' + t.n + ' races' })) }; });
   {
@@ -2708,6 +2779,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!DRV) return;
   setChips([['career', 'Career'], ['mix', 'Results'], ['xs', 'Analysis'], ['teams', 'Teams'], ['circuits', 'Best tracks'], ['mate', 'Teammates'], ['seasons', 'Seasons']]);
   xsMount($('#xsbox'), 'd', DRV.D.driverId);
+  Promise.all([dataFile('ratings.json'), dataFile('style.json')]).then(([R, S]) => { const b = $('#dlab'), id = DRV.D.driverId; if (!b) return; const r = R.d.findIndex(d => d.id === id), s = S.d.some(d => d.id === id); b.innerHTML = (r >= 0 ? '<a href="#/lab/ratings?a=' + id + (id === 'fangio' ? '&b=max_verstappen' : '') + '">' + icon('star') + ordinal(r + 1) + ' in all-time ratings</a>' : '') + (s ? '<a href="#/lab/styles?a=' + id + '">' + icon('print') + 'Driving style</a>' : ''); if (!b.innerHTML) b.remove(); }).catch(() => { });
   const drawCareer = m => {
     const rows = DRV.seasonRows.slice().sort(by(r => r.y));
     let c;
@@ -2981,6 +3053,7 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
     tile(abbr('Lap record', 'Race lap record'), recR ? fmtLap(recR.s) : '—', recR ? esc(dname(recR.x.Driver)) + ', ' + recR.r.season : 'no lap data (pre-2004)', F.length > 1 ? sparkSVG(F.map(o => -o.s)) : '') +
     tile(abbr('Pole time', 'Fastest pole'), recP ? fmtLap(recP.s) : '—', recP ? esc(dname(recP.x.Driver)) + ', ' + recP.r.season : 'no qualifying times', Pq.length > 1 ? sparkSVG(Pq.map(o => -o.s), 'var(--grey)') : '') +
     tile('Most wins', byD[0] ? byD[0].n : 0, byD[0] ? esc(dname(byD[0].D)) : '') + '</div>';
+  h += '<div id="tlab" class="jumps"></div>';
   const secs = [];
   const ms = mapSection(C); if (ms) { h += ms; secs.push(['map', 'Track map']); }
   const ts = tyreSection(id, TYD);
@@ -3009,6 +3082,7 @@ route(/^\/track\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
 }, 'tracks');
 ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!TRACK) return; setChips(TRACK.secs);
+  TEL.races('q').then(L => { const b = $('#tlab'), o = L.find(x => x.cir === TRACK.C.circuitId); if (!b) return; if (!o) { b.remove(); return; } b.innerHTML = '<a href="#/lab/3d/' + o.cir + '">' + icon('cube') + 'Circuit in 3D</a><a href="#/lab/3d/' + o.cir + '?ride=1">' + icon('play') + 'Ride a lap</a><a href="#/lab/ghost?a=' + o.y + '-' + o.r + '-AAA">' + icon('ghost') + 'Ghost laps</a>'; }).catch(() => { });
   if ($('#tmapc')) {
     const t = mapFor(TRACK.C), redraw = () => tmDraw(t, TRACK.C);
     onSeg(main, 'tml', v => { TM.layer = v; redraw(); });
@@ -3108,11 +3182,13 @@ route(/^\/guide$/, async () => {
   return '<h1 class="page">How it works</h1><p class="sub">Data sources, coverage and navigation.</p>' +
     sec('data', 'Data sources', 'info', q('History stored with the site', '<p>Every season, result, qualifying session, standings table, lap chart and pit stop back to 1950 is stored with Pit Wall itself, taken from the <b>TracingInsights RaceData</b> copy of the Ergast database. A job checks for new results twice a day, so a race appears within about half a day.</p>') +
       q('Live sources', '<p><b>Jolpica F1</b> (the successor to Ergast) fills the gap between a race finishing and the next update, and supplies upcoming session times. <b>OpenF1</b> adds tyre strategy and track evolution from 2023 on. <b>Pirelli</b> publishes the asphalt ratings in the tyre guide. Your browser asks these services directly.</p>') +
-      q('How far back each kind of data goes', '<div class="tscroll"><table class="t"><tbody><tr><td>Results, standings, grid</td><td class="n">1950 on</td></tr><tr><td>Constructors’ championship</td><td class="n">1958 on</td></tr><tr><td>Qualifying times</td><td class="n">patchy before 2003</td></tr><tr><td>Lap-by-lap positions and times</td><td class="n">1996 on</td></tr><tr><td>Fastest lap of each race</td><td class="n">2004 on</td></tr><tr><td>Pit stops</td><td class="n">2011 on</td></tr><tr><td>Sprints</td><td class="n">2021 on</td></tr><tr><td>Tyre stints</td><td class="n">2023 on</td></tr></tbody></table></div>')) +
+      q('How far back each kind of data goes', '<div class="tscroll"><table class="t"><tbody><tr><td>Results, standings, grid</td><td class="n">1950 on</td></tr><tr><td>Constructors’ championship</td><td class="n">1958 on</td></tr><tr><td>Qualifying times</td><td class="n">patchy before 2003</td></tr><tr><td>Lap-by-lap positions and times</td><td class="n">1982 on</td></tr><tr><td>Fastest lap of each race</td><td class="n">2004 on</td></tr><tr><td>Pit stops</td><td class="n">2011 on</td></tr><tr><td>Sprints</td><td class="n">2021 on</td></tr><tr><td>Tyre stints on race pages</td><td class="n">2023 on</td></tr><tr><td>Win probability</td><td class="n">1982 on</td></tr><tr><td>Title odds by round</td><td class="n">1991 on</td></tr><tr><td>Replays, ghost laps, 3D circuits</td><td class="n">2018 on</td></tr><tr><td>Overtakes in replays</td><td class="n">2026 on</td></tr></tbody></table></div>')) +
     sec('speed', 'Speed and storage', 'bolt', q('First visit', '<p>The first page you open downloads the whole history once (about half a megabyte) and keeps it on your device, so every page after that opens straight away and works without the live services. It updates itself when new results are published.</p><p>You can clear the saved data in <a href="#/settings">Settings</a>.</p>')) +
     sec('caveats', 'Notes on the numbers', 'chart', q('Points across eras', '<p>The points system has changed many times (a win was worth 8, 9, 10 and now 25 points), so compare championship positions, wins and podiums across eras rather than points.</p>') +
       q('Lap records', '<p>A circuit’s lap record here is the fastest race lap in the data, from 2004 on. Tracks get re-profiled, so a record can belong to an older layout. Pole records use the fastest qualifying lap of whoever took pole.</p>') +
       q('Driver and team analysis', '<p>Averages use championship races only; sprints are left out. Qualifying position comes from qualifying results from 1994 on and from the starting grid before that. Average finish counts classified finishes only; average result also counts retirements, ranked behind the finishers by laps completed. Reasons for a DNF or DNS are the official retirement notes, grouped into broad types; some recent races only say “Retired”.</p>') +
+      q('Models and simulators', '<p>Win probability, title odds, ratings and the simulators are estimates. Each page shows how the model did when it was tested on races or seasons it hadn’t seen. They don’t know about weather forecasts, upgrades or team orders.</p>') +
+      q('Car data', '<p>Replays, ghost laps, 3D circuits and driving styles use the timing feed’s car data, shrunk to fit a phone. Cars report their position and speed about four times a second, so small details between those points are smoothed.</p>') +
       q('Poles', '<p>Career pole counts use starting first on the grid, which matches pole in almost every case. Grid penalties can occasionally move the pole sitter back.</p>')) +
     sec('use', 'Navigation', 'grid', q('Tips', '<ul><li>Tap any chart point or bar for details; many open the race, driver or team.</li><li>Tap a table heading to sort (biggest first, tap again to flip).</li><li>Dotted-underlined words explain themselves when tapped.</li><li>Use the chips under the menu to jump around long pages.</li><li>Settings has dark mode, larger text and vibration.</li></ul>')) +
     '<div class="card small muted">Pit Wall is an unofficial fan project. It stores only your settings and cached race data, on your device. Nothing personal is collected.</div>';
@@ -3690,6 +3766,847 @@ route(/^\/drivers\/stats$/, xsBoard(false), 'drivers');
 ROUTES[ROUTES.length - 1].fn.after = main => xsBoardMount(main, false);
 route(/^\/teams\/stats$/, xsBoard(true), 'teams');
 ROUTES[ROUTES.length - 1].fn.after = main => xsBoardMount(main, true);
+
+/* ===== Race lab: telemetry loader, hub, shared canvas and player pieces ===== */
+Object.assign(IC, {
+  play: '<path d="M7 4l13 8-13 8z"/>', cube: '<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>', dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9v.01M15 15v.01M15 9v.01M9 15v.01"/>',
+  ghost: '<path d="M5 21V10a7 7 0 0 1 14 0v11l-3-2-2 2-2-2-2 2-2-2z"/><path d="M10 10v.5M14 10v.5"/>', print: '<path d="M7 11a5 5 0 0 1 10 0c0 5-1 8-2 10M10 21c1-3 2-6 2-10M4 14c1-2 0-4 1-6a8 8 0 0 1 14 0M7 19c.6-2 1-4 1-5"/>',
+  lab: '<path d="M9 3h6M10 3v6l-6 10a1.5 1.5 0 0 0 1.300 2h13.400a1.500 1.500 0 0 0 1.300-2l-6-10V3M7 15h10"/>', game: '<rect x="2" y="7" width="20" height="11" rx="5.500"/><path d="M7 10.500v4M5 12.500h4M15.500 11.500v.01M18 13.500v.01"/>'
+});
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TELA = (() => { const o = {}; let k = 0; for (let c = 35; c < 127; c++) if (c !== 92) o[String.fromCharCode(c)] = k++; return o; })();
+const TEL = {
+  ix: null,
+  async index() { if (!this.ix) { const r = await fetch('data/tel/index.json?v=' + BUILD); if (!r.ok) throw new Error('Telemetry list not found'); this.ix = await r.json(); } return this.ix; },
+  async file(name) {
+    const key = 'tel1:' + name, hit = await Cache.get(key); if (hit) return hit.d;
+    const r = await fetch('data/tel/' + name + '.json'); if (!r.ok) throw new Error('No telemetry for this race');
+    const d = await r.json(); await Cache.set(key, { t: Date.now(), d }); return d;
+  },
+  /* newest first: [{y, r, name, cir, date}] for races that have the wanted file */
+  async races(kind) {
+    const [ix, c] = await Promise.all([this.index(), LOCAL.load()]), out = [];
+    Object.keys(ix).forEach(y => ix[y].forEach(([r, k]) => { if (!k.includes(kind)) return; const i = (c.years[y] || []).find(j => c.R[j][1] === r); if (i == null) return; out.push({ y: +y, r, name: c.R[i][3], cir: c.CIK[c.R[i][2]], date: c.R[i][4], i }); }));
+    return out.sort((a, b) => b.y - a.y || b.r - a.r);
+  }
+};
+const DATA1 = {};
+async function dataFile(n) { if (!DATA1[n]) DATA1[n] = fetch('data/' + n + '?v=' + BUILD).then(r => { if (!r.ok) throw new Error('Could not load ' + n); return r.json(); }).catch(e => { delete DATA1[n]; throw e; }); return DATA1[n]; }
+const gpShort = n => n.replace(/ Grand Prix$/, '').replace(/^Bahrain Grand Prix in Malaysia$/, 'Bahrain (Sepang)');
+const drvOf = (c, id) => c.drv[c.dIdx.get(id)] || { driverId: id, familyName: id, givenName: '' };
+const teamName = (c, id) => (c.con[c.cIdx.get(id)]?.name || id).replace(/ F1 Team$/, '').replace(/^RB$/, 'Racing Bulls');
+const labTop = (title, sub, ic) => '<div class="labtop"><a class="back" href="#/lab">‹ Race lab</a><h1 class="page">' + icon(ic || 'lab', '', 22) + title + '</h1><p class="sub">' + sub + '</p></div>';
+const legible = col => { const dark = document.documentElement.dataset.theme === 'dark', L = lumC(col); return dark ? (L < .09 ? mixC(col, '#ffffff', .45) : col) : (L > .5 ? mixC(col, '#000000', .35) : col); };
+/* second colour when two laps are from the same team */
+function pairCols(a, b) { const A = legible(a); let B = legible(b); const d = hexRGB(A).reduce((s, v, i) => s + Math.abs(v - hexRGB(B)[i]), 0); if (d < 110) B = document.documentElement.dataset.theme === 'dark' ? '#F4F5F7' : '#15171C'; return [A, B]; }
+
+function fitCanvas(cv, h) {
+  const w = Math.floor(cv.parentNode.clientWidth), r = Math.min(2.5, devicePixelRatio || 1); cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = Math.round(w * r); cv.height = Math.round(h * r);
+  const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); return [g, w, h];
+}
+/* copy of a finished background, so each frame only redraws the cars */
+const snap = cv => { const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; o.getContext('2d').drawImage(cv, 0, 0); return o; };
+/* flat circuit fitted to a canvas; returns place(fraction) -> [x, y] */
+function trackFit(P, W, H, pad) {
+  const w = Math.max(...P.x), h = Math.max(...P.y), k = Math.min((W - 2 * pad) / w, (H - 2 * pad) / h), ox = (W - w * k) / 2, oy = (H - h * k) / 2, n = P.n;
+  const X = P.x.map(v => ox + v * k), Y = P.y.map(v => oy + v * k);
+  return { X, Y, n, at(f) { f = ((f % 1) + 1) % 1 * n; const i = Math.floor(f) % n, j = (i + 1) % n, t = f - Math.floor(f); return [X[i] + (X[j] - X[i]) * t, Y[i] + (Y[j] - Y[i]) * t, X[j] - X[i], Y[j] - Y[i]]; } };
+}
+function strokeTrack(g, T, a = 0, b = 1) { const n = T.n, s = Math.floor(a * n), e = Math.ceil(b * n); g.beginPath(); for (let i = s; i <= e; i++) { const j = i % n; i === s ? g.moveTo(T.X[j], T.Y[j]) : g.lineTo(T.X[j], T.Y[j]); } g.stroke(); }
+const trackH = (P, W, max) => { const w = Math.max(...P.x), h = Math.max(...P.y); return Math.round(Math.max(210, Math.min(max, W * h / w + 40))); };
+
+/* play / pause / speed / scrub, driven by requestAnimationFrame; stops itself when its page goes away */
+class Player {
+  constructor(o) { this.o = o; this.t = 0; this.T = o.T; this.rate = o.rate || 1; this.on = false; this.last = 0; this.el = o.el; o.el.innerHTML = this.html(); this.wire(); this.loop = this.loop.bind(this); }
+  html() { return '<div class="ply"><button class="plb" aria-label="Play">' + icon('play', '', 20) + '</button><div class="pls"><div class="plm"></div><input type="range" min="0" max="' + this.T + '" step="' + (this.T > 400 ? 1 : .01) + '" value="0" aria-label="Position in time"></div>' + (this.o.rates.length > 1 ? '<select class="plr" aria-label="Playback speed">' + this.o.rates.map(r => '<option value="' + r + '"' + (r === this.rate ? ' selected' : '') + '>' + r + '×</option>').join('') + '</select>' : '') + '</div>'; }
+  wire() {
+    this.b = $('.plb', this.el); this.r = $('input', this.el);
+    this.b.onclick = () => this.on ? this.pause() : this.play(); this.r.oninput = () => { this.t = +this.r.value; this.draw(); };
+    const s = $('.plr', this.el); if (s) s.onchange = () => { this.rate = +s.value; };
+  }
+  play() { if (this.t >= this.T - .02) this.t = 0; this.on = true; this.last = 0; this.b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>'; this.b.setAttribute('aria-label', 'Pause'); requestAnimationFrame(this.loop); }
+  pause() { this.on = false; this.b.innerHTML = icon('play', '', 20); this.b.setAttribute('aria-label', 'Play'); }
+  loop(ts) { if (!this.on) return; if (!this.el.isConnected) { this.on = false; return; } if (this.last) this.t = Math.min(this.T, this.t + Math.min(.1, (ts - this.last) / 1000) * this.rate); this.last = ts; this.draw(); if (this.t >= this.T) { this.pause(); return; } requestAnimationFrame(this.loop); }
+  seek(t) { this.t = Math.max(0, Math.min(this.T, t)); this.draw(); }
+  draw() { this.r.value = this.t; this.o.draw(this.t); }
+}
+let labRs = null; addEventListener('resize', () => { if (labRs) { clearTimeout(labRs.q); labRs.q = setTimeout(() => labRs && labRs.fn(), 160); } });
+const onLabResize = (el, fn) => { let w = innerWidth; labRs = { fn: () => { if (!el.isConnected) { labRs = null; return; } if (innerWidth !== w) { w = innerWidth; fn(); } } }; };
+
+/* ---------- hub ---------- */
+const LAB = [
+  ['Watch', [['#/lab/replay', 'Race replay', 'Every car on the circuit, 2018 on', 'play'], ['#/lab/ghost', 'Ghost laps', 'Two qualifying laps, side by side', 'ghost'], ['#/lab/3d', '3D circuits', 'Elevation, speed and a lap from the cockpit', 'cube'], ['#/stories', 'Stories', 'Great title fights and races in charts', 'book']]],
+  ['Analyse', [['#/lab/swings', 'Win probability', 'Comebacks and heartbreaks, lap by lap', 'line'], ['#/lab/styles', 'Driving styles', 'Braking, corner speed and throttle', 'print'], ['#/lab/ratings', 'All-time ratings', 'Drivers since 1950, car taken out', 'star']]],
+  ['What if', [['#/lab/season', 'Season simulator', 'Title odds, thousands of seasons at a time', 'dice'], ['#/lab/strategy', 'Strategy simulator', 'Move a pit stop, remove a safety car', 'tyre'], ['#/lab/history', 'Alternate history', 'Other points systems, missing drivers', 'swap']]]
+];
+route(/^\/lab$/, async () => {
+  const L = await TEL.races('r').catch(() => []), l = L[0];
+  let h = '<h1 class="page">Race lab</h1><p class="sub">Telemetry, models and simulators.</p>';
+  if (l) { const M = await trackMaps().then(() => mapFor({ circuitId: l.cir, Location: {} })).catch(() => null); h += '<a class="labhero" href="#/lab/replay/' + l.y + '/' + l.r + '">' + (M ? trackArt(M, { car: true, glow: true, col: '#fff', sw: 12 }) : '') + '<div><div class="eyebrow">' + icon('play', '', 13) + ' Latest replay</div><h2>' + l.y + ' ' + esc(gpShort(l.name)) + ' GP</h2><span>Watch the race ›</span></div></a>'; }
+  return h + LAB.map(([t, a]) => band(t, a[0][3]) + '<div class="labg">' + a.map(([hr, n, d, ic]) => '<a class="labc" href="' + hr + '"><i>' + icon(ic, '', 24) + '</i><b>' + n + '</b><span>' + d + '</span></a>').join('') + '</div>').join('');
+}, 'lab');
+
+/* links from race pages into the lab, only where there is data */
+async function labLinks(y, rd) {
+  const box = $('#lablinks'); if (!box) return; const L = await TEL.races('r').catch(() => []), has = L.some(o => o.y === y && o.r === rd), M = has ? await dataFile('strat.json').catch(() => ({})) : {}, m = M[y + '-' + rd]; if (!box.isConnected) return;
+  const a = (h, l, i) => '<a href="' + h + '">' + icon(i) + l + '</a>'; box.innerHTML = (has ? a('#/lab/replay/' + y + '/' + rd, 'Watch replay', 'play') + a('#/lab/ghost?a=' + y + '-' + rd + '-AAA', 'Ghost laps', 'ghost') + a('#/lab/3d/' + y + '-' + rd, '3D circuit', 'cube') + (m && m.cp ? a('#/lab/strategy/' + y + '/' + rd, 'Change strategy', 'tyre') : '') : ''); if (!box.innerHTML) box.remove();
+}
+
+/* ===== Ghost laps: two qualifying laps raced against each other ===== */
+let GH = null;
+function telLap(Q, code) {
+  const l = Q.laps.find(x => x.c === code) || Q.laps[0], n = Q.path.n, t = new Float64Array(n + 1);
+  for (let i = 0; i < n; i++) t[i + 1] = t[i] + l.dt[i] / 1000;
+  return { ...l, y: Q.y, r: Q.r, name: Q.name, n, tt: t, thr: [...l.th].map(c => TELA[c] / .9), brk: [...l.br].map(Number), gear: [...l.g].map(Number) };
+}
+const lapAt = (L, a, f) => { const x = Math.max(0, Math.min(.99999, f)) * L.n, i = Math.floor(x), j = Math.min(L.n - 1, i + 1); return a[i] + (a[j] - a[i]) * (x - i); };
+const lapTimeAt = (L, f) => { const x = Math.max(0, Math.min(1, f)) * L.n, i = Math.min(L.n - 1, Math.floor(x)); return L.tt[i] + (L.tt[i + 1] - L.tt[i]) * (x - i); };
+function lapFracAt(L, t) { if (t >= L.t) return 1; let a = 0, b = L.n; while (b - a > 1) { const m = (a + b) >> 1; if (L.tt[m] <= t) a = m; else b = m; } return (a + (t - L.tt[a]) / (L.tt[b] - L.tt[a] || 1)) / L.n; }
+
+route(/^\/lab\/ghost$/, async (p, q, tok) => {
+  const [L, c] = await Promise.all([TEL.races('q'), LOCAL.load()]); if (stale(tok)) return;
+  if (!L.length) return labTop('Ghost laps', 'No telemetry is available yet.', 'ghost');
+  const parse = s => { const m = (s || '').match(/^(\d{4})-(\d+)-([A-Z]{3})$/); return m && L.find(o => o.y === +m[1] && o.r === +m[2]) ? { y: +m[1], r: +m[2], c: m[3] } : null; };
+  const a = parse(q.get('a')), b = parse(q.get('b')), first = a ? L.find(o => o.y === a.y && o.r === a.r) : L[0];
+  GH = { L, c, cir: first.cir, a: a || { y: first.y, r: first.r, c: null }, b: b || { y: first.y, r: first.r, c: null }, metric: 'speed' };
+  const cs = uniq(L.map(o => o.cir)).map(k => [k, c.cir[c.ciIdx.get(k)].Location.locality]).sort((x, y) => x[1].localeCompare(y[1]));
+  return labTop('Ghost laps', 'Pick a circuit and any two qualifying laps since 2018.', 'ghost') +
+    '<div class="card tight ghsel"><label class="full">Circuit ' + xsSelect('ghc', 'Circuit', cs, first.cir) + '</label><div class="ghr a"><i></i><select id="ghay" aria-label="First lap season"></select><select id="ghad" aria-label="First lap driver"></select></div><div class="ghr b"><i></i><select id="ghby" aria-label="Second lap season"></select><select id="ghbd" aria-label="Second lap driver"></select></div></div><div id="ghbox">' + loading('Loading laps…') + '</div>';
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!GH) return; const G = GH;
+  const yrs = () => G.L.filter(o => o.cir === G.cir), key = o => o.y + '-' + o.r;
+  const lab = o => o.y + (yrs().filter(x => x.y === o.y).length > 1 ? ' ' + gpShort(o.name) : '');
+  const fillY = () => ['a', 'b'].forEach(s => { $('#gh' + s + 'y').innerHTML = yrs().map(o => xsOpt(key(o), lab(o), key(G[s]))).join(''); });
+  const load = async () => {
+    const tok = Router.token, box = $('#ghbox');
+    try {
+      const [A, B] = await Promise.all([TEL.file(G.a.y + '-' + G.a.r + '-q'), TEL.file(G.b.y + '-' + G.b.r + '-q')]); if (stale(tok)) return;
+      if (!A.laps.some(l => l.c === G.a.c)) G.a.c = A.laps[0].c;
+      if (!B.laps.some(l => l.c === G.b.c) || (key(G.a) === key(G.b) && G.a.c === G.b.c)) G.b.c = (B.laps.find(l => key(G.a) !== key(G.b) || l.c !== G.a.c) || B.laps[0]).c;
+      const opt = (Q, on) => Q.laps.map((l, i) => xsOpt(l.c, (i + 1) + '. ' + dlast(drvOf(G.c, l.id)) + ' · ' + fmtLap(l.t), on)).join('');
+      $('#ghad').innerHTML = opt(A, G.a.c); $('#ghbd').innerHTML = opt(B, G.b.c);
+      setQ({ a: key(G.a) + '-' + G.a.c, b: key(G.b) + '-' + G.b.c });
+      ghostDraw(box, A, B, G);
+    } catch (e) { box.innerHTML = errBox(e); }
+  };
+  fillY(); load();
+  $('#ghc').onchange = e => { G.cir = e.target.value; const o = yrs()[0]; G.a = { y: o.y, r: o.r }; G.b = { y: o.y, r: o.r }; fillY(); load(); };
+  ['a', 'b'].forEach(s => { $('#gh' + s + 'y').onchange = e => { const [y, r] = e.target.value.split('-').map(Number); G[s] = { y, r, c: G[s].c }; load(); }; $('#gh' + s + 'd').onchange = e => { G[s].c = e.target.value; load(); }; });
+};
+function ghostDraw(box, QA, QB, G) {
+  const A = telLap(QA, G.a.c), B = telLap(QB, G.b.c), P = QA.path, n = P.n, same = QA.y === QB.y && QA.r === QB.r;
+  const [ca, cb] = pairCols(tcYear(A.tm, A.y), tcYear(B.tm, B.y)), nm = l => l.c + (same ? '' : " '" + String(l.y).slice(2)), na = nm(A), nb = nm(B);
+  const sel = $('.ghsel'); if (sel) { sel.style.setProperty('--ca', ca); sel.style.setProperty('--cb', cb); }
+  const delta = Array.from({ length: n + 1 }, (_, i) => lapTimeAt(B, i / n) - A.tt[i]); /* + = B behind */
+  const layout = Math.abs(QA.path.L - QB.path.L) / QA.path.L > .012;
+  /* a few circuits have no published corner list, so cut those into twelve equal parts */
+  const named = QA.corn.length > 0, corn = named ? QA.corn : Array.from({ length: 12 }, (_, i) => [String(i + 1), Math.round((i + .5) / 12 * n)]), Z = named ? 'Turn ' : 'part ', zones = corn.map(([k, i], j) => { const p = j ? corn[j - 1][1] : 0, nx = j < corn.length - 1 ? corn[j + 1][1] : n; return { k, s: j ? Math.round((p + i) / 2) : 0, e: j < corn.length - 1 ? Math.round((i + nx) / 2) : n, i }; }).map(z => ({ ...z, d: delta[z.e] - delta[z.s] }));
+  const big = zones.slice().sort((x, y) => Math.abs(y.d) - Math.abs(x.d))[0], gap = B.t - A.t, win = gap >= 0 ? A : B, dn = l => dlast(drvOf(G.c, l.id));
+  box.innerHTML = (layout ? '<div class="card tight small">These laps are on different versions of the circuit (' + (QA.path.L / 1000).toFixed(2) + ' km and ' + (QB.path.L / 1000).toFixed(2) + ' km), so corner-by-corner gaps are only a guide.</div>' : '') +
+    (QA.wet !== QB.wet ? '<div class="card tight small">One of these sessions was wet.</div>' : '') +
+    '<div class="card ghm"><div class="ghh"><div class="gp" style="--c:' + ca + '"><b>' + esc(dn(A)) + '</b><span>' + A.y + ' ' + esc(teamName(G.c, A.tm)) + '</span><em>' + fmtLap(A.t) + '</em></div><div class="gd"><b id="ghd">0.000</b><span id="ghw">level</span></div><div class="gp r" style="--c:' + cb + '"><b>' + esc(dn(B)) + '</b><span>' + B.y + ' ' + esc(teamName(G.c, B.tm)) + '</span><em>' + fmtLap(B.t) + '</em></div></div><div class="cvw"><canvas id="ghcv" role="img" aria-label="Circuit with both cars"></canvas></div><div id="ghg" class="ghg"></div><div id="ghp"></div></div>' +
+    sec('trace', 'Lap traces', 'line', '<div class="card"><div class="cvw"><canvas id="ghtr" role="img" aria-label="Gap, speed, throttle and brake along the lap"></canvas></div><p class="explain">Drag across the chart to move both cars. The top line is the gap: below the centre line, ' + esc(na) + ' is ahead.</p></div>') +
+    sec('zones', named ? 'Time by corner' : 'Time by part of the lap', 'timer', '<div class="card"><p class="explain">' + esc(dn(win)) + ' was quicker by ' + Math.abs(gap).toFixed(3) + 's. The biggest single difference was ' + Math.abs(big.d).toFixed(3) + 's ' + (named ? 'around ' : 'in ') + Z + esc(big.k) + ', in favour of ' + esc(dn(big.d > 0 ? A : B)) + '.</p>' +
+      chart('divbar', { items: zones.map(z => ({ label: (named ? 'T' : '') + z.k, value: -z.d, color: z.d > 0 ? ca : cb, tip: (named ? 'Turn ' : 'Part ') + z.k + ': ' + dn(z.d > 0 ? A : B) + ' gained ' + Math.abs(z.d).toFixed(3) + 's. Slowest point ' + Math.round(A.v[z.i]) + ' and ' + Math.round(lapAt(B, B.v, z.i / n)) + ' km/h' })), left: na, right: nb, cl: ca, cr: cb, fmt: v => Math.abs(v).toFixed(3) }, 'Time gained around each corner') +
+      table([{ k: 'k', label: 'Sector' }, { k: 'a', label: esc(na), n: 1, fmt: r => r.a ? r.a.toFixed(3) : '—' }, { k: 'b', label: esc(nb), n: 1, fmt: r => r.b ? r.b.toFixed(3) : '—' }, { k: 'd', label: abbr('Gap'), n: 1, val: r => r.b - r.a, fmt: r => r.a && r.b ? (r.b - r.a >= 0 ? '+' : '−') + Math.abs(r.b - r.a).toFixed(3) : '—' }], [0, 1, 2].map(i => ({ k: 'Sector ' + (i + 1), a: A.s[i], b: B.s[i] })).concat([{ k: 'Lap', a: A.t, b: B.t }])) + '</div>') +
+    '<p class="explain">Car data is sampled about four times a second and lined up with the official sector times, so the gap is exact at the end of each sector and good to about 0.05s in between. <a href="#/lab/3d/' + A.y + '-' + A.r + '">This circuit in 3D ›</a></p>';
+  drawCharts(box);
+  const T = Math.max(A.t, B.t) + .6, cv = $('#ghcv'), tr = $('#ghtr'); let g, W, H, F, base, tg, tW, tH, tbase;
+  const setup = () => {
+    H = trackH(P, cv.parentNode.clientWidth, mobile() ? 330 : 430); [g, W, H] = fitCanvas(cv, H); F = trackFit(P, W, H, 24);
+    g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = 'round'; g.strokeStyle = cssv('--line'); g.lineWidth = 11; strokeTrack(g, F);
+    /* colour the road by who is gaining there */
+    const seg = 4; for (let i = 0; i < n; i += seg) { const d = delta[Math.min(n, i + seg)] - delta[i]; g.strokeStyle = d > 0 ? ca : cb; g.globalAlpha = Math.min(1, .18 + Math.abs(d) * 45); g.lineWidth = 5; strokeTrack(g, F, i / n, Math.min(1, (i + seg) / n)); } g.globalAlpha = 1;
+    const [sx, sy, dx, dy] = F.at(0), l = Math.hypot(dx, dy) || 1; g.strokeStyle = cssv('--text'); g.lineWidth = 3; g.beginPath(); g.moveTo(sx - dy / l * 9, sy + dx / l * 9); g.lineTo(sx + dy / l * 9, sy - dx / l * 9); g.stroke();
+    g.fillStyle = cssv('--muted'); g.font = '600 10px ' + cssv('--font'); g.textAlign = 'center'; const cx = W / 2, cy = H / 2;
+    corn.forEach(([k, i]) => { const [x, y, ddx, ddy] = F.at(i / n), q = Math.hypot(ddx, ddy) || 1; let nx = -ddy / q, ny = ddx / q; if ((x + nx * 9 - cx) ** 2 + (y + ny * 9 - cy) ** 2 < (x - cx) ** 2 + (y - cy) ** 2) { nx = -nx; ny = -ny; } g.fillText(k, x + nx * 14, y + ny * 14 + 3.5); });
+    base = snap(cv);
+    [tg, tW, tH] = fitCanvas(tr, mobile() ? 330 : 380); drawTr();
+  };
+  const PL = 34, rowsH = () => [[0, .24], [.27, .66], [.7, .83], [.87, .97]].map(([a, b]) => [a * tH + 8, b * tH + 4]);
+  const drawTr = () => {
+    const X = f => PL + f * (tW - PL - 6), R = rowsH(); tg.clearRect(0, 0, tW, tH); tg.font = '600 10px ' + cssv('--font'); tg.lineJoin = 'round';
+    const line = (vals, m, r, lo, hi, col, w = 1.6) => { tg.strokeStyle = col; tg.lineWidth = w; tg.beginPath(); for (let i = 0; i < m; i++) { const x = X(i / m), y = r[1] - (vals(i) - lo) / (hi - lo) * (r[1] - r[0]); i ? tg.lineTo(x, y) : tg.moveTo(x, y); } tg.stroke(); };
+    tg.strokeStyle = cssv('--line'); tg.lineWidth = 1; corn.forEach(([k, i]) => { tg.beginPath(); tg.moveTo(X(i / n), R[0][0]); tg.lineTo(X(i / n), R[3][1]); tg.stroke(); });
+    tg.fillStyle = cssv('--muted'); tg.textAlign = 'left'; [['GAP', 0], ['KM/H', 1], ['THR', 2], ['BRK', 3]].forEach(([t, i]) => tg.fillText(t, 0, R[i][0] + 8));
+    const mx = Math.max(.05, ...delta.map(Math.abs)); tg.strokeStyle = cssv('--grey'); const mid = (R[0][0] + R[0][1]) / 2; tg.beginPath(); tg.moveTo(PL, mid); tg.lineTo(tW - 6, mid); tg.stroke();
+    line(i => -delta[i], n + 1, R[0], -mx, mx, cssv('--text'), 2.2); tg.fillText('±' + mx.toFixed(2), 0, R[0][0] + 21);
+    line(i => B.v[i], B.n, R[1], 40, 360, cb); line(i => A.v[i], A.n, R[1], 40, 360, ca, 2);
+    line(i => B.thr[i], B.n, R[2], 0, 100, cb, 1.3); line(i => A.thr[i], A.n, R[2], 0, 100, ca, 1.5);
+    const br = (L, y0, col) => { tg.fillStyle = col; for (let i = 0; i < L.n; i++) if (L.brk[i]) tg.fillRect(X(i / L.n), y0, (tW - PL - 6) / L.n + .6, 5); }; br(A, R[3][0], ca); br(B, R[3][0] + 8, cb);
+    tg.fillStyle = cssv('--muted'); tg.textAlign = 'center'; let lx = -99; corn.forEach(([k, i]) => { const x = X(i / n); if (x - lx > 15) { tg.fillText(k, x, tH - 1); lx = x; } });
+    tbase = snap(tr);
+  };
+  const pedal = (L, f, c, k) => { const i = Math.min(L.n - 1, Math.floor(f * L.n)); return '<div style="--c:' + c + '"><b>' + esc(k) + '</b><em>' + Math.round(lapAt(L, L.v, f)) + '<small> km/h</small></em><span class="gr">' + (L.gear[i] || 'N') + '</span><span class="pdl"><i style="width:' + Math.round(L.thr[i]) + '%;background:var(--good)"></i></span><span class="pdl"><i style="width:' + (L.brk[i] ? 100 : 0) + '%;background:var(--red)"></i></span></div>'; };
+  const draw = t => {
+    const fa = lapFracAt(A, t), fb = lapFracAt(B, t), lead = Math.max(fa, fb), d = lapTimeAt(B, Math.min(fa, fb)) - lapTimeAt(A, Math.min(fa, fb));
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0); const r = cv.width / W; g.setTransform(r, 0, 0, r, 0, 0);
+    [[fb, cb], [fa, ca]].forEach(([f, c]) => { for (let k = 1; k < 9; k++) { const [x, y] = F.at(Math.max(0, f - k * .0045)); g.globalAlpha = .3 * (1 - k / 9); g.fillStyle = c; g.beginPath(); g.arc(x, y, 6 - k * .5, 0, 7); g.fill(); } g.globalAlpha = 1; const [x, y] = F.at(f === 1 ? .99999 : f); g.fillStyle = c; g.strokeStyle = cssv('--card'); g.lineWidth = 2; g.beginPath(); g.arc(x, y, 7.5, 0, 7); g.fill(); g.stroke(); });
+    $('#ghd').textContent = (Math.abs(d) < .0005 ? '' : '+') + Math.abs(d).toFixed(3); $('#ghw').textContent = Math.abs(d) < .0005 ? 'level' : (d > 0 ? na : nb) + ' ahead'; $('#ghd').style.color = Math.abs(d) < .0005 ? '' : d > 0 ? ca : cb;
+    $('#ghg').innerHTML = pedal(A, fa, ca, na) + pedal(B, fb, cb, nb);
+    tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, tr.width, tr.height); tg.drawImage(tbase, 0, 0); tg.setTransform(r, 0, 0, r, 0, 0); const x = PL + lead * (tW - PL - 6); tg.strokeStyle = cssv('--text'); tg.lineWidth = 1.5; tg.beginPath(); tg.moveTo(x, 4); tg.lineTo(x, tH - 12); tg.stroke();
+  };
+  setup(); const pl = new Player({ el: $('#ghp'), T, rates: [.25, .5, 1, 2, 4], rate: 1, draw }); pl.draw();
+  const scrub = e => { const b = tr.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - b.left - PL) / (tW - PL - 6))); pl.pause(); pl.seek(Math.min(lapTimeAt(A, f), lapTimeAt(B, f))); };
+  tr.style.touchAction = 'pan-y'; tr.onpointerdown = e => { tr.setPointerCapture(e.pointerId); scrub(e); }; tr.onpointermove = e => { if (e.buttons || e.pressure > 0) scrub(e); };
+  onLabResize(box, () => { setup(); pl.draw(); }); G.pl = pl;
+  setChips([['ghbox', 'Laps'], ['trace', 'Traces'], ['zones', 'By corner']]);
+}
+/* two-sided bars around a centre line */
+DRAW.divbar = function (s, W) {
+  const it = s.items; if (!it.length) return '<div class="empty">No data for this chart</div>';
+  const rh = s.rh || (mobile() ? 24 : 22), LW = s.labelW || 40, top = s.left ? 22 : 4, H = it.length * rh + top + 4, max = s.max || Math.max(...it.map(i => Math.abs(i.value)), 1e-6), cx = LW + (W - LW) / 2, half = (W - LW) / 2 - (s.valW || 44);
+  let o = svgOpen(W, H); if (s.left) o += txt(cx - 8, 13, '‹ ' + s.left, { a: 'end', fill: s.cl, extra: ' font-weight="700"' }) + txt(cx + 8, 13, s.right + ' ›', { fill: s.cr, extra: ' font-weight="700"' });
+  o += '<line class="ax" x1="' + cx + '" x2="' + cx + '" y1="' + top + '" y2="' + (H - 2) + '"/>';
+  it.forEach((i, k) => { const y = top + k * rh, w = Math.max(1, Math.abs(i.value) / max * half), neg = i.value < 0; o += '<g class="hov"' + tipA(i.tip) + hrefA(i.href) + '><rect x="0" y="' + y + '" width="' + W + '" height="' + (rh - 2) + '" fill="transparent"/>' + txt(LW - 6, y + rh / 2 + 3, i.label, { a: 'end', cls: i.bold ? 'lbl-strong' : '' }) + '<rect x="' + (neg ? cx - w : cx).toFixed(1) + '" y="' + (y + 4) + '" width="' + w.toFixed(1) + '" height="' + (rh - 9) + '" rx="3" fill="' + i.color + '"/>' + txt(neg ? cx - w - 5 : cx + w + 5, y + rh / 2 + 3, s.fmt ? s.fmt(i.value, i) : i.value, { a: neg ? 'end' : 'start' }) + '</g>'; });
+  return o + '</svg>';
+};
+
+/* ===== Race replay ===== */
+let RP = null;
+route(/^\/lab\/replay(?:\/(\d{4})\/(\d+))?$/, async ([y, r], q, tok) => {
+  const L = await TEL.races('r'); if (stale(tok)) return;
+  const o = L.find(x => x.y === +y && x.r === +r) || L[0]; if (!o) return labTop('Race replay', 'No replays are available yet.', 'play');
+  RP = { L, o };
+  const ys = uniq(L.map(x => x.y));
+  return labTop('Race replay', esc(o.y + ' ' + o.name) + (y && (o.y !== +y || o.r !== +r) ? ' (the race you asked for has no replay yet)' : ''), 'play') +
+    '<div class="card tight rpsel">' + xsSelect('rpy', 'Season', ys.map(v => [v, v]), o.y) + xsSelect('rpr', 'Race', L.filter(x => x.y === o.y).sort(by(x => x.r)).map(x => [x.r, x.r + '. ' + gpShort(x.name)]), o.r) + '<a class="btn" href="#/race/' + o.y + '/' + o.r + '">Race report</a></div><div id="rpbox">' + loading('Loading the race…') + '</div>';
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = async main => {
+  if (!RP) return; const { L, o } = RP, tok = Router.token;
+  $('#rpy').onchange = e => { const y = +e.target.value; location.hash = '#/lab/replay/' + y + '/' + L.filter(x => x.y === y).sort(by(x => x.r))[0].r; };
+  $('#rpr').onchange = e => { location.hash = '#/lab/replay/' + o.y + '/' + e.target.value; };
+  try { const [R, c] = await Promise.all([TEL.file(o.y + '-' + o.r + '-r'), LOCAL.load()]); if (!stale(tok)) replayRun($('#rpbox'), R, c); } catch (e) { if (!stale(tok)) $('#rpbox').innerHTML = errBox(e); }
+};
+const TSTAT = { 2: ['Yellow flag', '#E8B800'], 4: ['Safety car', '#F58220'], 5: ['Red flag', '#D7192B'], 6: ['Virtual safety car', '#F58220'], 7: ['Virtual safety car ending', '#F58220'] };
+const TYC = { S: '#E8384F', M: '#F5C400', H: '#C9CDD3', I: '#3BAA3B', W: '#2F6FD6', U: '#FF7EB6', C: '#8A8F98' }, TYN = { S: 'Soft', M: 'Medium', H: 'Hard', I: 'Intermediate', W: 'Wet', U: 'Ultrasoft / hypersoft' };
+const niceMsg = s => { s = s.replace(/CARS? (\d+) \(([A-Z]{3})\)/g, '$2').replace(/ - /g, ': '); const keep = /^[A-Z]{3}$/; return s.split(' ').map((w, i) => /^(VSC|SC|DRS|FIA)$/.test(w) ? w : (keep.test(w.replace(/\W/g, '')) && !/^(FOR|THE|LAP|PIT|RED|CAR|AND|END|NOT|SET|OUT|OFF)$/.test(w.replace(/\W/g, ''))) ? w : i ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase()).join(' '); };
+function replayRun(box, R, core) {
+  const P = R.path, cars = R.cars.map(k => {
+    const n = k.s.length, f = new Float32Array(n + 1); f[0] = k.p0; const u = R.step / P.L; for (let i = 0; i < n; i++) f[i + 1] = f[i] + TELA[k.s[i]] * u;
+    /* positions arrive a little unevenly, so ease them over three seconds */
+    { let a = f[0]; for (let i = 1; i < n; i++) { const b = f[i]; f[i] = a * .25 + b * .5 + f[i + 1] * .25; a = b; } }
+    const D = drvOf(core, k.id), col = legible(tcYear(k.tm, R.y)); return { ...k, f, D, col, last: dlast(D), num: null };
+  }), N = cars.length, T = R.T;
+  /* teammates share a colour, so the second car gets a white ring */
+  const seen = {}; cars.forEach(k => { k.two = !!seen[k.tm]; seen[k.tm] = 1; });
+  const prog = (k, t) => { if (t >= k.f.length - 1) return k.f[k.f.length - 1]; const i = Math.floor(t); return k.f[i] + (k.f[i + 1] - k.f[i]) * (t - i); };
+  const when = (k, p) => { let a = 0, b = k.f.length - 1; if (k.f[b] < p) return null; while (b - a > 1) { const m = (a + b) >> 1; if (k.f[m] < p) a = m; else b = m; } return a + (p - k.f[a]) / (k.f[b] - k.f[a] || 1); };
+  const flag = t => { let s = '1'; for (const [a, b] of R.trk) { if (a > t) break; s = b; } return s; };
+  const bands = []; R.trk.forEach(([a, s], i) => { if ('4567'.includes(s)) { const e = R.trk[i + 1] ? R.trk[i + 1][0] : T, l = bands[bands.length - 1]; if (l && l.e === a && TSTAT[l.s][1] === TSTAT[s][1]) l.e = e; else bands.push({ a, e, s }); } });
+  const ev = [];
+  R.msg.forEach(([t, m]) => ev.push({ t, h: /RED FLAG/.test(m) ? 'red' : /PENALTY/.test(m) ? 'pen' : 'sc', x: niceMsg(m) }));
+  cars.forEach(k => { k.pit.forEach(([a]) => { const s = k.st.filter(z => when(k, z[1] - 1) != null && when(k, z[1] - 1) >= a - 5)[0]; ev.push({ t: a, h: 'pit', x: k.c + ' pits' + (s && TYN[s[0]] ? ', ' + TYN[s[0]].toLowerCase() + ' tyres' : '') }); }); if (!k.fin && k.end < T - 40) ev.push({ t: Math.round(k.end), h: 'out', x: k.c + ' out of the race' }); });
+  R.ot.forEach(([t, a, b]) => ev.push({ t, h: 'ot', x: a + ' passes ' + b })); ev.sort((a, b) => a.t - b.t);
+  const winT = Math.min(...cars.filter(k => k.fin && k.laps === R.laps).map(k => k.end));
+  box.innerHTML = '<div class="rpgrid"><div class="card rpm"><div class="rph"><b id="rpl">Lap 1<small>/' + R.laps + '</small></b><span id="rpf" class="rpf"></span><em id="rpt">0:00</em></div><div class="cvw"><canvas id="rpcv" role="img" aria-label="Circuit with every car"></canvas></div><div id="rpp"></div><div class="rpev" id="rpev" aria-live="off"></div></div>' +
+    '<div class="card rptw"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Running order</b>' + seg('rpg', [['int', 'Interval'], ['lead', 'To leader']], 'int') + '</div><div class="rpo" style="height:' + N * 25 + 'px">' + cars.map((k, i) => '<button class="rpr" data-i="' + i + '" style="--tc:' + k.col + '"><b></b><i></i><strong>' + k.c + '</strong><span class="ty"></span><em></em></button>').join('') + '</div><p class="explain">Tap a driver to follow them.</p></div></div>' +
+    (R.lo ? '<p class="explain"><b>Car positions weren’t recorded for this race, so cars move at a steady pace through each lap.</b> Lap times, stops and the order at the line are real. ' : '<p class="explain">Positions come from each car’s transmitted location, once a second, matched to official lap times. ') + (R.ot.length ? 'Overtakes are counted from the live running order. ' : '') + 'The order shown is on the road, so time penalties applied afterwards can change the official result.</p>';
+  const cv = $('#rpcv'), rows = $$('.rpr', box), rowOf = i => rows[i]; let g, W, H, F, base = {}, follow = null, gapMode = 'int', lastTick = -1;
+  const setup = () => { H = trackH(P, cv.parentNode.clientWidth, mobile() ? 360 : 560); [g, W, H] = fitCanvas(cv, H); F = trackFit(P, W, H, 22); base = {}; };
+  const baseFor = s => {
+    if (base[s]) return base[s]; const q = cv.width / W; g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = 'round'; g.strokeStyle = TSTAT[s] ? TSTAT[s][1] : cssv('--line'); g.globalAlpha = TSTAT[s] ? .55 : 1; g.lineWidth = mobile() ? 13 : 16; strokeTrack(g, F); g.globalAlpha = 1; g.strokeStyle = cssv('--card'); g.lineWidth = mobile() ? 7 : 9; strokeTrack(g, F);
+    const [sx, sy, dx, dy] = F.at(0), l = Math.hypot(dx, dy) || 1; g.strokeStyle = cssv('--red'); g.lineWidth = 3; g.beginPath(); g.moveTo(sx - dy / l * 11, sy + dx / l * 11); g.lineTo(sx + dy / l * 11, sy - dx / l * 11); g.stroke();
+    return base[s] = snap(cv);
+  };
+  const draw = t => {
+    const s = flag(t), st = cars.map((k, i) => { const out = !k.fin && t >= k.end, done = k.fin && t >= k.end; return { k, i, p: done ? k.laps : k.fin ? Math.min(prog(k, t), k.laps - 1e-4) : prog(k, t), out, done }; });
+    const ord = st.slice().sort((a, b) => (a.out - b.out) || (a.out ? b.p - a.p : (Math.abs(b.p - a.p) > 1e-6 ? b.p - a.p : a.k.end - b.k.end)));
+    const bg = baseFor(TSTAT[s] ? s : '1'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(bg, 0, 0); const r = cv.width / W; g.setTransform(r, 0, 0, r, 0, 0);
+    const rad = mobile() ? 6 : 7.5; g.font = '800 ' + (mobile() ? 9.5 : 11) + 'px ' + cssv('--font'); g.textAlign = 'center';
+    const text = cssv('--text'), card = cssv('--card');
+    ord.slice().reverse().forEach(o => {
+      if (o.out && t > o.k.end + 60 || o.done && t > o.k.end + 8) return; const [x, y] = F.at(o.p), pit = o.k.pit.some(([a, b]) => t >= a && t <= (b || a + 25)), hot = follow === o.i, pos = ord.indexOf(o);
+      g.globalAlpha = o.out ? .35 : follow != null && !hot ? .45 : 1; g.beginPath(); g.arc(x, y, hot ? rad + 3 : rad, 0, 7); g.fillStyle = pit ? card : o.k.col; g.fill(); g.lineWidth = pit ? 3 : 2; g.strokeStyle = pit ? o.k.col : o.k.two ? text : card; g.stroke();
+      if (hot || (follow == null && pos < 3)) { g.globalAlpha = 1; const w = g.measureText(o.k.c).width + 8; g.fillStyle = card; g.fillRect(x - w / 2, y - rad - 17, w, 14); g.fillStyle = text; g.fillText(o.k.c, x, y - rad - 6); }
+    }); g.globalAlpha = 1;
+    const sec1 = Math.floor(t * 2); if (sec1 === lastTick && pl.on) return; lastTick = sec1;
+    const lead = ord[0], lap = Math.max(1, Math.min(R.laps, Math.floor(lead.p) + 1));
+    $('#rpl').innerHTML = (t >= winT ? 'Finish' : 'Lap ' + lap + '<small>/' + R.laps + '</small>'); const tt = Math.floor(t); $('#rpt').textContent = (tt >= 3600 ? Math.floor(tt / 3600) + ':' + String(Math.floor(tt / 60) % 60).padStart(2, '0') : Math.floor(tt / 60)) + ':' + String(tt % 60).padStart(2, '0');
+    let rain = 0; for (const [a, v] of R.rain || []) { if (a > t) break; rain = v; } const fl = $('#rpf'); fl.textContent = TSTAT[s] ? TSTAT[s][0] : rain ? 'Rain' : ''; fl.style.background = TSTAT[s] ? TSTAT[s][1] : '#2F6FD6'; fl.style.display = TSTAT[s] || rain ? '' : 'none';
+    ord.forEach((o, i) => {
+      const el = rowOf(o.i); el.style.transform = 'translateY(' + i * 25 + 'px)'; el.classList.toggle('out', o.out); el.classList.toggle('on', follow === o.i); el.children[0].textContent = o.out ? '–' : i + 1;
+      const lp = Math.floor(o.p) + 1, z = o.k.st.filter(q => q[1] <= lp).pop(), ty = el.children[3]; if (z) { ty.textContent = z[0] === 'U' ? 'S' : z[0]; ty.style.setProperty('--ty', TYC[z[0]] || '#888'); }
+      const inPit = o.k.pit.some(([a, b]) => t >= a && t <= (b || a + 25)); let v = '';
+      if (o.out) v = 'OUT'; else if (inPit) v = 'PIT'; else if (!i) v = gapMode === 'int' ? 'Leader' : 'Leader'; else { const ref = gapMode === 'int' ? ord[i - 1] : lead, d = ref.p - o.p; if (t < 3) v = ''; else if (o.done && ref.done && o.k.laps === ref.k.laps) v = '+' + (o.k.end - ref.k.end).toFixed(1); else if (d >= 1) v = '+' + Math.floor(d) + ' lap' + (d >= 2 ? 's' : ''); else { const w = when(ref.k, o.p); v = w == null ? '' : '+' + Math.max(0, t - w).toFixed(1); } }
+      el.children[4].textContent = v;
+    });
+    const near = ev.filter(e => e.t <= t && e.t > t - Math.max(20, 14 * pl.rate)).slice(-4).reverse(); $('#rpev').innerHTML = near.map(e => '<span class="' + e.h + '">' + esc(e.x) + '</span>').join('') || '<span class="muted">' + (t < 1 ? 'Press play for lights out' : '&nbsp;') + '</span>';
+  };
+  setup(); const pl = new Player({ el: $('#rpp'), T, rates: [1, 5, 10, 20, 40, 80], rate: 20, draw });
+  $('.plm', box).innerHTML = bands.map(b => '<i style="left:' + b.a / T * 100 + '%;width:' + Math.max(.4, (b.e - b.a) / T * 100) + '%;background:' + TSTAT[b.s][1] + '"' + tipA(TSTAT[b.s][0]) + '></i>').join('');
+  rows.forEach(el => el.onclick = () => { const i = +el.dataset.i; follow = follow === i ? null : i; lastTick = -1; pl.draw(); }); onSeg(box, 'rpg', v => { gapMode = v; lastTick = -1; pl.draw(); });
+  pl.draw(); onLabResize(box, () => { setup(); lastTick = -1; pl.draw(); }); RP.pl = pl;
+}
+
+/* ===== 3D circuits: spin the track, or ride the pole lap ===== */
+let T3 = null;
+route(/^\/lab\/3d(?:\/([a-z0-9_\-]+))?$/, async ([id], q, tok) => {
+  const [L, c] = await Promise.all([TEL.races('q'), LOCAL.load()]); if (stale(tok)) return;
+  const m = (id || '').match(/^(\d{4})-(\d+)$/); let o = m ? L.find(x => x.y === +m[1] && x.r === +m[2]) : L.find(x => x.cir === id); const miss = id && !o; o = o || L[0];
+  T3 = { L, c, o, mode: 'speed', ex: 4, ride: q.get('ride') === '1' };
+  const best = {}; L.forEach(x => { if (!best[x.cir]) best[x.cir] = x; });
+  const cs = Object.values(best).map(x => [x.cir, c.cir[c.ciIdx.get(x.cir)].Location.locality]).sort((a, b) => a[1].localeCompare(b[1])), C = c.cir[c.ciIdx.get(o.cir)];
+  return labTop('3D circuits', esc(C.circuitName) + (miss ? ' (there’s no 3D data for the circuit you asked for)' : ''), 'cube') + '<div class="card tight rpsel">' + xsSelect('t3c', 'Circuit', cs, o.cir) + xsSelect('t3y', 'Season', L.filter(x => x.cir === o.cir).map(x => [x.y + '-' + x.r, x.y + (L.filter(z => z.cir === o.cir && z.y === x.y).length > 1 ? ' ' + gpShort(x.name) : '')]), o.y + '-' + o.r) + '<a class="btn" href="#/track/' + o.cir + '">Track page</a></div><div id="t3box">' + loading('Loading the circuit…') + '</div>';
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = async () => {
+  if (!T3) return; const { o } = T3, tok = Router.token; $('#t3c').onchange = e => location.hash = '#/lab/3d/' + e.target.value; $('#t3y').onchange = e => location.hash = '#/lab/3d/' + e.target.value;
+  try { const Q = await TEL.file(o.y + '-' + o.r + '-q'); if (!stale(tok)) track3d($('#t3box'), Q); } catch (e) { if (!stale(tok)) $('#t3box').innerHTML = errBox(e); }
+};
+const lerpStops = (S, v) => { if (v <= S[0][0]) return S[0][1]; for (let i = 1; i < S.length; i++) if (v <= S[i][0]) { const f = (v - S[i - 1][0]) / (S[i][0] - S[i - 1][0]); return S[i][1].map((c, k) => S[i - 1][1][k] + (c - S[i - 1][1][k]) * f); } return S[S.length - 1][1]; };
+const T3M = {
+  speed: { l: 'Speed', S: [[60, [214, 63, 52]], [140, [240, 150, 50]], [220, [244, 200, 66]], [330, [58, 164, 98]]], leg: [['60 km/h', 60], ['140', 140], ['220', 220], ['330', 330]] },
+  long: { l: 'Braking', S: [[-5, [214, 36, 52]], [-2, [240, 130, 60]], [0, [150, 156, 166]], [1.2, [58, 164, 98]]], leg: [['5g braking', -5], ['2g', -2], ['Steady', 0], ['Accelerating', 1.2]] },
+  lat: { l: 'Cornering', S: [[0, [150, 156, 166]], [2, [96, 142, 214]], [3.5, [132, 86, 206]], [5, [226, 48, 140]]], leg: [['0g', 0], ['2g', 2], ['3.5g', 3.5], ['5g', 5]] },
+  z: { l: 'Elevation', S: null }
+};
+function track3d(box, Q) {
+  const P = Q.path, n = P.n, pole = telLap(Q, Q.gc), rng = Math.max(...P.z), cx = Math.max(...P.x) / 2, cy = Math.max(...P.y) / 2, D = drvOf(T3.c, pole.id), span = Math.max(cx, cy) * 2;
+  const climb = P.z.reduce((s, z, i) => s + Math.max(0, P.z[(i + 1) % n] - z), 0), vmax = Math.max(...pole.v), gmax = Math.max(...Q.gl.map(Math.abs)), full = pole.thr.filter(v => v >= 98).length / n;
+  T3M.z.S = [[0, [48, 110, 190]], [rng * .5, [90, 180, 150]], [rng * .8 || 1, [240, 200, 90]], [rng || 2, [200, 90, 50]]]; T3M.z.leg = [['Lowest', 0], ['', rng * .5], ['', rng * .8], ['+' + rng.toFixed(0) + ' m', rng]];
+  box.innerHTML = '<div class="card t3card"><div class="row t3ctl">' + seg('t3v', [['orbit', 'Spin'], ['ride', 'Ride a lap']], T3.ride ? 'ride' : 'orbit') + '<span id="t3orb" class="row">' + seg('t3m', Object.entries(T3M).map(([k, v]) => [k, v.l]), T3.mode) + seg('t3e', [['1', 'True height'], ['4', '4×'], ['8', '8×']], String(T3.ex)) + '</span></div><div class="cvw t3w"><canvas id="t3cv" role="img" aria-label="Circuit in three dimensions"></canvas><div id="t3hud" class="t3hud"></div></div><div id="t3leg" class="legend"></div><div id="t3pl"></div><p class="explain" id="t3x"></p></div>' +
+    '<div class="grid g4">' + tile('Height range', rng.toFixed(0) + '<small> m</small>', 'lowest to highest point') + tile('Climb per lap', climb.toFixed(0) + '<small> m</small>', 'total uphill') + tile('Top speed', vmax + '<small> km/h</small>', esc(dlast(D)) + '’s qualifying lap') + tile('Full throttle', Math.round(full * 100) + '<small>%</small>', 'of the lap distance') + '</div>' +
+    sec('prof', 'Elevation profile', 'line', '<div class="card">' + chart('line', { h: 190, series: [{ name: 'Height', color: 'var(--red)', bold: true, dots: false, pts: P.z.map((z, i) => [i / n * P.L / 1000, z]) }], yFmt: v => v + ' m', yMin: 0, yMax: Math.max(5, rng * 1.08), xTicks: niceTicks(0, P.L / 1000, mobile() ? 5 : 8).map(v => [v, v + ' km']), alt: 'Height along the lap' }) + '<p class="explain">Height comes from the cars’ position signal. It’s good for shape, and less exact than a survey.</p></div>') +
+    '<p><a class="btn" href="#/lab/ghost?a=' + Q.y + '-' + Q.r + '-' + Q.laps[0].c + '">' + icon('ghost', '', 16) + ' Ghost laps here</a></p>';
+  drawCharts(box);
+  const cv = $('#t3cv'); let g, W, H, yaw = .6, pit = .75, zoom = 1, spin = !matchMedia('(prefers-reduced-motion: reduce)').matches, pl = null, alive = true, mode = T3.ride ? 'ride' : 'orbit';
+  const val = i => T3.mode === 'speed' ? pole.v[i] : T3.mode === 'long' ? Q.gx[i] : T3.mode === 'lat' ? Math.abs(Q.gl[i]) : P.z[i], rgb = (a, k = 1) => 'rgb(' + a.map(v => Math.round(v * k)).join(',') + ')';
+  const size = () => { [g, W, H] = fitCanvas(cv, mode === 'ride' ? (mobile() ? 300 : 480) : (mobile() ? 340 : 540)); };
+  const leg = () => { $('#t3leg').innerHTML = mode === 'ride' ? '' : T3M[T3.mode].leg.filter(x => x[0]).map(([l, v]) => '<span><i style="--c:' + rgb(lerpStops(T3M[T3.mode].S, v)) + ';height:10px"></i>' + l + '</span>').join(''); $('#t3x').textContent = mode === 'ride' ? 'The view from ' + dlast(D) + '’s car on a ' + fmtLap(pole.t) + ' lap in ' + Q.y + '. Road width and scenery are drawn in; the line, hills and speed are real.' : 'Drag to turn it, pinch or scroll to zoom. Colours are from ' + dlast(D) + '’s qualifying lap in ' + Q.y + '.'; $('#t3orb').style.display = mode === 'ride' ? 'none' : ''; };
+  const orbit = () => {
+    const dark = document.documentElement.dataset.theme === 'dark'; g.clearRect(0, 0, W, H); const s = Math.min(W, H * 1.5) / span * .92 * zoom, sy = Math.sin(yaw), cyw = Math.cos(yaw), sp = Math.sin(pit), cp = Math.cos(pit), zc = rng / 2 * T3.ex;
+    const pr = (x, y, z) => { const a = x - cx, b = y - cy, u = a * cyw - b * sy, v = a * sy + b * cyw, w = z * T3.ex - zc; return [W / 2 + u * s, H / 2 + (v * sp - w * cp) * s, v * cp + w * sp]; };
+    const base = -span * .035 / Math.max(1, T3.ex) * 1.0, top = P.x.map((x, i) => pr(x, P.y[i], P.z[i])), bot = P.x.map((x, i) => pr(x, P.y[i], base));
+    /* floor grid */
+    g.strokeStyle = cssv('--line'); g.lineWidth = 1; const st = span / 8, e = span * .62; for (let k = -5; k <= 5; k++) { const a = pr(cx + k * st, cy - e, base), b = pr(cx + k * st, cy + e, base), c = pr(cx - e, cy + k * st, base), d = pr(cx + e, cy + k * st, base); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.moveTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.stroke(); }
+    const ord = Array.from({ length: n }, (_, i) => i).sort((a, b) => top[a][2] - top[b][2]);
+    ord.forEach(i => { const j = (i + 1) % n, c = lerpStops(T3M[T3.mode].S, val(i)); g.fillStyle = rgb(c, dark ? .34 : .8); g.globalAlpha = dark ? .75 : .3; g.beginPath(); g.moveTo(top[i][0], top[i][1]); g.lineTo(top[j][0], top[j][1]); g.lineTo(bot[j][0], bot[j][1]); g.lineTo(bot[i][0], bot[i][1]); g.fill(); g.globalAlpha = 1; g.strokeStyle = rgb(c); g.lineWidth = Math.max(4, 5.5 * zoom); g.lineCap = 'round'; g.beginPath(); g.moveTo(top[i][0], top[i][1]); g.lineTo(top[j][0], top[j][1]); g.stroke(); });
+    g.font = '700 11px ' + cssv('--font'); g.textAlign = 'center'; Q.corn.forEach(([k, i]) => { const [x, y] = top[i]; g.fillStyle = cssv('--card'); g.beginPath(); g.arc(x, y - 15, 8.5, 0, 7); g.fill(); g.strokeStyle = cssv('--grey'); g.lineWidth = 1; g.stroke(); g.fillStyle = cssv('--text'); g.fillText(k, x, y - 11); });
+    const s0 = top[0]; g.fillStyle = cssv('--red'); g.beginPath(); g.arc(s0[0], s0[1], 6, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+    const f = lapFracAt(pole, (performance.now() / 1000 * 1.0) % pole.t) * n, i = Math.floor(f) % n, j = (i + 1) % n, q = f - Math.floor(f); g.fillStyle = cssv('--text'); g.strokeStyle = cssv('--card'); g.beginPath(); g.arc(top[i][0] + (top[j][0] - top[i][0]) * q, top[i][1] + (top[j][1] - top[i][1]) * q, 6, 0, 7); g.fill(); g.stroke();
+  };
+  /* finer line for the ride: smooth curve through the 10 m points */
+  const M = 4, fn = n * M, fx = new Float32Array(fn), fy = new Float32Array(fn), fz = new Float32Array(fn), cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+  for (let i = 0; i < n; i++) for (let m = 0; m < M; m++) { const a = (i + n - 1) % n, c = (i + 1) % n, d = (i + 2) % n, t = m / M, k = i * M + m; fx[k] = cr(P.x[a], P.x[i], P.x[c], P.x[d], t); fy[k] = cr(P.y[a], P.y[i], P.y[c], P.y[d], t); fz[k] = cr(P.z[a], P.z[i], P.z[c], P.z[d], t); }
+  const nxA = new Float32Array(fn), nyA = new Float32Array(fn), kap = new Float32Array(fn); for (let i = 0; i < fn; i++) { const a = (i + fn - 3) % fn, b = (i + 3) % fn, dx = fx[b] - fx[a], dy = fy[b] - fy[a], l = Math.hypot(dx, dy) || 1; nxA[i] = -dy / l; nyA[i] = dx / l; } for (let i = 0; i < fn; i++) { const b = (i + 6) % fn; kap[i] = nxA[i] * nyA[b] - nyA[i] * nxA[b]; }
+  const HALF = 6.5, trees = Array.from({ length: Math.floor(fn / 7) }, (_, k) => { const i = k * 7, s = k % 2 ? 1 : -1, r = Math.sin(k * 12.9898) * 43758.5453, u = r - Math.floor(r); return { i, o: s * (22 + u * 60), h: 5 + u * 9 }; });
+  let sm = null;
+  const ride = t => {
+    const f = lapFracAt(pole, t) * fn, i0 = Math.floor(f) % fn, u = f - Math.floor(f), at = (A, i, q = 0) => A[i % fn] + (A[(i + 1) % fn] - A[i % fn]) * q, px = at(fx, i0, u), py = at(fy, i0, u), pz = at(fz, i0, u) + 1.35, la = i0 + 9; const tx = at(fx, la, u) - px, ty = at(fy, la, u) - py, tz = at(fz, la, u) + .9 - pz, l = Math.hypot(tx, ty) || 1, c = tx / l, s = ty / l, slope = tz / l;
+    const roll = Math.max(-.06, Math.min(.06, -(Q.gl[Math.floor(i0 / M)] || 0) * .012)); sm = sm == null ? roll : sm + (roll - sm) * .15;
+    const F = W * (mobile() ? .72 : .62), hz = H * .46; const pr = (x, y, z) => { const a = x - px, b = y - py, d = a * c + b * s, r = -a * s + b * c, h = z - pz - d * slope; if (d < .8) return null; return [W / 2 + r / d * F, hz - h / d * F, d]; };
+    g.save(); g.clearRect(0, 0, W, H); g.translate(W / 2, H / 2); g.rotate(sm); g.scale(1.1, 1.1); g.translate(-W / 2, -H / 2);
+    const horizon = hz + slope * F * .0; const sky = g.createLinearGradient(0, 0, 0, horizon); sky.addColorStop(0, '#3E78B8'); sky.addColorStop(1, '#CFE3F2'); g.fillStyle = sky; g.fillRect(-40, -40, W + 80, H + 80); const hy = hz + slope * F; g.fillStyle = '#5E9150'; g.fillRect(-40, hy, W + 80, H * 2);
+    const AH = 330, step = i => i < 30 ? 1 : i < 90 ? 2 : 4, idx = []; for (let k = 1; k < AH; k += step(k)) idx.push(k);
+    const L = idx.map(k => { const i = (i0 + k) % fn, z = fz[i], a = nxA[i], b = nyA[i], q = o => pr(fx[i] + a * o, fy[i] + b * o, z); return { i, k, gl: q(-60), gr: q(60), l: q(-HALF), r: q(HALF), kl: q(-HALF - 1.3), kr: q(HALF + 1.3), cl: q(-.12), c: q(.12) }; });
+    const quad = (a, b, c2, d, col) => { if (!a || !b || !c2 || !d) return; g.fillStyle = col; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c2[0], c2[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); g.strokeStyle = col; g.lineWidth = .7; g.stroke(); };
+    const fog = (col, d) => { const q = Math.min(.55, d / 1500); return rgb(col.map((v, i) => v + ([190, 214, 226][i] - v) * q)); };
+    for (let k = L.length - 2; k >= 0; k--) {
+      const a = L[k], b = L[k + 1], ds = a.k * P.L / fn, bandN = Math.floor(a.i / 10) % 2, k2 = Math.abs(kap[a.i]) > .035;
+      quad(a.gl, a.kl, b.kl, b.gl, fog(bandN ? [92, 146, 78] : [100, 156, 85], ds)); quad(a.kr, a.gr, b.gr, b.kr, fog(bandN ? [92, 146, 78] : [100, 156, 85], ds));
+      const kc = k2 ? (Math.floor(a.i / 3) % 2 ? [206, 40, 48] : [240, 240, 240]) : [225, 225, 225], w1 = k2 ? a.kl : a.l, w2 = k2 ? b.kl : b.l; if (k2) { quad(a.kl, a.l, b.l, b.kl, fog(kc, ds)); quad(a.r, a.kr, b.kr, b.r, fog(kc, ds)); } else { quad(a.kl, a.l, b.l, b.kl, fog([120, 140, 100], ds)); quad(a.r, a.kr, b.kr, b.r, fog([120, 140, 100], ds)); }
+      quad(a.l, a.r, b.r, b.l, fog(bandN ? [66, 69, 76] : [70, 73, 80], ds)); if (Math.floor(a.i / 6) % 3 === 0) quad(a.cl, a.c, b.c, b.cl, fog([205, 205, 205], ds)); if (a.i < 3 || a.i > fn - 2) quad(a.l, a.r, b.r, b.l, '#fff');
+      trees.length && a.k > 3 && (() => { const lo = a.i, hi = a.i + (b.k - a.k); for (let q = Math.ceil(lo / 7); q * 7 < hi; q++) { const T = trees[q % trees.length]; if (!T) continue; const p = pr(fx[T.i] + nxA[T.i] * T.o, fy[T.i] + nyA[T.i] * T.o, fz[T.i]); if (!p) continue; const h = T.h / p[2] * F, w = h * .55; g.fillStyle = fog([70, 52, 40], p[2]); g.fillRect(p[0] - w * .06, p[1] - h * .3, w * .12, h * .3); g.fillStyle = fog([44, 98, 58], p[2]); g.beginPath(); g.moveTo(p[0], p[1] - h); g.lineTo(p[0] - w / 2, p[1] - h * .22); g.lineTo(p[0] + w / 2, p[1] - h * .22); g.fill(); } })();
+      const co = Q.corn.find(z => { const q = ((z[1] - 8 + n) % n) * M; return q >= a.i && q < a.i + (b.k - a.k); }); if (co && ds < 420) { const o = kap[(co[1] * M) % fn] > 0 ? -11 : 11, p = pr(fx[a.i] + nxA[a.i] * o, fy[a.i] + nyA[a.i] * o, fz[a.i] + 3.2); if (p) { const z = 2.6 / p[2] * F; g.fillStyle = '#D7192B'; g.fillRect(p[0] - z * .6, p[1] - z * .5, z * 1.2, z); g.fillStyle = '#fff'; g.font = '800 ' + z * .7 + 'px ' + cssv('--font'); g.textAlign = 'center'; g.fillText(co[0], p[0], p[1] + z * .25); } }
+    }
+    g.restore();
+    /* nose of the car */
+    const nw = Math.min(W * .2, 120); g.fillStyle = tcYear(pole.tm, Q.y); g.beginPath(); g.moveTo(W / 2 - nw * .5, H + 2); g.quadraticCurveTo(W / 2 - nw * .24, H - nw * .62, W / 2, H - nw * .66); g.quadraticCurveTo(W / 2 + nw * .24, H - nw * .62, W / 2 + nw * .5, H + 2); g.fill(); g.strokeStyle = '#16181D'; g.lineWidth = nw * .07; g.beginPath(); g.moveTo(W / 2, H - nw * .75); g.lineTo(W / 2, H); g.stroke();
+    const i = Math.min(n - 1, Math.floor(lapFracAt(pole, t) * n)); const nc = Q.corn.find(z => z[1] >= i) || Q.corn[0]; $('#t3hud').innerHTML = '<b>' + Math.round(pole.v[i]) + '<small>km/h</small></b><span class="gr">' + (pole.gear[i] || 'N') + '</span><span class="pdl v"><i style="height:' + Math.round(pole.thr[i]) + '%;background:#2FBF71"></i></span><span class="pdl v"><i style="height:' + (pole.brk[i] ? 100 : 0) + '%;background:#F0344A"></i></span><em>' + (nc ? 'Turn ' + esc(nc[0]) : 'Lap') + '<small>' + fmtLap(t, 1) + '</small></em>';
+  };
+  const loop = () => { if (!cv.isConnected || !alive) return; if (mode === 'orbit') { if (spin) yaw += .0028; orbit(); } requestAnimationFrame(loop); };
+  const start = () => { size(); leg(); if (mode === 'ride') { $('#t3hud').style.display = ''; pl = new Player({ el: $('#t3pl'), T: pole.t, rates: [.5, 1, 1.5], rate: 1, draw: ride }); pl.draw(); setTimeout(() => { if (pl && cv.isConnected) pl.play(); }, 300); } else { if (pl) pl.pause(); pl = null; $('#t3pl').innerHTML = ''; $('#t3hud').style.display = 'none'; } };
+  start(); requestAnimationFrame(loop);
+  const pts = new Map(); let pd = 0; cv.style.touchAction = 'pan-y';
+  cv.onpointerdown = e => { if (mode !== 'orbit') return; spin = false; pts.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { const p = pts.get(e.pointerId); if (!p || mode !== 'orbit') return; if (pts.size === 1) { yaw -= (e.clientX - p[0]) * .008; if (e.pointerType !== 'touch') pit = Math.max(.15, Math.min(1.5, pit + (e.clientY - p[1]) * .006)); } pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pd) zoom = Math.max(.6, Math.min(4, zoom * d / pd)); pd = d; } };
+  cv.onpointerup = cv.onpointercancel = e => { pts.delete(e.pointerId); pd = 0; }; cv.onwheel = e => { if (mode !== 'orbit') return; e.preventDefault(); zoom = Math.max(.6, Math.min(4, zoom * (e.deltaY < 0 ? 1.1 : .91))); };
+  onSeg(box, 't3m', v => { T3.mode = v; leg(); }); onSeg(box, 't3e', v => { T3.ex = +v; }); onSeg(box, 't3v', v => { mode = v; T3.ride = v === 'ride'; start(); }); onLabResize(box, () => { size(); if (pl) pl.draw(); });
+}
+
+/* ===== Win probability, ratings, driving styles ===== */
+const pct = v => v >= .995 && v < 1 ? '>99%' : v > 0 && v < .005 ? '<1%' : Math.round(v * 100) + '%';
+const pct1 = v => v >= .1 ? Math.round(v * 100) + '%' : v >= .001 ? (v * 100).toFixed(1) + '%' : 'under 0.1%';
+const oneIn = v => v >= .01 ? pct1(v) : v >= .001 ? '1 in ' + Math.round(1 / v / 10) * 10 : 'under 1 in 1,000';
+const phi = x => { const t = 1 / (1 + .2316419 * Math.abs(x)), d = .3989423 * Math.exp(-x * x / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
+const calChart = cal => chart('scatter', { ratio: mobile() ? .8 : .5, xDom: [0, 100], yDom: [0, 100], xTicks: [0, 25, 50, 75, 100], line: [[0, 0], [100, 100]], pts: cal.map(([p, a, n]) => ({ x: p * 100, y: a * 100, r: Math.max(4, Math.min(11, Math.sqrt(n) / 6)), color: 'var(--red)', tip: 'Given ' + pct1(p) + ', happened ' + pct1(a) + ' of the time (' + n.toLocaleString() + ' cases)' })) }, 'Predicted chance against how often it happened');
+
+/* win probability on race pages */
+async function loadWP(y, rd, race, tok) {
+  const box = $('#wpbox'); if (!box) return;
+  try {
+    const W = await fetch('data/wp/' + y + '-' + rd + '.json').then(r => r.ok ? r.json() : null); if (stale(tok)) return;
+    if (!W) { box.closest('section').remove(); return; }
+    const info = new Map(race.Results.map(x => [x.Driver.driverId, x])), win = race.Results[0].Driver.driverId, nm = id => mobile() ? dshort(info.get(id)?.Driver) : dlast(info.get(id)?.Driver) || id;
+    const ids = W.d.map((d, i) => i).sort((a, b) => Math.max(...W.p[b]) - Math.max(...W.p[a])).slice(0, 6), used = {};
+    const col = d => { let c = legible(tcYear(info.get(d)?.Constructor.constructorId, y)); if (used[c]) c = mixC(c, document.documentElement.dataset.theme === 'dark' ? '#ffffff' : '#000000', .45); used[c] = 1; return c; };
+    const moves = []; W.d.forEach((d, i) => W.p[i].forEach((v, k) => { if (k && k < W.p[i].length - 1) moves.push({ d, k, v: v - W.p[i][k - 1] }); })); moves.sort((a, b) => Math.abs(b.v) - Math.abs(a.v)); const top = []; for (const m of moves) { if (top.length >= 4) break; if (!top.some(t => Math.abs(t.k - m.k) < 2)) top.push(m); }
+    const wi = W.d.indexOf(win), low = wi >= 0 ? Math.min(...W.p[wi].slice(0, -1)) : null, lowL = low != null ? W.l[W.p[wi].indexOf(low)] : 0;
+    box.innerHTML = '<div class="card">' + chart('line', { series: ids.map(i => ({ name: nm(W.d[i]), label: nm(W.d[i]), color: col(W.d[i]), bold: W.d[i] === win, dots: false, pts: W.p[i].map((v, k) => [W.l[k], v / 10]) })), yMin: 0, yMax: 100, yTicks: [0, 25, 50, 75, 100], yFmt: v => v + '%', endLabels: true, alt: 'Chance of winning by lap' }) +
+      '<p class="explain">' + (low != null && low < 100 ? esc(dlast(info.get(win).Driver)) + '’s chance dropped as low as ' + pct1(low / 1000) + ' on lap ' + lowL + '. ' : '') + 'The chance of winning at the end of each lap, from position, gaps, pace, pit stops and form. <a href="#/lab/swings">All-time list ›</a></p>' +
+      (top.length ? '<div class="cardtitle">Biggest swings</div><div class="swl">' + top.sort((a, b) => a.k - b.k).map(m => '<div><b>Lap ' + W.l[m.k] + '</b><span>' + esc(dlast(info.get(m.d)?.Driver) || m.d) + '</span><em class="' + (m.v > 0 ? 'u' : 'd') + '">' + (m.v > 0 ? '+' : '−') + Math.round(Math.abs(m.v) / 10) + '</em></div>').join('') + '</div><p class="explain">Change in percentage points on that lap.</p>' : '') + '</div>'; drawCharts(box);
+  } catch (e) { box.innerHTML = errBox(e); }
+}
+let SW = null;
+route(/^\/lab\/swings$/, async (p, q, tok) => {
+  const [W, c] = await Promise.all([dataFile('wp.json'), LOCAL.load()]); if (stale(tok)) return; SW = { W, c, mode: q.get('v') || 'come', era: q.get('era') || 'all' };
+  const last = W.stages[W.stages.length - 1];
+  return labTop('Win probability', W.races.length + ' races, lap by lap, since 1982.', 'line') +
+    sec('list', 'Greatest swings', 'trophy', '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px">' + seg('swv', [['come', 'Comebacks'], ['lost', 'Lost wins'], ['drama', 'Most dramatic']], SW.mode) + xsSelect('swe', 'Era', [['all', 'All seasons'], ['d1980', '1980s'], ['d1990', '1990s'], ['d2000', '2000s'], ['d2010', '2010s'], ['d2020', '2020s']], SW.era) + '</div><div id="swc"></div></div>') +
+    sec('acc', 'Accuracy', 'chart', '<div class="grid g2"><div class="card"><div class="cardtitle">Predicted and actual</div>' + calChart(W.cal) + '<p class="explain">Each dot is a group of predictions. On the line means that things given a 70% chance happened 70% of the time.</p></div><div class="card"><div class="cardtitle">Favourite went on to win</div>' + chart('hbar', { items: W.stages.map(([a, b, f, l]) => ({ label: ['Opening laps', 'Early', 'Mid-race', 'Late', 'Closing laps'][W.stages.findIndex(s => s[0] === a)], value: Math.round(f * 100), color: 'var(--red)', tip: 'The race leader at that point won ' + pct(l) + ' of the time' })), max: 100, labelW: 110, fmt: v => v + '%' }) + '<p class="explain">Checked on seasons the model hadn’t been trained on. Simply backing the race leader is right ' + pct(W.lead) + ' of the time overall; the model’s favourite is right ' + pct(W.fav) + '. It knows nothing about tyres, weather or damage.</p></div></div>');
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!SW) return; const { W, c } = SW, nm = id => dlast(drvOf(c, id));
+  const draw = () => {
+    setQ({ v: SW.mode === 'come' ? null : SW.mode, era: SW.era }); let R = W.races.filter(r => xsSeasonOk(SW.era, r[0]));
+    const M = { come: { s: (a, b) => a[4] - b[4], t: r => nm(r[3]) + ' was at ' + oneIn(r[4]) + ' on lap ' + r[5], v: r => r[4] >= .001 ? pct1(r[4]) : '<0.1%', h: 'Lowest chance' }, lost: { f: r => r[6] !== r[3], s: (a, b) => b[7] - a[7], t: r => nm(r[6]) + ' had it at ' + pct1(Math.min(r[7], .999)) + ' on lap ' + r[8] + '; ' + nm(r[3]) + ' won', v: r => pct1(Math.min(r[7], .999)), h: 'Highest chance' }, drama: { s: (a, b) => b[12] - a[12], t: r => 'Biggest move: ' + nm(r[9]) + ', lap ' + r[11] + '. ' + nm(r[3]) + ' won', v: r => r[12].toFixed(1), h: 'Swing total' } }[SW.mode];
+    if (M.f) R = R.filter(M.f); R = R.slice().sort(M.s).slice(0, 20);
+    $('#swc').innerHTML = '<div class="rank">' + R.map((r, i) => '<a href="#/race/' + r[0] + '/' + r[1] + '?s=wp"><b>' + (i + 1) + '</b><span><strong>' + r[0] + ' ' + esc(gpShort(r[2])) + '</strong><small>' + esc(M.t(r)) + '</small></span><em>' + M.v(r) + '</em></a>').join('') + '</div><p class="explain">' + (SW.mode === 'drama' ? 'Swing total adds up every change in every driver’s chance over the race. ' : '') + 'Includes wins settled by penalties or disqualification after the flag.</p>';
+  };
+  draw(); onSeg(main, 'swv', v => { SW.mode = v; draw(); }); $('#swe').onchange = e => { SW.era = e.target.value; draw(); };
+};
+
+/* ---------- all-time ratings ---------- */
+let RT = null;
+route(/^\/lab\/ratings$/, async (p, q, tok) => {
+  const [R, c] = await Promise.all([dataFile('ratings.json'), LOCAL.load()]); if (stale(tok)) return;
+  RT = { R, c, set: q.get('set') || 'all', a: q.get('a') || 'max_verstappen', b: q.get('b') || 'fangio' }; const opts = R.d.slice().sort((x, y) => drvOf(c, x.id).familyName.localeCompare(drvOf(c, y.id).familyName)).map(d => [d.id, dname(drvOf(c, d.id))]);
+  return labTop('All-time ratings', 'Every driver since 1950, with the car taken out.', 'star') +
+    sec('h2h', 'Same car, two drivers', 'swap', '<div class="card"><div class="row" style="margin-bottom:8px;flex-wrap:nowrap">' + xsSelect('rta', 'First driver', opts, RT.a) + '<span class="muted">and</span>' + xsSelect('rtb', 'Second driver', opts, RT.b) + '</div><div id="rth"></div></div>') +
+    sec('top', 'Best three-year peaks', 'trophy', '<div class="card"><div class="row" style="margin-bottom:8px">' + xsSelect('rts', 'Drivers shown', [['all', 'All drivers'], ['now', 'Racing now'], ['d1950', '1950s'], ['d1960', '1960s'], ['d1970', '1970s'], ['d1980', '1980s'], ['d1990', '1990s'], ['d2000', '2000s'], ['d2010', '2010s'], ['d2020', '2020s']], RT.set) + '</div><div id="rtc"></div><p class="explain">The rating is the chance of beating an average driver of the same season in the same car, in any one qualifying session or race. Thin lines show the margin of error, so drivers whose lines overlap can’t be separated.</p></div>') +
+    sec('cars', 'Best cars', 'car', '<div class="card">' + chart('hbar', { items: R.cars.slice(0, 15).map(([t, y, v]) => ({ label: y + ' ' + teamName(c, t), value: v, color: legible(tcYear(t, y)), tip: teamName(c, t) + ' in ' + y, href: '#/team/' + t + '?y=' + y })), labelW: 150, fmt: v => v.toFixed(2) }) + '<p class="explain">Car strength with the drivers taken out, measured against that year’s field.</p></div>') +
+    sec('how', 'Method and accuracy', 'info', '<div class="card"><p>One model covers every qualifying and race result since 1950 and splits each into driver, driver’s form that year, car and field. Teammates share a car, so their gaps show the driver; drivers who change teams link the teams together, all the way back to 1950. Retirements are left out.</p><p>To test it, each season since 1985 was hidden and its teammate battles predicted from earlier years. It picked the winner in <b>' + pct(R.hit) + '</b> of ' + R.nb + '. A coin toss gets 50%.</p><p class="muted small">Comparing eras is the weakest part. Fangio and Verstappen are joined only by a long chain of teammates, and fields were more uneven early on, so treat it as a good argument, not a proof.</p></div>');
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!RT) return; const { R, c } = RT, by1 = new Map(R.d.map(d => [d.id, d])), P = v => phi(v * R.slope), lastY = Math.max(...R.d.flatMap(d => d.y.map(z => z[0])));
+  const tmOf = id => { const i = c.dIdx.get(id); let t = null; for (let r = c.R.length - 1; r >= 0 && !t; r--) { const z = c.res[r].find(z => z[0] === i); if (z) t = [c.CK[z[1]], c.R[r][0]]; } return t; }, colOf = id => { const t = tmOf(id); return legible(t ? tcYear(t[0], t[1]) : '#8A8F98'); };
+  const top = () => { let L = R.d; if (RT.set === 'now') L = L.filter(d => d.y[d.y.length - 1][0] === lastY); else if (RT.set !== 'all') { const y = +RT.set.slice(1); L = L.filter(d => d.py[0] <= y + 9 && d.py[1] >= y); } $('#rtc').innerHTML = chart('erbar', { items: L.slice(0, 25).map((d, i) => { const D = drvOf(c, d.id); return { label: (i + 1) + '. ' + (mobile() ? dlast(D) : dname(D)), value: P(d.peak) * 100, lo: P(d.peak - 1.64 * d.se) * 100, hi: P(d.peak + 1.64 * d.se) * 100, color: colOf(d.id), href: '#/driver/' + d.id, tip: dname(D) + ', ' + d.py[0] + '–' + d.py[1] + ': ' + (P(d.peak) * 100).toFixed(1) + '%' }; }), min: 50, max: 100 }, 'Peak rating with margin of error'); drawCharts($('#rtc')); };
+  const h2h = () => {
+    const a = by1.get(RT.a), b = by1.get(RT.b); if (!a || !b) return; const A = drvOf(c, a.id), B = drvOf(c, b.id), p = phi((a.peak - b.peak) * R.slope), se = Math.hypot(a.se, b.se), lo = phi((a.peak - b.peak - 1.64 * se) * R.slope), hi = phi((a.peak - b.peak + 1.64 * se) * R.slope), [ca, cb] = pairCols(colOf(a.id), colOf(b.id)); setQ({ a: a.id, b: b.id });
+    const ln = (d, D, col) => ({ name: dlast(D), label: mobile() ? dshort(D) : dlast(D), color: col, bold: true, pts: d.y.map((z, i) => [i + 1, P(z[1]) * 100, dname(D) + ' ' + z[0] + ': ' + (P(z[1]) * 100).toFixed(0) + '%']) });
+    $('#rth').innerHTML = '<div class="vs"><div style="--c:' + ca + '"><b>' + pct(p) + '</b><span>' + esc(dname(A)) + '</span><small>' + a.py.join('–') + '</small></div><div style="--c:' + cb + '"><b>' + pct(1 - p) + '</b><span>' + esc(dname(B)) + '</span><small>' + b.py.join('–') + '</small></div></div><div class="vsb"><i style="width:' + p * 100 + '%;background:' + ca + '"></i><i style="flex:1;background:' + cb + '"></i></div><p class="explain">Chance of finishing ahead in the same car on a given day, both at their best. The margin of error runs from ' + pct(lo) + ' to ' + pct(hi) + ' for ' + esc(dlast(A)) + '.</p><div class="cardtitle">Rating by year of career</div>' +
+      chart('line', { series: [ln(a, A, ca), ln(b, B, cb)], yFmt: v => v + '%', pad: .08, endLabels: true, xTicks: Array.from({ length: Math.max(a.y.length, b.y.length) }, (_, i) => [i + 1, String(i + 1)]), alt: 'Rating by season of career' }); drawCharts($('#rth'));
+  };
+  top(); h2h(); $('#rts').onchange = e => { RT.set = e.target.value; setQ({ set: RT.set }); top(); }; $('#rta').onchange = e => { RT.a = e.target.value; h2h(); }; $('#rtb').onchange = e => { RT.b = e.target.value; h2h(); }; setChips([['h2h', 'Same car'], ['top', 'Peaks'], ['cars', 'Cars'], ['how', 'Method']]);
+};
+/* bars with a margin-of-error line */
+DRAW.erbar = function (s, W) {
+  const it = s.items; if (!it.length) return '<div class="empty">Nobody fits this filter</div>'; const rh = mobile() ? 28 : 25, LW = Math.min(170, Math.max(104, W * .33)), H = it.length * rh + 22, X = scale(s.min, s.max, LW, W - 46); let o = svgOpen(W, H);
+  niceTicks(s.min, s.max, 5).forEach(v => o += '<line class="gl" x1="' + X(v) + '" x2="' + X(v) + '" y1="0" y2="' + (H - 18) + '"/>' + txt(X(v), H - 4, v + '%', { a: 'middle' }));
+  it.forEach((i, k) => { const y = k * rh, m = y + rh / 2; o += '<g class="hov"' + tipA(i.tip) + hrefA(i.href) + '><rect x="0" y="' + y + '" width="' + W + '" height="' + rh + '" fill="transparent"/>' + txt(LW - 8, m + 4, i.label, { a: 'end' }) + '<rect x="' + LW + '" y="' + (m - 7) + '" width="' + Math.max(2, X(i.value) - LW).toFixed(1) + '" height="14" rx="3" fill="' + i.color + '"/><line x1="' + X(Math.max(s.min, i.lo)).toFixed(1) + '" x2="' + X(i.hi).toFixed(1) + '" y1="' + m + '" y2="' + m + '" stroke="var(--text)" stroke-width="1.6" opacity=".7"/>' + txt(W - 4, m + 4, i.value.toFixed(0) + '%', { a: 'end', cls: 'lbl-strong' }) + '</g>'; });
+  return o + '</svg>';
+};
+
+/* ---------- driving styles ---------- */
+const STY = { brake: ['Braking point', 'Later', 'Earlier', -1, v => Math.abs(v).toFixed(1) + ' m ' + (v < 0 ? 'later' : 'earlier')], slow: ['Slow corners', 'Slower', 'Faster', 1, v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + ' km/h'], med: ['Medium corners', 'Slower', 'Faster', 1, v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + ' km/h'], fast: ['Fast corners', 'Slower', 'Faster', 1, v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + ' km/h'], throttle: ['Full throttle after apex', 'Later', 'Earlier', -1, v => Math.abs(v).toFixed(1) + ' m ' + (v < 0 ? 'sooner' : 'later')], full: ['Time at full throttle', 'Less', 'More', 1, v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'], coast: ['Coasting', 'Less', 'More', 1, v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'] };
+let ST = null;
+route(/^\/lab\/styles$/, async (p, q, tok) => {
+  const [S, c] = await Promise.all([dataFile('style.json'), LOCAL.load()]); if (stale(tok)) return; const ids = S.d.map(d => d.id), pick = (k, d) => ids.includes(q.get(k)) ? q.get(k) : ids.includes(d) ? d : ids[0];
+  ST = { S, c, a: pick('a', 'max_verstappen'), b: pick('b', 'leclerc'), raw: q.get('v') === 'raw' }; const o = S.d.map(d => [d.id, dname(drvOf(c, d.id))]).sort((x, y) => x[1].split(' ').pop().localeCompare(y[1].split(' ').pop()));
+  return labTop('Driving styles', S.d.length + ' drivers, from ' + S.laps.toLocaleString() + ' qualifying laps since 2018.', 'print') +
+    sec('fp', 'Fingerprint', 'print', '<div class="card"><div class="row" style="margin-bottom:8px;flex-wrap:nowrap">' + xsSelect('sta', 'First driver', o, ST.a) + '<span class="muted">and</span>' + xsSelect('stb', 'Second driver', o, ST.b) + '</div>' + seg('stv', [['adj', 'Car taken out'], ['raw', 'As driven']], ST.raw ? 'raw' : 'adj') + '<div id="stc"></div></div>') +
+    sec('map', 'Style map', 'grid', '<div class="card"><div id="stm"></div><p class="explain">Drivers who sit close together drive alike. Tap one to see their fingerprint.</p></div>') +
+    sec('how', 'Method', 'info', '<div class="card"><p>Every corner of every dry qualifying lap is measured against the rest of the field: how far before the corner the brakes go on, the lowest speed, and how soon full throttle returns. Comparing teammates, and drivers who switch teams, separates the driver from the car.</p><p>Each trait was then checked by splitting the races in half and seeing whether the two halves agreed. All seven shown here hold up. Tyre wear was measured too, but it changed too much from race to race to say anything reliable about a driver, so it’s left out.</p></div>');
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!ST) return; const { S, c } = ST, K = Object.keys(STY), f = id => S.d.find(d => d.id === id), col = d => legible(tcYear(d.tm, d.y[1]));
+  const draw = () => {
+    const a = f(ST.a), b = f(ST.b), [ca, cb] = pairCols(col(a), col(b)), A = drvOf(c, a.id), B = drvOf(c, b.id), k = ST.raw ? 'raw' : 'z', ix = m => S.m.indexOf(m); setQ({ a: a.id, b: b.id, v: ST.raw ? 'raw' : null });
+    const near = d => d.near.map(([id]) => '<button class="pill stp" data-id="' + id + '">' + esc(dlast(drvOf(c, id))) + '</button>').join(' ');
+    $('#stc').innerHTML = chart('style', { a: ca, b: cb, rows: K.map(m => ({ l: STY[m][0], lo: STY[m][1], hi: STY[m][2], a: a[k][ix(m)] * STY[m][3], b: b[k][ix(m)] * STY[m][3], ta: dlast(A) + ': ' + (ST.raw ? '' : STY[m][4](a.v[ix(m)]) + ' than average'), tb: dlast(B) + ': ' + (ST.raw ? '' : STY[m][4](b.v[ix(m)]) + ' than average') })) }, 'Driving style traits for both drivers') + legend([[dname(A), ca], [dname(B), cb]]) +
+      '<div class="grid g2" style="margin-top:12px"><div><b class="small">Closest to ' + esc(dlast(A)) + '</b><div>' + near(a) + '</div></div><div><b class="small">Closest to ' + esc(dlast(B)) + '</b><div>' + near(b) + '</div></div></div>'; drawCharts($('#stc'));
+    const xs = S.d.map(d => d.xy[0]), ys = S.d.map(d => d.xy[1]), m = .35; $('#stm').innerHTML = chart('names', { xDom: [Math.min(...xs) - m, Math.max(...xs) + m], yDom: [Math.min(...ys) - m, Math.max(...ys) + m], pts: S.d.map(d => ({ x: d.xy[0], y: d.xy[1], l: mobile() ? dshort(drvOf(c, d.id)) : dlast(drvOf(c, d.id)), id: d.id, c: d.id === a.id ? ca : d.id === b.id ? cb : null })) }, 'Map of similar driving styles'); drawCharts($('#stm'));
+  };
+  draw(); $('#sta').onchange = e => { ST.a = e.target.value; draw(); }; $('#stb').onchange = e => { ST.b = e.target.value; draw(); }; onSeg(main, 'stv', v => { ST.raw = v === 'raw'; draw(); });
+  main.addEventListener('click', e => { const t = e.target.closest('[data-id]'); if (!t || !$('#sta')) return; ST.a = t.dataset.id; if (ST.a === ST.b) ST.b = S.d.find(d => d.id === ST.a).near[0][0]; $('#sta').value = ST.a; $('#stb').value = ST.b; draw(); });
+};
+DRAW.style = function (s, W) {
+  const rh = 50, H = s.rows.length * rh + 4, X = scale(-2.6, 2.6, 14, W - 14), C = v => X(Math.max(-2.6, Math.min(2.6, v))); let o = svgOpen(W, H);
+  s.rows.forEach((r, i) => { const y = i * rh, m = y + 33; o += txt(W / 2, y + 14, r.l, { a: 'middle', cls: 'lbl-strong' }) + txt(6, y + 14, r.lo) + txt(W - 6, y + 14, r.hi, { a: 'end' }) + '<line x1="14" x2="' + (W - 14) + '" y1="' + m + '" y2="' + m + '" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><line x1="' + X(0) + '" x2="' + X(0) + '" y1="' + (m - 8) + '" y2="' + (m + 8) + '" stroke="var(--grey)" stroke-width="1.5"/>' +
+    '<circle cx="' + C(r.b) + '" cy="' + m + '" r="8" fill="' + s.b + '" stroke="var(--card)" stroke-width="2"' + tipA(r.tb) + '/><circle cx="' + C(r.a) + '" cy="' + m + '" r="8" fill="' + s.a + '" stroke="var(--card)" stroke-width="2"' + tipA(r.ta) + '/>'; });
+  return o + '</svg>';
+};
+DRAW.names = function (s, W) {
+  const H = Math.round(W * (mobile() ? 1.05 : .55)), X = scale(s.xDom[0], s.xDom[1], 30, W - 30), Y = scale(s.yDom[0], s.yDom[1], H - 14, 14), fs = mobile() ? 11 : 13; let o = svgOpen(W, H); const P = s.pts.map(p => ({ ...p, px: X(p.x), py: Y(p.y), w: p.l.length * fs * .6 + 10 }));
+  for (let k = 0; k < 90; k++) P.forEach((a, i) => P.forEach((b, j) => { if (j <= i) return; const dx = b.px - a.px, dy = b.py - a.py, ox = (a.w + b.w) / 2 - Math.abs(dx), oy = fs + 9 - Math.abs(dy); if (ox > 0 && oy > 0) { const q = (dy < 0 ? -1 : 1) * oy * .3; a.py -= q; b.py += q; } }));
+  P.forEach(p => { const x = Math.max(p.w / 2 + 2, Math.min(W - p.w / 2 - 2, p.px)), y = Math.max(12, Math.min(H - 12, p.py)); o += '<g data-id="' + p.id + '" style="cursor:pointer"><rect x="' + (x - p.w / 2) + '" y="' + (y - fs * .75 - 1) + '" width="' + p.w + '" height="' + (fs + 7) + '" rx="' + (fs + 7) / 2 + '" fill="' + (p.c || 'var(--card2)') + '" stroke="var(--line)"/>' + txt(x, y + fs * .36, p.l, { a: 'middle', fill: p.c ? inkOn(p.c[0] === '#' ? p.c : '#000000') : 'var(--text)', extra: '' }).replace('style="', 'style="font-size:' + fs + 'px;font-weight:700;') + '</g>'; });
+  return o + '</svg>';
+};
+
+/* ===== Season simulator, strategy simulator, alternate history ===== */
+let gSpare = null;
+function gauss() { if (gSpare != null) { const g = gSpare; gSpare = null; return g; } let u, v, s; do { u = Math.random() * 2 - 1; v = Math.random() * 2 - 1; s = u * u + v * v; } while (s >= 1 || !s); s = Math.sqrt(-2 * Math.log(s) / s); gSpare = v * s; return u * s; }
+/* same model as kit/data/season_odds.py */
+function simSeason(N, adj, o = {}) {
+  const n = N.mu.length, team = []; N.teams.forEach((t, k) => t[1].forEach(() => team.push(k))); const left = N.cal.slice(N.done), S = new Float64Array(n), z = new Float64Array(n), P = Float64Array.from(N.pts), W = new Int16Array(n), td = N.teams.map(() => gauss() * N.drift * Math.sqrt(Math.min(1, left.length / 12)));
+  for (let i = 0; i < n; i++) z[i] = gauss(); for (let i = 0; i < n; i++) { let v = N.mu[i] + (adj[team[i]] || 0) + td[team[i]]; for (let j = 0; j <= i; j++) v += N.L[i][j] * z[j]; S[i] = v; }
+  const pts = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], sp = [8, 7, 6, 5, 4, 3, 2, 1], x = new Float64Array(n), ix = Array.from({ length: n }, (_, i) => i), log = o.log ? [] : null;
+  left.forEach(r => {
+    if (r[2]) { for (let i = 0; i < n; i++) x[i] = S[i] + gauss() * N.race; ix.sort((a, b) => x[b] - x[a]); for (let k = 0; k < 8; k++) P[ix[k]] += sp[k]; }
+    for (let i = 0; i < n; i++) x[i] = Math.random() < N.dnf ? -99 : S[i] + gauss() * N.race; ix.sort((a, b) => x[b] - x[a]); for (let k = 0; k < 10; k++) if (x[ix[k]] > -50) P[ix[k]] += pts[k]; W[ix[0]]++; if (log) log.push(ix.slice(0, 3));
+  });
+  return { P, W, team, log };
+}
+let SS = null;
+route(/^\/lab\/season$/, async (p, q, tok) => {
+  const [O, c] = await Promise.all([dataFile('odds.json'), LOCAL.load()]); if (stale(tok)) return; const ys = Object.keys(O.s).map(Number).sort((a, b) => b - a), N = O.next;
+  SS = { O, c, adj: {}, y: ys.includes(+q.get('y')) ? +q.get('y') : ys[0] };
+  return labTop('Season simulator', N ? 'The ' + N.y + ' season, played out ten thousand times.' : 'Title odds through every season since 1991.', 'dice') + (N ?
+    sec('next', N.y + ' title odds', 'trophy', '<div class="card"><div class="progress"><i id="ssp"></i></div><div id="ssd"></div><p class="explain">' + (N.done ? 'After round ' + N.done + '. ' : 'Before a wheel has turned, based on how each driver and car went last season. ') + 'Big rule changes or a surprise car aren’t in the numbers.</p></div>') +
+    sec('cars', 'Car upgrades', 'car', '<div class="card"><p class="explain">Give a team a faster or slower car and watch the odds move.</p><div class="ssl">' + N.teams.map((t, k) => '<label style="--tc:' + legible(teamColour(t[0])) + '"><span>' + esc(teamName(c, t[0])) + '</span><input type="range" min="-1" max="1" step=".1" value="0" data-t="' + k + '" aria-label="' + esc(teamName(c, t[0])) + ' car strength"><em>0</em></label>').join('') + '</div><button class="btn" id="ssr">Reset</button></div>') +
+    sec('one', 'One season', 'flag', '<div class="card"><p class="explain">A single roll of the dice, race by race.</p><button class="btn pri" id="ssb">' + icon('dice', '', 16) + ' Play a season</button><div id="sso"></div></div>') : '') +
+    sec('past', 'Title odds by round', 'line', '<div class="card"><div class="row" style="margin-bottom:8px">' + xsSelect('ssy', 'Season', ys.map(v => [v, v]), SS.y) + '</div><div id="ssh"></div><p class="explain">What the model would have said after each round, knowing only the results so far.</p></div>') +
+    sec('acc', 'Accuracy', 'chart', '<div class="grid g2"><div class="card"><div class="cardtitle">Predicted and actual</div>' + calChart(O.cal) + '<p class="explain">Dots near the line mean the percentages can be taken at face value.</p></div><div class="card"><div class="cardtitle">Favourite became champion</div>' + chart('hbar', { items: O.stages.map(([k, v, n]) => ({ label: ['Before round 1', 'First quarter', 'Second quarter', 'Third quarter', 'Final quarter'][k], value: Math.round(v * 100), color: 'var(--red)', tip: n + ' predictions' })), max: 100, labelW: 120, fmt: v => v + '%' }) + '<p class="explain">Tested on every season from 1991, using only earlier results each time.</p></div></div>');
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!SS) return; const { O, c } = SS, N = O.next, nm = id => { const D = drvOf(c, id); return D; };
+  if (N) {
+    const ids = N.teams.flatMap(t => t[1]), tm = N.teams.flatMap(t => t[1].map(() => t[0])); let run = 0;
+    const go = () => {
+      const me = ++run, n = ids.length, T = new Int32Array(n), CT = new Int32Array(N.teams.length), all = Array.from({ length: n }, () => []), W = new Float64Array(n); let k = 0; const NS = 10000, tok = Router.token;
+      const step = () => { if (me !== run || stale(tok)) return; for (let q = 0; q < 500; q++, k++) { const r = simSeason(N, SS.adj); let b = 0; const tp = new Float64Array(N.teams.length); for (let i = 0; i < n; i++) { if (r.P[i] > r.P[b] || (r.P[i] === r.P[b] && r.W[i] > r.W[b])) b = i; tp[r.team[i]] += r.P[i]; all[i].push(r.P[i]); W[i] += r.W[i]; } T[b]++; CT[tp.indexOf(Math.max(...tp))]++; } $('#ssp').style.width = k / NS * 100 + '%'; if (k < NS) setTimeout(step, 0); else show(); };
+      const show = () => { const Q = ids.map((id, i) => { const s = all[i].sort((a, b) => a - b); return { id, i, t: T[i] / NS, m: s[NS / 2], lo: s[NS * .1], hi: s[NS * .9], w: W[i] / NS }; }).sort((a, b) => b.t - a.t || b.m - a.m), used = {};
+        $('#ssd').innerHTML = '<div class="grid g2"><div><div class="cardtitle">Drivers’ title</div>' + chart('hbar', { items: Q.filter(x => x.t >= .001).slice(0, 12).map(x => ({ label: dlast(nm(x.id)), value: x.t * 100, color: legible(teamColour(tm[x.i])), tip: dname(nm(x.id)) + ': champion in ' + pct1(x.t) + ' of simulated seasons' })), fmt: v => pct1(v / 100) }) + '</div><div><div class="cardtitle">Teams’ title</div>' + chart('hbar', { items: N.teams.map((t, i) => ({ t: t[0], v: CT[i] / NS })).filter(x => x.v >= .001).sort((a, b) => b.v - a.v).map(x => ({ label: teamName(c, x.t), value: x.v * 100, color: legible(teamColour(x.t)) })), fmt: v => pct1(v / 100) }) + '</div></div><div class="cardtitle" style="margin-top:12px">Season totals</div>' +
+          table([{ k: 'n', label: 'Driver', cls: 'nm', val: x => dlast(nm(x.id)), fmt: x => sw(teamColour(tm[x.i])) + esc(mobile() ? dlast(nm(x.id)) : dname(nm(x.id))) }, { k: 't', label: 'Title', n: 1, fmt: x => x.t ? pct1(x.t) : '—' }, { k: 'm', label: 'Points', n: 1, fmt: x => Math.round(x.m) }, { k: 'r', label: 'Likely range', n: 1, val: x => x.hi, fmt: x => Math.round(x.lo) + '–' + Math.round(x.hi) }, { k: 'w', label: 'Wins', n: 1, fmt: x => x.w.toFixed(1) }], Q, { sort: 'm', dir: -1 }) + '<p class="explain">Points and wins are the middle of ten thousand seasons. Eight in ten land inside the likely range.</p>'; drawCharts($('#ssd')); };
+      setTimeout(step, 0);
+    };
+    go(); let db; $$('.ssl input').forEach(i => i.oninput = () => { SS.adj[i.dataset.t] = +i.value * .5; i.nextElementSibling.textContent = (i.value > 0 ? '+' : i.value < 0 ? '−' : '') + Math.abs(Math.round(i.value * 10)); clearTimeout(db); db = setTimeout(go, 250); });
+    $('#ssr').onclick = () => { SS.adj = {}; $$('.ssl input').forEach(i => { i.value = 0; i.nextElementSibling.textContent = '0'; }); go(); };
+    $('#ssb').onclick = () => { const r = simSeason(N, SS.adj, { log: true }), ord = ids.map((id, i) => i).sort((a, b) => r.P[b] - r.P[a] || r.W[b] - r.W[a]), ch = ord[0], left = N.cal.slice(N.done); $('#ssb').innerHTML = icon('dice', '', 16) + ' Play another'; const pal = i => legible(teamColour(tm[i]));
+      $('#sso').innerHTML = '<div class="oneh" style="--c:' + pal(ch) + '">' + icon('trophy', '', 26) + '<div><b>' + esc(dname(nm(ids[ch]))) + '</b><span>' + N.y + ' champion with ' + r.P[ch] + ' points and ' + r.W[ch] + ' wins, ' + (r.P[ch] - r.P[ord[1]]) + ' clear of ' + esc(dlast(nm(ids[ord[1]]))) + '</span></div></div><div class="grid g2"><div><div class="cardtitle">Winners</div><div class="onew">' + r.log.map((t, k) => '<div style="--c:' + pal(t[0]) + '"' + tipA(t.map(i => dlast(nm(ids[i]))).join(', ')) + '><small>' + esc(left[k][3]) + '</small><b>' + esc(dshort(nm(ids[t[0]]))) + '</b></div>').join('') + '</div></div><div><div class="cardtitle">Final points</div>' + chart('hbar', { items: ord.slice(0, 10).map(i => ({ label: dlast(nm(ids[i])), value: r.P[i], color: pal(i) })) }) + '</div></div>'; drawCharts($('#sso')); };
+  }
+  const hist = () => { const s = O.s[SS.y], used = {}, rd = c.years[SS.y]; setQ({ y: SS.y === Math.max(...Object.keys(O.s).map(Number)) ? null : SS.y }); const team = id => { const k = c.dIdx.get(id); for (const i of rd) { const z = c.res[i].find(z => z[0] === k); if (z) return c.CK[z[1]]; } };
+    $('#ssh').innerHTML = chart('line', { series: s.d.map((id, i) => { let col = legible(tcYear(team(id), SS.y)); if (used[col]) col = mixC(col, document.documentElement.dataset.theme === 'dark' ? '#ffffff' : '#000000', .45); used[col] = 1; const D = drvOf(c, id); return { name: dlast(D), label: Math.max(...s.p[i]) > 120 ? (mobile() ? dshort(D) : dlast(D)) : false, color: col, bold: s.p[i][s.p[i].length - 1] === 1000, dots: true, pts: s.p[i].map((v, k) => [k, v / 10, dname(D) + (k ? ' after ' + gpShort(c.R[rd[k - 1]][3]) : ' before the season') + ': ' + pct1(v / 1000)]) }; }), yMin: 0, yMax: 100, yTicks: [0, 25, 50, 75, 100], yFmt: v => v + '%', endLabels: true, xTicks: s.p[0].map((_, k) => [k, k ? String(k) : 'Pre']), alt: 'Title odds by round' }); drawCharts($('#ssh')); };
+  hist(); $('#ssy').onchange = e => { SS.y = +e.target.value; hist(); }; setChips((N ? [['next', N.y + ' odds'], ['cars', 'Upgrades'], ['one', 'One season']] : []).concat([['past', 'By round'], ['acc', 'Accuracy']]));
+};
+
+/* ---------- strategy simulator ---------- */
+const CPN = { S: 'Soft', M: 'Medium', H: 'Hard' };
+class Strat {
+  constructor(S, M) {
+    this.S = S; this.M = M; this.N = S.laps; const mid = S.laps / 2;
+    this.off = {}; ['S', 'M', 'H'].forEach(k => { const b = Object.values(M.cp)[0] || [0, .05]; this.off[k] = M.cp[k] || [({ S: -.35, M: 0, H: .3 })[k] + (M.cp.M ? M.cp.M[0] : b[0]), ({ S: .09, M: .06, H: .04 })[k]]; });
+    Object.keys(M.cp).forEach(k => { this.off[k] = M.cp[k]; });
+    this.D = S.d.map((d, i) => {
+      const T = Array(this.N + 2).fill(null), fl = Array(this.N + 2).fill('1'); d.n.forEach((l, k) => { if (l <= this.N) { T[l] = d.t[k]; fl[l] = d.fl[k]; } });
+      const last = Math.min(this.N, Math.max(0, ...d.n)), fin = /^\d+$/.test(d.cls) && T[last] != null, pin = new Set(d.pin.filter(l => l < this.N)), stints = d.st.map(s => ({ cp: this.off[s[0]] ? s[0] : 'M', from: s[1], age: s[2] })), stops = stints.slice(1).map(s => ({ lap: s.from - 1, cp: s.cp, age: s.age, free: !pin.has(s.from - 1) }));
+      return { ...d, i, T, fl, last, fin, pin, start: stints[0] || { cp: 'M', from: 1, age: 1 }, stops, base: M.drv[i] };
+    }).filter(d => d.last > 0 && d.base);
+    /* laps run behind a safety car, under a VSC or red flag, going by most of the field */
+    this.neu = Array.from({ length: this.N + 2 }, (_, l) => { const on = this.D.filter(d => d.T[l]), a = on.filter(d => /[4567]/.test(d.fl[l])); return on.length && a.length > on.length * .4 ? (on.some(d => d.fl[l] === '5') ? 5 : on.some(d => d.fl[l] === '4') ? 4 : 6) : 0; });
+    this.med = this.neu.map((v, l) => { const a = this.D.map(d => d.T[l]).filter(Boolean).sort((x, y) => x - y); return a.length ? a[a.length >> 1] : null; });
+    const typ = this.med.filter(Boolean).slice().sort((x, y) => x - y), base = typ[typ.length >> 1]; for (let l = 2; l <= this.N; l++) if (!this.neu[l] && this.med[l] > base * 1.18) this.neu[l] = this.med[l] > base * 2.2 ? 5 : 6;
+    /* a car can be classified without reaching the flag: it stopped before the winner finished */
+    const tot = d => d.T.reduce((a, v) => a + (v || 0), 0), wt = Math.min(...this.D.filter(d => d.fin && d.last === this.N).map(tot)); this.D.forEach(d => { if (d.fin && d.last < this.N && tot(d) < wt - 4) d.fin = false; });
+    this.mt = (d, l, cp, age) => d.base + M.fuel * (l - mid) + this.off[cp][0] + this.off[cp][1] * age;
+    this.D.forEach(d => { d.res = Array(this.N + 2).fill(0); const pl = this.plan(d, d.stops); for (let l = 1; l <= d.last; l++) { const [cp, age] = pl[l]; if (d.T[l] == null) d.T[l] = this.mt(d, l, cp, age) + (l === 1 ? 6 : 0); d.res[l] = d.T[l] - this.mt(d, l, cp, age); } });
+    this.real = this.run({});
+  }
+  plan(d, stops, start) { const o = [], s = start || d.start.cp; let cp = s, age = d.start.age, k = 0; const q = stops.slice().sort((a, b) => a.lap - b.lap); for (let l = 1; l <= this.N; l++) { while (k < q.length && l > q[k].lap) { cp = q[k].cp; age = q[k].age || 1; if (l > q[k].lap + 1) age += l - q[k].lap - 1; k++; } o[l] = [cp, age++]; } return o; }
+  /* opt: {id: driver index, stops, start, nosc} */
+  run(opt) {
+    const N = this.N, M = this.M, D = this.D, cum = new Map(), out = [], hist = D.map(() => []);
+    const lapT = D.map(d => {
+      const ch = opt.id === d.i, stops = ch ? opt.stops : d.stops, start = ch ? opt.start : null, t = Array(N + 2).fill(0), changed = ch || opt.nosc, pl = this.plan(d, stops, start), was = this.plan(d, d.stops), own = new Set(d.stops.map(s => s.lap)), at = (a, l) => a.find(s => s.lap === l), as = l => !!at(stops, l) === own.has(l) && (!at(stops, l) || at(stops, l).cp === at(d.stops, l).cp);
+      for (let l = 1; l <= N; l++) {
+        const neu = this.neu[l] && !opt.nosc, real = l <= d.last, st = stops.find(s => s.lap === l), out1 = stops.find(s => s.lap === l - 1), wasIn = own.has(l), wasOut = own.has(l - 1);
+        if (real && !(opt.nosc && this.neu[l]) && (!changed || (pl[l][0] === was[l][0] && pl[l][1] === was[l][1] && as(l) && as(l - 1) && !(opt.nosc && (this.neu[l - 1] && own.has(l - 1)))))) { t[l] = d.T[l]; continue; }
+        const m = this.mt(d, l, pl[l][0], pl[l][1]);
+        if (neu && real) { t[l] = wasIn || wasOut ? Math.max(this.med[l] || m, m) : d.T[l]; }
+        else { let r = real && !this.neu[l] && !wasIn && !wasOut ? d.res[l] : 0; if (l > 1) r = Math.max(-2.5, Math.min(l < 4 ? 8 : 4, r)); else r = d.res[1]; t[l] = m + r; }
+        const same = st && wasIn, keep = same && !(this.neu[l] && opt.nosc);
+        if (st) { const free = this.neu[l] === 5 || this.neu[l + 1] === 5; t[l] += free && !opt.nosc ? 0 : (this.neu[l] && !opt.nosc ? M.scpit : M.pit); if (keep) t[l] += 0; }
+      }
+      return t;
+    });
+    const alt = D.map(d => opt.id === d.i || !!opt.nosc), any = alt.some(Boolean); let c = D.map(() => 0);
+    for (let l = 1; l <= N; l++) {
+      const live = D.map((d, k) => k).filter(k => D[k].fin || l <= D[k].last), prev = c.slice(), nx = c.slice(); live.forEach(k => nx[k] = c[k] + lapT[k][l]);
+      if (any && l > 1) {
+        const o = live.slice().sort((a, b) => prev[a] - prev[b]);
+        for (let q = 1; q < o.length; q++) { const j = o[q]; for (let r = q - 1; r >= Math.max(0, q - 4); r--) { const i = o[r]; if (!(alt[i] || alt[j])) continue; if (nx[j] < nx[i] + .35 && nx[j] > nx[i] - 1.1) { const adv = lapT[i][l] - lapT[j][l]; if (adv < (l < 4 ? .3 : .7)) nx[j] = nx[i] + .4; } } }
+        /* the field closes up behind a safety car */
+        if (!opt.nosc && (this.neu[l] === 4 || this.neu[l] === 5) && this.neu[l + 1] !== 4 && this.neu[l + 1] !== 5) { const z = live.slice().sort((a, b) => nx[a] - nx[b]); let shift = 0; for (let q = 1; q < z.length; q++) { nx[z[q]] -= shift; const g = nx[z[q]] - nx[z[q - 1]]; if (g > 1.6 && g < 100 && (alt[z[q]] || alt[z[q - 1]])) { const s = g - 1.2; nx[z[q]] -= s; if (alt[z[q - 1]]) shift += s; } } }
+      }
+      c = nx; live.forEach(k => hist[k][l] = c[k]);
+    }
+    const order = D.map((d, k) => ({ d, k, t: c[k], out: !d.fin })).sort((a, b) => a.out - b.out || (a.out ? b.d.last - a.d.last : a.t - b.t)); order.forEach((o, i) => o.pos = i + 1); return { order, hist, lapT };
+  }
+}
+let SG = null;
+route(/^\/lab\/strategy(?:\/(\d{4})\/(\d+))?$/, async ([y, r], q, tok) => {
+  const [M, L, c] = await Promise.all([dataFile('strat.json'), TEL.races('s'), LOCAL.load()]); if (stale(tok)) return; const ok = L.filter(o => M[o.y + '-' + o.r] && M[o.y + '-' + o.r].cp); const o = ok.find(x => x.y === +y && x.r === +r) || ok[0];
+  SG = { M: M[o.y + '-' + o.r], o, ok, c, all: M }; const maes = Object.values(M).filter(v => v.mae).map(v => v.mae).sort((a, b) => a - b); SG.mae = maes[maes.length >> 1];
+  return labTop('Strategy simulator', esc(o.y + ' ' + o.name) + (y && (o.y !== +y || o.r !== +r) ? ' (wet races can’t be simulated, so here’s another)' : ''), 'tyre') + '<div class="card tight rpsel">' + xsSelect('sgy', 'Season', uniq(ok.map(x => x.y)).map(v => [v, v]), o.y) + xsSelect('sgr', 'Race', ok.filter(x => x.y === o.y).sort(by(x => x.r)).map(x => [x.r, x.r + '. ' + gpShort(x.name)]), o.r) + '<a class="btn" href="#/race/' + o.y + '/' + o.r + '">Race report</a></div><div id="sgbox">' + loading('Loading the race…') + '</div>';
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = async main => {
+  if (!SG) return; const { o, ok, c } = SG, tok = Router.token; $('#sgy').onchange = e => { const y = +e.target.value; location.hash = '#/lab/strategy/' + y + '/' + ok.filter(x => x.y === y).sort(by(x => x.r))[0].r; }; $('#sgr').onchange = e => location.hash = '#/lab/strategy/' + o.y + '/' + e.target.value;
+  let S; try { S = await TEL.file(o.y + '-' + o.r + '-s'); } catch (e) { if (!stale(tok)) $('#sgbox').innerHTML = errBox(e); return; } if (stale(tok)) return;
+  const X = new Strat(S, SG.M), box = $('#sgbox'), nm = d => dlast(drvOf(c, d.id)), start0 = X.real.order[1] || X.real.order[0]; SG.X = X; SG.id = start0.d.i; SG.nosc = false;
+  const cur = () => X.D.find(d => d.i === SG.id), reset = () => { const d = cur(); SG.stops = d.stops.map(s => ({ ...s })); SG.start = d.start.cp; }; reset();
+  const hasSC = X.neu.some(Boolean), cps = ['S', 'M', 'H'];
+  box.innerHTML = sec('plan', 'Strategy', 'tyre', '<div class="card"><div class="row" style="margin-bottom:8px">' + xsSelect('sgd', 'Driver', X.real.order.filter(q => !q.out).map(q => [q.d.i, q.pos + '. ' + nm(q.d)]), SG.id) + (hasSC ? '<label class="ck"><input type="checkbox" id="sgn"> No safety cars</label>' : '') + '</div><div id="sgp"></div><div class="row" style="margin-top:10px"><button class="btn" id="sga">Add a stop</button><button class="btn" id="sgb">Find the best</button><button class="btn" id="sgx">Reset</button></div></div>') + '<div id="sgo"></div>' +
+    '<p class="explain">Tyre wear, fuel burn and pit-lane time are fitted to this race’s own laps. Tested on laps held back from the fit, the typical miss is ' + SG.M.mae.toFixed(2) + 's a lap here and ' + SG.mae.toFixed(2) + 's across all races. Rivals keep their real strategies, and a car stuck behind another needs a clear pace advantage to pass. Compounds nobody used in this race are based on typical values.</p>';
+  const plan = () => {
+    const d = cur(), N = X.N, st = [{ cp: SG.start, a: 1 }].concat(SG.stops.slice().sort((a, b) => a.lap - b.lap).map(s => ({ cp: s.cp, a: s.lap + 1 }))), bar = s => s.map((x, i) => { const e = s[i + 1] ? s[i + 1].a - 1 : N; return '<i style="width:' + (e - x.a + 1) / N * 100 + '%;background:' + TYC[x.cp] + '">' + (e - x.a + 1) + '</i>'; }).join('');
+    const sel = (v, k) => '<div class="seg cps" data-k="' + k + '">' + cps.map(p => '<button data-v="' + p + '" class="' + (p === v ? 'on' : '') + '" aria-label="' + CPN[p] + '"><span class="ty" style="--ty:' + TYC[p] + '">' + p + '</span></button>').join('') + '</div>';
+    $('#sgp').innerHTML = '<div class="stb"><small>Raced</small><div>' + bar([{ cp: d.start.cp, a: 1 }].concat(d.stops.map(s => ({ cp: s.cp, a: s.lap + 1 })))) + '</div><small>Yours</small><div>' + bar(st) + '</div></div><div class="sgs"><div><b>Start</b><span></span>' + sel(SG.start, -1) + '<span></span></div>' + SG.stops.map((s, i) => '<div><b>Stop ' + (i + 1) + '</b><label><input type="range" min="2" max="' + (N - 2) + '" value="' + s.lap + '" data-i="' + i + '" aria-label="Lap for stop ' + (i + 1) + '"><em>Lap ' + s.lap + '</em></label>' + sel(s.cp, i) + '<button class="rm" data-i="' + i + '" aria-label="Remove stop ' + (i + 1) + '">×</button></div>').join('') + '</div>' + (uniq(st.map(x => x.cp)).length < 2 && !X.neu.includes(5) ? '<p class="explain" style="color:var(--red)">The rules need two different dry compounds, so this wouldn’t be legal.</p>' : '');
+    $('#sga').disabled = SG.stops.length >= 4;
+  };
+  const res = () => {
+    const d = cur(), R = X.run({ id: d.i, stops: SG.stops, start: SG.start, nosc: SG.nosc }), was = X.real.order.find(q => q.d === d), now = R.order.find(q => q.d === d), k = X.D.indexOf(d), same = JSON.stringify(SG.stops.map(s => [s.lap, s.cp])) === JSON.stringify(d.stops.map(s => [s.lap, s.cp])) && SG.start === d.start.cp && !SG.nosc, use = same ? X.real : R, w = use.order[0], me = use.order.find(q => q.d === d);
+    const gap = (A, l) => { const b = Math.min(...X.D.map((_, i) => A.hist[i][l]).filter(v => v != null)); return A.hist[k][l] == null ? null : A.hist[k][l] - b; }, laps = Array.from({ length: X.N }, (_, i) => i + 1), col = legible(tcYear(d.tm, o.y));
+    $('#sgo').innerHTML = '<div class="grid g3s">' + tile('Finish', ordinal(me.pos), 'was ' + ordinal(was.pos)) + tile('Gap to lead', me.pos === 1 ? 'Winner' : '+' + (me.t - w.t).toFixed(1) + '<small>s</small>', was.pos === 1 ? 'won it' : 'was +' + (was.t - X.real.order[0].t).toFixed(1) + 's') + tile('Race time', same ? 'As raced' : (R.order.find(q => q.d === d).t - was.t > 0 ? '+' : '−') + Math.abs(now.t - was.t).toFixed(1) + '<small>s</small>', SG.nosc ? 'no slow laps' : same ? '' : 'vs real race') + '</div>' +
+      '<div class="grid g2"><div class="card"><div class="cardtitle">' + esc(nm(d)) + '’s gap to the lead</div>' + chart('line', { series: [{ name: 'Raced', label: 'Raced', color: 'var(--cmp)', dots: false, dash: '5 4', pts: laps.map(l => [l, gap(X.real, l)]).filter(p => p[1] != null && p[1] < 120) }, { name: 'Yours', label: same ? false : 'Yours', color: col, bold: true, dots: false, pts: laps.map(l => [l, gap(use, l)]).filter(p => p[1] != null && p[1] < 120) }], invert: true, yMin: 0, yFmt: v => v + 's', endLabels: true, alt: 'Gap to the lead by lap' }) + '</div><div class="card"><div class="cardtitle">Finishing order</div><div class="rank tight">' + use.order.slice(0, 12).map(q => { const a = X.real.order.find(z => z.d === q.d).pos; return '<div class="' + (q.d === d ? 'me' : '') + '"><b>' + (q.out ? '–' : q.pos) + '</b><span>' + sw(tcYear(q.d.tm, o.y)) + '<strong>' + esc(nm(q.d)) + '</strong></span>' + moveBadge(q.out ? 0 : a - q.pos) + '<em>' + (q.out ? 'Out' : q.pos === 1 ? 'Winner' : '+' + (q.t - w.t).toFixed(1)) + '</em></div>'; }).join('') + '</div></div></div>'; drawCharts($('#sgo'));
+  };
+  const upd = () => { plan(); res(); }; upd();
+  $('#sgd').onchange = e => { SG.id = +e.target.value; reset(); upd(); }; const nn = $('#sgn'); if (nn) nn.onchange = () => { SG.nosc = nn.checked; res(); };
+  $('#sga').onclick = () => { const s = SG.stops, last = s.length ? Math.max(...s.map(x => x.lap)) : 0; s.push({ lap: Math.min(X.N - 2, Math.round((last + X.N) / 2)), cp: SG.start === 'H' ? 'M' : 'H' }); s.sort((a, b) => a.lap - b.lap); upd(); }; $('#sgx').onclick = () => { reset(); SG.nosc = false; if (nn) nn.checked = false; upd(); };
+  $('#sgb').onclick = () => { const b = $('#sgb'); b.disabled = true; b.textContent = 'Searching…'; setTimeout(() => {
+    let best = null; const known = cps.filter(p => SG.M.cp[p]), P = known.length > 1 ? known : cps, d = cur(), N = X.N, tryIt = (start, stops) => { if (uniq([start, ...stops.map(s => s.cp)]).length < 2) return; const r = X.run({ id: d.i, stops, start, nosc: SG.nosc }).order.find(q => q.d === d), v = r.pos * 1000 + r.t / 1000; if (!best || v < best.v) best = { v, start, stops }; };
+    for (const a of P) for (const b2 of P) for (let l = 6; l < N - 5; l += 1) tryIt(a, [{ lap: l, cp: b2 }]);
+    for (const a of P) for (const b2 of P) for (const c2 of P) for (let l = 8; l < N - 16; l += 4) for (let m = l + 8; m < N - 6; m += 4) tryIt(a, [{ lap: l, cp: b2 }, { lap: m, cp: c2 }]);
+    if (best) { SG.start = best.start; SG.stops = best.stops.map(s => ({ ...s })); } b.disabled = false; b.textContent = 'Find the best'; upd(); }, 30); };
+  let t0; $('#sgp').addEventListener('input', e => { const i = e.target.dataset.i; if (i == null) return; SG.stops[i].lap = +e.target.value; delete SG.stops[i].free; delete SG.stops[i].age; e.target.nextElementSibling.textContent = 'Lap ' + e.target.value; clearTimeout(t0); t0 = setTimeout(res, 60); }); $('#sgp').addEventListener('change', e => { if (e.target.dataset.i != null) { SG.stops.sort((a, b) => a.lap - b.lap); upd(); } });
+  $('#sgp').addEventListener('click', e => { const r = e.target.closest('.rm'), s = e.target.closest('.cps button'); if (r) { SG.stops.splice(+r.dataset.i, 1); upd(); } else if (s) { const k = +s.parentNode.dataset.k; if (k < 0) SG.start = s.dataset.v; else { SG.stops[k].cp = s.dataset.v; delete SG.stops[k].age; } upd(); } });
+};
+
+/* ---------- alternate history ---------- */
+const PSYS = { real: ['As it was', null], p50: ['1950–59: 8-6-4-3-2', [8, 6, 4, 3, 2]], p61: ['1961–90: 9-6-4-3-2-1', [9, 6, 4, 3, 2, 1]], p91: ['1991–2002: 10-6-4-3-2-1', [10, 6, 4, 3, 2, 1]], p03: ['2003–09: 10-8-6-5-4-3-2-1', [10, 8, 6, 5, 4, 3, 2, 1]], p10: ['2010 on: 25-18-15…', [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]], win: ['Most wins', null] };
+function altSeason(c, F, y, o) {
+  const P = {}, ids = c.years[y].filter(i => c.res[i].length), own = +y >= 2010 ? 'p10' : y >= 2003 ? 'p03' : y >= 1991 ? 'p91' : y >= 1961 ? 'p61' : 'p50', gone = new Set(o.gone.map(d => c.dIdx.get(d)));
+  const rules = o.sys !== 'real' || gone.size || o.fail !== 'no', sys = o.sys === 'real' ? PSYS[own][1] : PSYS[o.sys][1];
+  ids.forEach((i, k) => {
+    const add = (d, t, pts, pos) => { const p = P[d] || (P[d] = { d, t, pts: 0, w: 0, cum: Array(ids.length).fill(0), pos: [] }); p.t = t; p.pts += pts; p.cum[k] += pts; if (pos) { p.pos.push(pos); if (pos === 1) p.w++; } };
+    if (!rules) { c.res[i].forEach(z => add(z[0], z[1], z[7] || 0, /^\d+$/.test(z[5]) ? z[6] : 0)); (c.spr[i] || []).forEach(z => add(z[0], z[1], z[7] || 0)); return; }
+    let ord = [], seen = new Set(); c.res[i].forEach(z => { if (/^\d+$/.test(z[5]) && !seen.has(z[0])) { seen.add(z[0]); ord.push([z[0], z[1]]); } else if (!P[z[0]]) add(z[0], z[1], 0, 0); });
+    if (o.fail !== 'no') (F[i] || []).filter(f => !seen.has(f[0]) && f[1] && (o.fail === 'all' || f[2] === 'm')).sort((a, b) => a[1] - b[1]).forEach(f => { const z = c.res[i].find(z => z[0] === f[0]); seen.add(f[0]); ord.splice(Math.min(f[1] - 1, ord.length), 0, [f[0], z[1]]); });
+    ord = ord.filter(q => !gone.has(q[0])); ord.forEach(([d, t], n) => add(d, t, sys ? sys[n] || 0 : n ? 0 : 1, n + 1));
+    if ((c.spr[i] || []).length && o.sys !== 'win') { const sp = y === '2021' || +y === 2021 ? [3, 2, 1] : [8, 7, 6, 5, 4, 3, 2, 1]; c.spr[i].filter(z => /^\d+$/.test(z[5]) && !gone.has(z[0])).forEach((z, n) => add(z[0], z[1], sp[n] || 0)); }
+  });
+  const L = Object.values(P).filter(p => !gone.has(p.d)), cnt = (p, n) => p.pos.filter(v => v === n).length; L.sort((a, b) => { if (b.pts !== a.pts) return b.pts - a.pts; for (let n = 1; n < 12; n++) { const q = cnt(b, n) - cnt(a, n); if (q) return q; } return 0; }); L.forEach(p => { let s = 0; p.cum = p.cum.map(v => s += v); }); return { L, ids, rules };
+}
+let AH = null;
+route(/^\/lab\/history$/, async (p, q, tok) => {
+  const [F, c] = await Promise.all([dataFile('alt.json'), LOCAL.load()]); if (stale(tok)) return; const ys = Object.keys(c.DS).map(Number).sort((a, b) => b - a);
+  AH = { F, c, ys, y: ys.includes(+q.get('y')) ? +q.get('y') : 2021, sys: PSYS[q.get('sys')] ? q.get('sys') : 'real', fail: ['no', 'car', 'all'].includes(q.get('fail')) ? q.get('fail') : 'no', gone: (q.get('gone') || '').split(',').filter(d => c.dIdx.has(d)) };
+  return labTop('Alternate history', 'Change the rules, or who turned up, and re-run any championship.', 'swap') + '<div class="card ahc"><label>Season ' + xsSelect('ahy', 'Season', ys.map(y => [y, y]), AH.y) + '</label><label>Points ' + xsSelect('ahs', 'Points system', Object.entries(PSYS).map(([k, v]) => [k, v[0]]), AH.sys) + '</label><label>Retirements ' + xsSelect('ahf', 'Retirements', [['no', 'As they happened'], ['car', 'No car failures'], ['all', 'Nobody retires']], AH.fail) + '</label><label>Leave out <select id="ahg" aria-label="Leave out a driver"></select></label><div id="ahp" class="full"></div></div><div id="aho"></div>' +
+    sec('every', 'Champions who change', 'trophy', '<div class="card"><p class="explain" id="ahn"></p><div id="ahe"></div></div>');
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!AH) return; const { F, c } = AH, D = i => c.drv[i], champ = y => c.DS[y][1][0][0];
+  const draw = () => {
+    const y = AH.y, base = altSeason(c, F, y, { sys: 'real', fail: 'no', gone: [] }), R = altSeason(c, F, y, AH), off = c.DS[y][1], rk = new Map(off.map((z, i) => [z[0], i + 1])), real = champ(y), now = R.L[0].d, col = p => legible(tcYear(c.CK[p.t], y)); setQ({ y, sys: AH.sys === 'real' ? null : AH.sys, fail: AH.fail === 'no' ? null : AH.fail, gone: AH.gone.join(',') || null });
+    $('#ahg').innerHTML = '<option value="">Choose a driver</option>' + off.slice(0, 30).filter(z => !AH.gone.includes(c.DK[z[0]])).map(z => xsOpt(c.DK[z[0]], dname(D(z[0])))).join(''); $('#ahp').innerHTML = AH.gone.map(d => '<button class="pill" data-g="' + d + '">Without ' + esc(dlast(D(c.dIdx.get(d)))) + ' ×</button>').join('');
+    const used = {}, top = R.L.slice(0, 5), names = c.years[y].filter(i => c.res[i].length).map(i => gpShort(c.R[i][3])), unit = AH.sys === 'win' ? 'wins' : 'points';
+    $('#aho').innerHTML = '<div class="oneh" style="--c:' + col(R.L[0]) + '">' + icon('trophy', '', 28) + '<div><b>' + esc(dname(D(now))) + '</b><span>' + (R.rules ? (now === real ? 'Still the ' + y + ' champion' : y + ' champion instead of ' + esc(dname(D(real)))) : y + ' champion') + (R.L[1] ? ', ' + fmtPts(R.L[0].pts) + ' to ' + fmtPts(R.L[1].pts) + ' over ' + esc(dlast(D(R.L[1].d))) : '') + '</span></div></div>' +
+      sec('chart', 'Title fight', 'line', '<div class="card">' + chart('line', { series: top.map((p, i) => { let k = col(p); if (used[k]) k = mixC(k, document.documentElement.dataset.theme === 'dark' ? '#ffffff' : '#000000', .45); used[k] = 1; return { name: dlast(D(p.d)), label: mobile() ? dshort(D(p.d)) : dlast(D(p.d)), color: k, bold: !i, pts: p.cum.map((v, r) => [r + 1, v, dname(D(p.d)) + ' after ' + names[r] + ': ' + fmtPts(v)]) }; }), yMin: 0, endLabels: true, xTicks: names.map((_, i) => [i + 1, String(i + 1)]), alt: 'Running total by round' }) + '</div>') +
+      sec('tab', 'Final standings', 'grid', '<div class="card">' + table([{ k: 'r', label: abbr('Pos'), n: 1 }, { k: 'mv', label: '', n: 1, nosort: 1, fmt: r => r.o ? moveBadge(r.o - r.r) : '' }, { k: 'n', label: 'Driver', cls: 'nm', val: r => dlast(D(r.d)), fmt: r => sw(tcYear(c.CK[r.t], y)) + dlink(D(r.d)) }, { k: 'pts', label: AH.sys === 'win' ? 'Wins' : 'Points', n: 1, fmt: r => fmtPts(r.pts) }].concat(AH.sys === 'win' ? [] : [{ k: 'w', label: 'Wins', n: 1 }], [{ k: 'op', label: 'Official', n: 1, fmt: r => r.op == null ? '—' : fmtPts(r.op) }]), R.L.slice(0, 25).map((p, i) => ({ ...p, r: i + 1, o: rk.get(p.d), op: off.find(z => z[0] === p.d)?.[1] })), { sort: 'r', dir: 1, hl: r => r.d === real }) + '<p class="explain">' + (y < 1991 ? 'Before 1991 only a driver’s best results counted, so the official total can be lower than the sum of every race. Here everything counts. ' : '') + (R.rules ? 'Points go by finishing position. Fastest-lap points and half-points races aren’t included. ' : '') + (AH.fail !== 'no' ? 'A car that stopped is given the place it was running in at the time, or its grid place for races before 1982.' : '') + '</p></div>'); drawCharts($('#aho'));
+    if (!R.rules) { $('#ahn').textContent = 'Pick another points system, or change how retirements count, to see which world champions would change.'; $('#ahe').innerHTML = ''; return; }
+    const o = { ...AH, gone: AH.gone }, ch = AH.ys.map(v => ({ y: v, a: champ(v), b: altSeason(c, F, v, o).L[0]?.d })).filter(q => q.b != null && q.a !== q.b), T = {}; AH.ys.forEach(v => { const b = altSeason(c, F, v, o).L[0]?.d; if (b != null) T[b] = (T[b] || 0) + 1; });
+    const t2 = Object.entries(T).sort((a, b) => b[1] - a[1]).slice(0, 8); $('#ahn').textContent = 'With these settings applied to every season, ' + ch.length + ' of ' + AH.ys.length + ' titles go to someone else.' + (y < 1991 || ch.some(q => q.y < 1991) ? ' Some of the older ones change only because every result counts here.' : '');
+    $('#ahe').innerHTML = '<div class="grid g2"><div><div class="cardtitle">Titles changed</div><div class="rank tight ahl">' + ch.map(q => '<button data-y="' + q.y + '"><b>' + q.y + '</b><span><strong>' + esc(dlast(D(q.b))) + '</strong><small>not ' + esc(dlast(D(q.a))) + '</small></span></button>').join('') + '</div></div><div><div class="cardtitle">Most titles</div>' + chart('hbar', { items: t2.map(([d, n]) => ({ label: dlast(D(+d)), value: n, color: 'var(--red)', tip: dname(D(+d)) + ': ' + n })) }) + '</div></div>'; drawCharts($('#ahe'));
+  };
+  draw(); $('#ahy').onchange = e => { AH.y = +e.target.value; AH.gone = []; draw(); }; $('#ahs').onchange = e => { AH.sys = e.target.value; draw(); }; $('#ahf').onchange = e => { AH.fail = e.target.value; draw(); }; $('#ahg').onchange = e => { if (e.target.value) AH.gone.push(e.target.value); draw(); };
+  main.addEventListener('click', e => { const g = e.target.closest('[data-g]'), y = e.target.closest('[data-y]'); if (!$('#ahy')) return; if (g && g.tagName === 'BUTTON') { AH.gone = AH.gone.filter(d => d !== g.dataset.g); draw(); } else if (y) { AH.y = +y.dataset.y; $('#ahy').value = AH.y; draw(); scrollTo(0, 0); } });
+};
+
+/* ===== Stories: scrolling chart features. Every number comes from the hosted results and lap data ===== */
+const STORY = [
+  { id: 'antonelli-2026', y: 2026, t: 'Five in a row', s: 'How Kimi Antonelli won the 2026 title', c: 'mercedes', async load() {
+    const X = await stSeason(2026, ['antonelli', 'russell', 'max_verstappen', 'norris', 'hamilton']);
+    return [
+      ['Round 1: Russell strikes first', 'George Russell wins in Melbourne with his young teammate second. Seven points separate the two Mercedes.', X(1, ['antonelli', 'russell'])],
+      ['Rounds 2 to 6: five wins', 'Antonelli wins in China, then Japan, Miami, Canada and Monaco. By the time he leaves Monte-Carlo he has 156 points. Hamilton, his nearest rival, has 90.', X(6, ['antonelli', 'hamilton'])],
+      ['Rounds 7 to 9: the wobble', 'Sixteenth in Barcelona and fifteenth at Silverstone. Russell closes to within 25 points.', X(9, ['antonelli', 'russell'])],
+      ['Rounds 10 to 14: pulling clear', 'Wins at Spa, Monza and Madrid stretch the lead to 81.', X(14, ['antonelli', 'russell'])],
+      ['Round 19: settled in Mexico', 'Third place in Mexico City is enough. He is 119 points up with four rounds and 100 points to go.', X(19, ['antonelli', 'max_verstappen'])],
+      ['The finish', 'Verstappen wins four of the last eight to climb to second. Antonelli ends on 442 points and ten wins.', X(23, ['antonelli', 'max_verstappen', 'russell'])]]; } },
+  { id: 'abu-dhabi-2021', y: 2021, t: 'Level on points', s: 'Hamilton and Verstappen, 2021', c: 'red_bull', async load() {
+    const X = await stSeason(2021, ['max_verstappen', 'hamilton', 'bottas', 'perez']), W = await stWP(2021, 22, ['hamilton', 'max_verstappen']), O = await stOdds(2021, ['hamilton', 'max_verstappen']);
+    return [
+      ['A two-man season', 'Two drivers, a long way clear of everyone else, trading the lead all year.', X(18, ['max_verstappen', 'hamilton'])],
+      ['Hamilton’s charge', 'After Mexico he is 19 points behind. Then he wins in Brazil, Qatar and Saudi Arabia.', X(21, ['max_verstappen', 'hamilton'])],
+      ['369.5 each', 'They reach the last race with exactly the same points. Verstappen has more wins, so Hamilton must finish ahead.', O()],
+      ['Abu Dhabi, lap 1', 'Hamilton takes the lead at the start and controls the race.', W(1, 30)],
+      ['Lap 53', 'A crash brings out the safety car. Verstappen stops for fresh soft tyres. Hamilton stays out on old hards.', W(1, 54)],
+      ['Lap 58', 'The race restarts with one lap left. Verstappen passes and is champion, 395.5 points to 387.5.', W(1, 58)]]; } },
+  { id: 'canada-2011', y: 2011, t: 'From last to first', s: 'Jenson Button in Canada, 2011', c: 'mclaren', async load() {
+    const P = await stPos(2011, 7, ['button', 'vettel']);
+    return [
+      ['Lap 7', 'Sixth in the rain, Button tangles with teammate Lewis Hamilton. He pits, and drops to 14th.', P(1, 9)],
+      ['Three stops in 19 laps', 'A penalty and the changing weather keep bringing him back to the pits. On lap 20 he is 11th.', P(1, 25)],
+      ['Lap 37: dead last', 'After a long rain stoppage, he touches Fernando Alonso and gets a puncture. He comes out 21st and last.', P(1, 40)],
+      ['The climb', 'Twenty-first on lap 40, eighth by lap 50, fourth by lap 55.', P(30, 58)],
+      ['Lap 70', 'He is second, chasing Sebastian Vettel, who has led almost all day. On the last lap Vettel slides wide and Button goes through to win.', P(1, 70)]]; } },
+  { id: 'brazil-2008', y: 2008, t: 'One corner', s: 'The 2008 title, decided on the last lap', c: 'mclaren', async load() {
+    const X = await stSeason(2008, ['hamilton', 'massa', 'raikkonen', 'kubica']), P = await stPos(2008, 18, ['hamilton', 'massa', 'vettel', 'glock']);
+    return [
+      ['Seven points', 'Lewis Hamilton arrives in Brazil with 94 points to Felipe Massa’s 87. Fifth place will do.', X(17, ['hamilton', 'massa'])],
+      ['Lap 60', 'Massa leads his home race. Hamilton is fourth, and safe.', P(1, 62)],
+      ['Lap 66: rain', 'The leaders stop for wet tyres. Timo Glock doesn’t, and jumps to fourth. Hamilton is fifth.', P(58, 68)],
+      ['Lap 69', 'Vettel gets past. Hamilton is sixth, and Massa is champion as it stands.', P(58, 70)],
+      ['Lap 71', 'Glock is crawling on dry tyres in the wet. Vettel and Hamilton both pass him near the end of the last lap.', P(58, 71)],
+      ['98 to 97', 'Massa wins the race. Hamilton wins the title by a point.', X(18, ['hamilton', 'massa'])]]; } },
+  { id: 'raikkonen-2007', y: 2007, t: 'Seventeen points down', s: 'Kimi Räikkönen’s great escape, 2007', c: 'ferrari', async load() {
+    const X = await stSeason(2007, ['raikkonen', 'hamilton', 'alonso', 'massa']), O = await stOdds(2007, ['raikkonen', 'hamilton', 'alonso']);
+    return [
+      ['Two rounds left', 'Rookie Lewis Hamilton leads with 107 points. Fernando Alonso has 95 and Räikkönen 90. A win is worth ten.', X(15, ['raikkonen', 'hamilton', 'alonso'])],
+      ['What were the odds?', 'Our model has Räikkönen a long shot from midsummer on.', O(15)],
+      ['China', 'Hamilton stays out too long on worn tyres and beaches the car in the pit entry. Räikkönen wins.', X(16, ['raikkonen', 'hamilton'])],
+      ['Brazil', 'Hamilton’s car slows early on and he recovers only to seventh. Räikkönen wins again.', X(17, ['raikkonen', 'hamilton', 'alonso'])],
+      ['110, 109, 109', 'One point covers the top three. Räikkönen is champion.', O()]]; } },
+  { id: 'abu-dhabi-2010', y: 2010, t: 'Four into one', s: 'The four-way finale of 2010', c: 'red_bull', async load() {
+    const X = await stSeason(2010, ['vettel', 'alonso', 'webber', 'hamilton']), P = await stPos(2010, 19, ['vettel', 'alonso', 'webber', 'petrov']);
+    return [
+      ['Before the finale', 'Alonso 246, Webber 238, Vettel 231, Hamilton 222. Four drivers can still win it.', X(18, ['alonso', 'webber', 'vettel'])],
+      ['Lap 11: Webber stops', 'Mark Webber pits early from fifth. Ferrari decide he is the man to beat.', P(1, 14)],
+      ['Lap 15: Ferrari follow', 'Alonso stops to cover him, and comes out behind Vitaly Petrov, who stopped on lap 1.', P(1, 20)],
+      ['Forty laps behind a Renault', 'Alonso can’t get past. Up front, Vettel is untouched.', P(1, 55)],
+      ['Vettel by four', 'He had never led the championship until the chequered flag. 256 to Alonso’s 252.', X(19, ['vettel', 'alonso', 'webber'])]]; } },
+  { id: 'monaco-1988', y: 1988, t: 'A race against himself', s: 'Ayrton Senna at Monaco, 1988', c: 'mclaren', async load() {
+    const G = await stGap(1988, 3, 'senna', 'prost'), W = await stWP(1988, 3, ['senna', 'prost', 'berger']);
+    return [
+      ['Fourteen seconds in ten laps', 'Senna starts from pole and vanishes. Alain Prost, in the same car, is stuck behind Gerhard Berger.', G(10)],
+      ['Lap 50', 'The gap to Prost is 54 seconds.', G(50)],
+      ['Lap 54: Prost gets second', 'With clear road ahead, Prost starts to lap faster. Senna answers with a 1:26.698 on lap 60.', G(66)],
+      ['Lap 67', 'Leading by 54 seconds, Senna hits the barrier at Portier. He is out.', W(1, 78)],
+      ['Prost wins', 'The model gave Senna a 99% chance a few laps earlier.', W(40, 78)]]; } },
+  { id: 'adelaide-1986', y: 1986, t: 'The Adelaide blowout', s: 'Mansell, Piquet, Prost and one tyre', c: 'williams', async load() {
+    const X = await stSeason(1986, ['prost', 'mansell', 'piquet', 'senna']), P = await stPos(1986, 16, ['prost', 'mansell', 'piquet', 'keke_rosberg']), W = await stWP(1986, 16, ['prost', 'piquet', 'keke_rosberg', 'mansell']);
+    return [
+      ['Three men, one race', 'Nigel Mansell comes to Adelaide on 70 points, ahead of Prost on 64 and Nelson Piquet on 63. Third place is enough for him.', stBar([['Mansell', 70, 'williams'], ['Prost', 64, 'mclaren'], ['Piquet', 63, 'williams']], 1986)],
+      ['Rosberg leads', 'Keke Rosberg, in his last Grand Prix, runs away at the front. Prost has a puncture on lap 32 and drops to fourth.', P(1, 60)],
+      ['Lap 63: the first tyre goes', 'Rosberg stops with a failed tyre. Mansell is third, exactly where he needs to be.', P(50, 63)],
+      ['Lap 64', 'Mansell’s left rear explodes at close to 300 km/h on the back straight. He holds it, but his title is gone.', P(50, 66)],
+      ['Piquet comes in', 'Williams can’t risk the same thing happening again and call Piquet in from the lead. Prost goes by.', W(1, 82)],
+      ['Prost, by two', 'He wins the race by 4.2 seconds and the championship 72 to 70.', stBar([['Prost', 72, 'mclaren'], ['Mansell', 70, 'williams'], ['Piquet', 69, 'williams']], 1986)]]; } }
+];
+const stTeam = (c, y, id) => { const k = c.dIdx.get(id); for (const i of c.years[y]) { const z = c.res[i].find(z => z[0] === k); if (z) return c.CK[z[1]]; } };
+function stCols(c, y, ids) { const u = {}, o = {}; ids.forEach(id => { let k = legible(tcYear(stTeam(c, y, id), y)); if (u[k]) k = mixC(k, document.documentElement.dataset.theme === 'dark' ? '#ffffff' : '#000000', .5); u[k] = 1; o[id] = k; }); return o; }
+const stLine = (c, ids, hot, col, pts, o) => () => chart('line', { ...o, h: mobile() ? 235 : 380, endLabels: true, series: ids.map(id => ({ name: id, label: hot.includes(id) ? (mobile() ? dshort(drvOf(c, id)) : dlast(drvOf(c, id))) : false, color: hot.includes(id) ? col[id] : 'var(--line)', bold: id === hot[0], w: hot.includes(id) ? 3.5 : 1.5, dots: false, pts: pts(id) })) });
+async function stSeason(y, ids) { const c = await LOCAL.load(), rd = c.years[y], P = {}, col = stCols(c, y, ids); ids.forEach(id => { const k = c.dIdx.get(id); let s = 0; P[id] = [[0, 0]].concat(rd.map((i, n) => { [c.res[i], c.spr[i] || []].forEach(t => t.forEach(z => { if (z[0] === k) s += z[7] || 0; })); return [n + 1, s, dname(drvOf(c, id)) + ' after ' + gpShort(c.R[i][3]) + ': ' + fmtPts(s)]; })); }); const mx = Math.max(...ids.map(id => P[id][rd.length][1]));
+  return (to, hot) => stLine(c, ids, hot, col, id => P[id].slice(0, to + 1), { xMin: 0, xMax: rd.length, yMin: 0, yMax: Math.max(...ids.map(id => P[id][to][1])) * 1.05 || mx, xTicks: rd.map((_, i) => [i + 1, String(i + 1)]), alt: 'Points by round' }); }
+async function stLaps(y, r) { const l = await LOCAL.query(y + '/' + r + '/laps.json'); return l.Races[0].Laps; }
+async function stPos(y, r, ids) { const c = await LOCAL.load(), L = await stLaps(y, r), col = stCols(c, y, ids), n = Math.max(...L[0].Timings.map(t => +t.position)), P = {}; ids.forEach(id => P[id] = L.map(l => { const t = l.Timings.find(t => t.driverId === id); return t ? [+l.number, +t.position, dname(drvOf(c, id)) + ', lap ' + l.number + ': ' + ordinal(t.position)] : null; }).filter(Boolean));
+  return (a, b) => stLine(c, ids, ids, col, id => P[id].filter(p => p[0] >= a && p[0] <= b), { invert: true, yMin: 1, yMax: Math.max(6, ...ids.flatMap(id => P[id].filter(p => p[0] >= a && p[0] <= b).map(p => p[1]))), yTicks: [1, 5, 10, 15, 20].filter(v => v <= n), xMin: a, xMax: b, alt: 'Position by lap' }); }
+async function stWP(y, r, ids) { const c = await LOCAL.load(), W = await fetch('data/wp/' + y + '-' + r + '.json').then(r => r.json()), use = ids.filter(d => W.d.includes(d)), col = stCols(c, y, use); return (a, b) => stLine(c, use, use, col, id => W.p[W.d.indexOf(id)].map((v, k) => [W.l[k], v / 10]).filter(p => p[0] >= a && p[0] <= b), { yMin: 0, yMax: 100, yTicks: [0, 25, 50, 75, 100], yFmt: v => v + '%', xMin: a, xMax: b, alt: 'Chance of winning by lap' }); }
+async function stOdds(y, ids) { const c = await LOCAL.load(), O = (await dataFile('odds.json')).s[y], col = stCols(c, y, ids); return to => stLine(c, ids, ids, col, id => (O.p[O.d.indexOf(id)] || []).slice(0, to == null ? 99 : to + 1).map((v, k) => [k, v / 10]), { yMin: 0, yMax: 100, yTicks: [0, 25, 50, 75, 100], yFmt: v => v + '%', xMin: 0, xMax: O.p[0].length - 1, alt: 'Title odds by round' }); }
+async function stGap(y, r, a, b) { const L = await stLaps(y, r); let A = 0, B = 0; const G = []; L.forEach(l => { const x = l.Timings.find(t => t.driverId === a), z = l.Timings.find(t => t.driverId === b); if (!x || !z) return; A += lapSecs(x.time); B += lapSecs(z.time); G.push([+l.number, B - A, 'Lap ' + l.number + ': ' + (B - A).toFixed(1) + 's']); }); return to => () => chart('line', { h: mobile() ? 235 : 380, series: [{ name: 'Lead', label: false, color: 'var(--red)', bold: true, dots: false, pts: G.filter(p => p[0] <= to) }], yMin: 0, yMax: 60, yFmt: v => v + 's', xMin: 1, xMax: 78, alt: 'Senna’s lead over Prost by lap' }); }
+const stBar = (rows, y) => () => chart('hbar', { items: rows.map(([l, v, t], i) => ({ label: l, value: v, color: i === 2 && rows.filter(r => r[2] === t).length > 1 ? mixC(tcYear(t, y), '#8A8F98', .4) : legible(tcYear(t, y)) })) });
+
+route(/^\/stories$/, async () => '<div class="labtop"><a class="back" href="#/lab">‹ Race lab</a><h1 class="page">Stories</h1><p class="sub">Title fights and races, told in charts.</p></div><div class="labg stg">' + STORY.map(s => '<a class="stc" href="#/stories/' + s.id + '" style="--c:' + themeOf(s.c, s.y)[0] + ';--d:' + themeOf(s.c, s.y)[2] + '"><em>' + s.y + '</em><b>' + s.t + '</b><span>' + s.s + '</span></a>').join('') + '</div>', 'lab');
+let STO = null;
+route(/^\/stories\/([a-z0-9\-]+)$/, async ([id], q, tok) => {
+  const s = STORY.find(x => x.id === id); if (!s) return '<h1 class="page">Story not found</h1><p><a href="#/stories">All stories</a></p>'; const steps = await s.load(); if (stale(tok)) return; STO = { s, steps }; setTheme(s.c, s.y); const nx = STORY[(STORY.indexOf(s) + 1) % STORY.length];
+  return '<div class="labtop"><a class="back" href="#/stories">‹ Stories</a><h1 class="page">' + s.t + '</h1><p class="sub">' + s.s + '</p></div><div class="scr"><div class="scf"><div class="card"><div id="stf"></div></div></div><div class="scs">' + steps.map(([h, t], i) => '<div class="sst" data-i="' + i + '"><h3>' + h + '</h3><p>' + t + '</p></div>').join('') + '</div></div><div class="endactions"><a class="btn" href="#/season/' + s.y + '">' + s.y + ' season</a><a class="btn pri" href="#/stories/' + nx.id + '">Next: ' + nx.t + ' ›</a></div>';
+}, 'lab');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!STO) return; const { steps } = STO; let cur = -1; const els = $$('.sst', main), f = $('#stf');
+  const set = i => { if (i === cur) return; cur = i; els.forEach((e, k) => e.classList.toggle('on', k === i)); f.innerHTML = steps[i][2](); drawCharts(f); };
+  const pick = () => { if (!f.isConnected) { removeEventListener('scroll', pick); return; } const line = innerHeight * (innerWidth < 900 ? .72 : .5); let b = 0; els.forEach((e, k) => { if (e.getBoundingClientRect().top < line) b = k; }); set(b); };
+  addEventListener('scroll', pick, { passive: true }); pick(); STO.set = set;
+};
+
+/* ===== Game room: daily driver, circuit quiz, family tipping ===== */
+const dayNo = () => { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 23)) / DAYMS) + 1; };
+const rng32 = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const gameTop = (t, s, i) => '<div class="labtop"><a class="back" href="#/games">‹ Games</a><h1 class="page">' + icon(i, '', 22) + t + '</h1><p class="sub">' + s + '</p></div>';
+route(/^\/games$/, async () => { const g = store.get('daily', {}), d = g[dayNo()], cq = store.get('cqBest', null);
+  return '<h1 class="page">Games</h1><p class="sub">Three ways to fill the gap between races.</p><div class="labg">' + [['#/games/driver', 'Daily driver', d && d.done ? (d.won ? 'Solved in ' + d.g.length + ' today' : 'Back tomorrow for a new one') : 'A new mystery driver each day', 'helmet'], ['#/games/circuit', 'Name the circuit', cq != null ? 'Your best: ' + cq + ' out of 10' : 'Ten outlines against the clock', 'track'], ['#/games/tips', 'Family tipping', 'Tip every race and keep a ladder', 'users']].map(([h, n, s, i]) => '<a class="labc" href="' + h + '"><i>' + icon(i, '', 24) + '</i><b>' + n + '</b><span>' + s + '</span></a>').join('') + '</div>'; }, 'games');
+
+/* ---------- daily driver ---------- */
+let GD = null;
+async function gdPool() {
+  const c = await LOCAL.load(), S = {}; c.R.forEach((r, i) => c.res[i].forEach(z => { if (/Did not|Withdrew/.test(c.SK[z[15]] || '')) return; const s = S[z[0]] || (S[z[0]] = { d: z[0], n: 0, w: 0, p: 0, a: r[0], b: r[0], t: {}, ti: 0 }); s.n++; s.b = r[0]; if (z[5] === '1') s.w++; if (/^[123]$/.test(z[5])) s.p++; s.t[z[1]] = (s.t[z[1]] || 0) + 1; }));
+  const mx = Math.max(...Object.keys(c.DS).map(Number)); Object.entries(c.DS).forEach(([y, e]) => { const z = e[1][0]; if (S[z[0]] && (+y < mx || c.years[y].every(i => c.res[i].length))) S[z[0]].ti++; });
+  return { c, L: Object.values(S).filter(s => s.n >= 35 && (s.w || s.p >= 3 || s.n >= 100)).map(s => ({ ...s, team: +Object.entries(s.t).sort((a, b) => b[1] - a[1])[0][0], teams: new Set(Object.keys(s.t).map(Number)), D: c.drv[s.d] })).sort((a, b) => a.D.driverId < b.D.driverId ? -1 : 1) };
+}
+route(/^\/games\/driver$/, async (p, q, tok) => {
+  const { c, L } = await gdPool(); if (stale(tok)) return; const free = q.get('free') === '1', n = dayNo(), easy = L.filter(s => s.b >= 1990), r = free ? Math.random : rng32(n * 7919 + 13); if (!free) r(); const pool = r() < .7 ? easy : L, ans = pool[Math.floor(r() * pool.length)], sv = store.get('daily', {})[n];
+  GD = { c, L, ans, free, n, g: free || !sv ? [] : sv.g.map(id => L.find(s => s.D.driverId === id)).filter(Boolean), done: false };
+  return gameTop(free ? 'Practice driver' : 'Daily driver', 'Guess the driver in eight. Each guess shows how close you are.', 'helmet') + '<div class="card"><div id="gdf"><input type="search" id="gdi" placeholder="Type a driver’s name" autocomplete="off" aria-label="Guess a driver"><div id="gdl" class="gdl"></div></div><div id="gdr"></div><div id="gde"></div></div>' +
+    '<details class="card"><summary><b>How to play</b></summary><p>Pick any driver from the list. <span class="gk y">Green</span> means that detail matches. <span class="gk n">Amber</span> means it’s close: within five years, ten races’ worth of podiums, or a team the mystery driver also raced for. Arrows point to where the answer is: ↑ is later or more, ↓ is earlier or fewer.</p><p class="muted small">There are ' + L.length + ' drivers in the hat: race winners, regular podium finishers and anyone with 100 starts.</p></details>';
+}, 'games');
+ROUTES[ROUTES.length - 1].fn.after = () => {
+  if (!GD) return; const G = GD, A = G.ans, i = $('#gdi'), l = $('#gdl'), fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), cmp = (v, a, near) => v === a ? ['y', ''] : [Math.abs(v - a) <= near ? 'n' : '', a > v ? '↑' : '↓'];
+  const row = s => { const cells = [['Nation', s.D.nationality, s.D.nationality === A.D.nationality ? ['y', ''] : ['', '']], ['Main team', teamName(G.c, G.c.CK[s.team]), s.team === A.team ? ['y', ''] : [A.teams.has(s.team) ? 'n' : '', '']], ['Debut', s.a, cmp(s.a, A.a, 5)], ['Last race', s.b, cmp(s.b, A.b, 5)], ['Wins', s.w, cmp(s.w, A.w, 3)], ['Podiums', s.p, cmp(s.p, A.p, 10)], ['Titles', s.ti, cmp(s.ti, A.ti, 1)]]; return '<div class="gdw' + (s === A ? ' hit' : '') + '"><b>' + esc(dname(s.D)) + '</b><div>' + cells.map(([k, v, [cl, ar]]) => '<span class="' + cl + '"><small>' + k + '</small>' + esc(v) + (ar ? ' ' + ar : '') + '</span>').join('') + '</div></div>'; };
+  const squares = () => G.g.map(s => [s.D.nationality === A.D.nationality, s.team === A.team, s.a === A.a, s.b === A.b, s.w === A.w, s.p === A.p, s.ti === A.ti].map((v, k) => v ? '🟩' : [0, A.teams.has(s.team), Math.abs(s.a - A.a) <= 5, Math.abs(s.b - A.b) <= 5, Math.abs(s.w - A.w) <= 3, Math.abs(s.p - A.p) <= 10, Math.abs(s.ti - A.ti) <= 1][k] ? '🟨' : '⬛').join('')).join('\n');
+  const draw = () => {
+    const won = G.g.includes(A), over = won || G.g.length >= 8; $('#gdr').innerHTML = G.g.slice().reverse().map(row).join(''); $('#gdf').style.display = over ? 'none' : ''; i.placeholder = 'Guess ' + (G.g.length + 1) + ' of 8';
+    if (!G.free) { const all = store.get('daily', {}); all[G.n] = { g: G.g.map(s => s.D.driverId), done: over, won }; Object.keys(all).forEach(k => { if (+k < G.n - 400) delete all[k]; }); store.set('daily', all); }
+    if (over) { const all = store.get('daily', {}); let st = 0; for (let k = G.n; all[k] && all[k].won; k--) st++; const P = Object.values(all).filter(x => x.done), w = P.filter(x => x.won);
+      $('#gde').innerHTML = '<div class="oneh" style="--c:' + (won ? 'var(--good)' : 'var(--grey)') + '">' + icon(won ? 'trophy' : 'flag', '', 26) + '<div><b>' + esc(dname(A.D)) + '</b><span>' + (won ? 'Solved in ' + G.g.length + ' of 8' : 'Out of guesses') + '. <a href="#/driver/' + A.D.driverId + '">Driver page ›</a></span></div></div>' + (G.free ? '' : '<div class="grid g3s">' + tile('Played', P.length) + tile('Solved', P.length ? Math.round(w.length / P.length * 100) + '<small>%</small>' : '—') + tile('Streak', st) + '</div>') + '<div class="row" style="margin-top:10px">' + (G.free ? '' : '<button class="btn pri" id="gds">Share result</button>') + '<button class="btn" id="gdn">Practice game</button></div>';
+      const s = $('#gds'); if (s) s.onclick = async () => { const t = 'Pit Wall daily driver ' + G.n + ': ' + (won ? G.g.length : 'X') + '/8\n' + squares() + '\nhttps://f1.kvpv.com.au/#/games/driver'; try { if (navigator.share && mobile()) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); s.textContent = 'Copied'; } } catch (e) { } }; $('#gdn').onclick = () => { if (location.hash === '#/games/driver?free=1') Router.go(); else location.hash = '#/games/driver?free=1'; }; }
+  };
+  const list = () => { const v = fold(i.value.trim()); l.innerHTML = v.length < 2 ? '' : G.L.filter(s => !G.g.includes(s) && fold(dname(s.D)).includes(v)).slice(0, 8).map(s => '<button data-d="' + s.d + '">' + esc(dname(s.D)) + '<small>' + s.a + '–' + s.b + '</small></button>').join('') || '<p class="muted small">Nobody by that name in this game.</p>'; };
+  i.oninput = list; l.onclick = e => { const b = e.target.closest('button'); if (!b) return; G.g.push(G.L.find(s => s.d === +b.dataset.d)); i.value = ''; list(); draw(); }; i.onkeydown = e => { if (e.key === 'Enter') { const b = $('button', l); if (b) b.click(); } }; draw();
+};
+
+/* ---------- circuit quiz ---------- */
+route(/^\/games\/circuit$/, async (p, q, tok) => { await Promise.all([trackMaps(), LOCAL.load()]); if (stale(tok)) return; return gameTop('Name the circuit', 'Ten outlines. Quicker answers score a bonus.', 'track') + '<div class="card" id="cq"></div><details class="card"><summary><b>How to play</b></summary><p>Each outline is a real circuit, turned to a random angle. Pick its name from four. You get ten seconds for a full-speed bonus, but there’s no time limit to answer.</p></details>'; }, 'games');
+ROUTES[ROUTES.length - 1].fn.after = () => {
+  const c = LOCAL.core, box = $('#cq'); if (!box) return; const seen = new Set(), pool = Object.keys(MAPS).filter(k => c.ciIdx.has(k) && MAPS[k].path && !seen.has(MAPS[k]) && seen.add(MAPS[k])), sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }, nm = k => c.cir[c.ciIdx.get(k)].Location.locality;
+  const start = () => { const qs = sh(pool).slice(0, 10); let i = 0, right = 0, pts = 0; const log = [];
+    const ask = () => { const k = qs[i], o = sh([k, ...sh(pool.filter(x => x !== k && nm(x) !== nm(k))).slice(0, 3)]), t0 = performance.now(), rot = Math.floor(Math.random() * 360);
+      box.innerHTML = '<div class="row" style="justify-content:space-between"><b>' + (i + 1) + ' of 10</b><span class="muted">' + pts + ' points</span></div><div class="cqa"><div style="transform:rotate(' + rot + 'deg)">' + trackArt(MAPS[k], { col: 'var(--text)', sw: 16, sf: false }) + '</div></div><div class="progress cqt"><i></i></div><div class="cqo">' + o.map(x => '<button data-k="' + x + '">' + esc(nm(x)) + '</button>').join('') + '</div>';
+      $$('.cqo button', box).forEach(b => b.onclick = () => { if (box.dataset.lock) return; box.dataset.lock = 1; const ok = b.dataset.k === k, s = (performance.now() - t0) / 1000, g = ok ? 100 + Math.max(0, Math.round((10 - s) * 10)) : 0; pts += g; right += ok; log.push([k, ok]); b.classList.add(ok ? 'y' : 'x'); $$('.cqo button', box).forEach(z => { if (z.dataset.k === k) z.classList.add('y'); }); $('.cqt i', box).style.animationPlayState = 'paused'; setTimeout(() => { delete box.dataset.lock; if (!box.isConnected) return; i++; i < 10 ? ask() : end(); }, ok ? 650 : 1500); }); };
+    const end = () => { const b = store.get('cqBest', null), nb = b == null || right > b; if (nb) store.set('cqBest', right); box.innerHTML = '<div class="oneh" style="--c:var(--acc)">' + icon('trophy', '', 26) + '<div><b>' + right + ' out of 10</b><span>' + pts + ' points' + (nb ? ', a new best' : ', best is ' + b + ' right') + '</span></div></div><div class="cqr">' + log.map(([k, ok]) => '<a href="#/track/' + k + '" class="' + (ok ? 'y' : 'x') + '">' + trackArt(MAPS[k], { col: 'currentColor', sw: 18, sf: false }) + '<span>' + esc(nm(k)) + '</span></a>').join('') + '</div><button class="btn pri" id="cqn">Play again</button>'; $('#cqn').onclick = start; }; ask(); }; start();
+};
+
+/* ---------- family tipping ----------
+   Kept on the device. If the site's /api/tips store is switched on (see functions/api/tips.js), a family code keeps every phone in step;
+   without it, a share link carries everyone's tips to another phone. */
+const TP = {
+  d: null, live: null, get() { if (!this.d) this.d = Object.assign({ p: {}, t: {}, s: {}, room: null }, store.get('tips', {})); return this.d; }, save() { store.set('tips', this.d); },
+  merge(o) { const d = this.get(); ['p'].forEach(k => Object.entries(o[k] || {}).forEach(([i, v]) => { if (!d[k][i] || (v.at || 0) > (d[k][i].at || 0)) d[k][i] = v; })); Object.entries(o.t || {}).forEach(([r, m]) => { d.t[r] = d.t[r] || {}; Object.entries(m).forEach(([i, v]) => { if (!d.t[r][i] || (v.at || 0) >= (d.t[r][i].at || 0)) d.t[r][i] = v; }); }); this.save(); },
+  async sync(push = true) { const d = this.get(); if (!d.room) return; try { const r = await fetch('api/tips?room=' + encodeURIComponent(d.room), push ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p: d.p, t: d.t }) } : { cache: 'no-store' }); if (!r.ok) { this.live = false; return; } const j = await r.json(); this.live = true; this.merge(j); } catch (e) { this.live = false; } },
+  async probe() { if (this.live != null) return this.live; try { const r = await fetch('api/tips?ping=1', { cache: 'no-store' }); const j = r.ok ? await r.json() : null; this.live = !!(j && j.ok); } catch (e) { this.live = false; } return this.live; }
+};
+const TPC = ['#D7192B', '#2F6FD6', '#1F9D55', '#E8A200', '#8B5CF6', '#E0559C', '#0F9AA8', '#7A5C3E'];
+const b64 = { e: s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), d: s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))) };
+async function tipSeason() {
+  const c = await LOCAL.load(), O = (await dataFile('odds.json')).next, y = O ? O.y : CUR; let L = null; try { L = (await races(y + '.json', { single: true, ttl: 12 * HOUR })).sort(by(r => +r.round)); } catch (e) { }
+  const list = L && L.length ? L.map(r => { const q = r.Qualifying && r.Qualifying.date ? new Date(r.Qualifying.date + 'T' + (r.Qualifying.time || '00:00:00Z')) : new Date(new Date(r.date + 'T00:00:00Z').getTime() - DAYMS); return { r: +r.round, name: gpShort(r.raceName), date: r.date, lock: q.getTime(), timed: !!(r.Qualifying && r.Qualifying.time) }; }) : O ? O.cal.map((z, i) => ({ r: i + 1, name: z[3], date: z[0], lock: new Date(z[0] + 'T00:00:00Z').getTime() - DAYMS, timed: false })) : [];
+  const res = {}; (c.years[y] || []).forEach(i => { if (c.res[i].length) res[c.R[i][1]] = { top: c.res[i].slice(0, 3).map(z => c.DK[z[0]]), pole: (c.q[i].find(z => z[3] === 1) || [])[0] != null ? c.DK[c.q[i].find(z => z[3] === 1)[0]] : null }; });
+  const teams = O && O.y === y ? O.teams : [], dr = teams.flatMap(t => t[1].map(d => [d, dname(drvOf(c, d)), t[0]])), end = c.DS[y] && (c.years[y] || []).length && c.years[y].every(i => c.res[i].length) ? { champ: c.DK[c.DS[y][1][0][0]], team: c.CK[c.CS[y][1][0][0]] } : null; return { y, list, res, teams, dr, end, c };
+}
+/* 5 winner, 3 for second or third in the right place, 1 for a podium driver in the wrong place, 2 for pole */
+function tipScore(t, r) { if (!t || !r) return null; let s = 0; (t.v || []).slice(0, 3).forEach((d, i) => { if (!d) return; if (r.top[i] === d) s += i ? 3 : 5; else if (r.top.includes(d)) s += 1; }); if (t.v[3] && t.v[3] === r.pole) s += 2; return s; }
+let TG = null;
+route(/^\/games\/tips$/, async (p, q, tok) => {
+  if (!CUR) await loadCurrent().catch(() => { }); const S = await tipSeason(); if (stale(tok)) return; const d = TP.get(); let msg = '';
+  const im = q.get('import'), rm = q.get('room'); if (im) { try { const o = JSON.parse(b64.d(im)); TP.merge({ p: o.p, t: o.t }); msg = 'Tips added to this phone.'; } catch (e) { msg = 'That link didn’t work. Ask for a fresh one.'; } setQ({ import: null }); } if (rm && /^[a-z0-9]{8,16}$/.test(rm)) { d.room = rm; TP.save(); msg = 'You’ve joined the family tips.'; setQ({ room: null }); }
+  await TP.probe(); if (d.room) await TP.sync(true); if (stale(tok)) return; TG = { S, r: null, who: null };
+  return gameTop('Family tipping', S.y + ' season. Tip the podium and pole for every race.', 'users') + (msg ? '<div class="card tight">' + msg + '</div>' : '') + '<div id="tpb"></div>';
+}, 'games');
+ROUTES[ROUTES.length - 1].fn.after = main => {
+  if (!TG) return; const { S } = TG, d = TP.get(), box = $('#tpb'), key = r => S.y + '-' + r, now = Date.now(), nextR = S.list.find(x => x.lock > now) || S.list[S.list.length - 1]; if (!nextR) { box.innerHTML = '<div class="card empty">The calendar isn’t out yet.</div>'; return; } TG.r = TG.r || nextR.r;
+  const nm = id => { const z = S.dr.find(x => x[0] === id); return z ? dlast(drvOf(S.c, id)) : dlast(drvOf(S.c, id)); }, col = id => { const z = S.dr.find(x => x[0] === id); return legible(teamColour(z ? z[2] : null)); }, pls = () => Object.entries(d.p).filter(([, v]) => !v.x).sort((a, b) => (a[1].n > b[1].n ? 1 : -1)), valid = (r, t) => t && (!t.at || t.at <= S.list.find(x => x.r === r).lock);
+  const total = i => { let s = 0, by1 = []; S.list.forEach(x => { const t = (d.t[key(x.r)] || {})[i], v = S.res[x.r] ? (valid(x.r, t) ? tipScore(t, S.res[x.r]) || 0 : 0) : null; if (v != null) { s += v; by1.push(s); } }); const z = (d.t[S.y + '-s'] || {})[i]; if (z && S.end) { if (z.v[0] === S.end.champ) s += 15; if (z.v[1] === S.end.team) s += 10; } return { s, by1 }; };
+  const draw = () => {
+    const P = pls(), R = S.list.find(x => x.r === TG.r), open = R.lock > Date.now(), T = d.t[key(R.r)] || {}, res = S.res[R.r]; if (!TG.who || !d.p[TG.who] || d.p[TG.who].x) TG.who = P[0] && P[0][0]; const me = TG.who, mt = (T[me] || { v: [] }).v, so = S.list[0].lock > Date.now(), st = d.t[S.y + '-s'] || {}, when = new Date(R.lock);
+    const pick = (i, l, v, id) => '<label style="--tc:' + (v ? col(v) : 'var(--line)') + '"><span>' + l + '</span><select data-i="' + i + '" id="' + id + i + '"' + '><option value="">Choose</option>' + S.dr.map(([x, n]) => xsOpt(x, n, v)).join('') + '</select></label>', chip = v => v ? '<span class="tpch" style="--tc:' + col(v) + '">' + esc(nm(v)) + '</span>' : '<span class="muted">—</span>';
+    const lad = P.map(([i, v]) => ({ i, n: v.n, c: v.c, ...total(i) })).sort((a, b) => b.s - a.s), any = Object.keys(S.res).length;
+    box.innerHTML = sec('who', 'Tipsters', 'users', '<div class="card"><div class="tpp">' + P.map(([i, v]) => '<button class="' + (i === me ? 'on' : '') + '" data-p="' + i + '" style="--c:' + v.c + '">' + esc(v.n) + '</button>').join('') + (P.length < 12 ? '<form id="tpa"><input type="text" id="tpn" maxlength="14" placeholder="Add a name" autocomplete="off" aria-label="Add a tipster"><button class="btn">Add</button></form>' : '') + '</div>' + (me ? '<button class="lnk" id="tpx">Remove ' + esc(d.p[me].n) + '</button>' : '<p class="explain">Add everyone who’s tipping. First names or nicknames are plenty.</p>') + '</div>') +
+      (me ? sec('rtips', 'Race tips', 'flag', '<div class="card"><div class="row" style="margin-bottom:10px;flex-wrap:nowrap"><button class="btn" data-go="-1" aria-label="Previous race"' + (R.r === S.list[0].r ? ' disabled' : '') + '>‹</button>' + xsSelect('tpr', 'Race', S.list.map(x => [x.r, x.r + '. ' + x.name + (S.res[x.r] ? ' ✓' : '')]), R.r).replace('<select', '<select style="flex:1"') + '<button class="btn" data-go="1" aria-label="Next race"' + (R.r === S.list[S.list.length - 1].r ? ' disabled' : '') + '>›</button></div>' +
+        (open ? '<div class="cardtitle">' + esc(d.p[me].n) + '’s tips</div><div class="tpf">' + ['1st', '2nd', '3rd', 'Pole'].map((l, i) => pick(i, l, mt[i], 'tpv')).join('') + '</div><p class="explain">' + (uniq(mt.slice(0, 3).filter(Boolean)).length < mt.slice(0, 3).filter(Boolean).length ? '<b style="color:var(--red)">The same driver is in twice.</b> ' : '') + 'Saves as you go. Closes ' + (R.timed ? 'when qualifying starts, ' + fmtDate(when, true).replace(/ \d{4}$/, '') + ' at ' + fmtTime(when) : 'the day before the race, until session times are published') + '.</p>' : '<p class="explain">Tips are closed for this race.</p>') +
+        '<div class="tscroll"><table class="t"><thead><tr><th></th><th>1st</th><th>2nd</th><th>3rd</th><th>Pole</th><th class="n">Pts</th></tr></thead><tbody>' + (res ? '<tr class="hl"><td><b>Result</b></td>' + res.top.concat(res.pole).map(v => '<td>' + chip(v) + '</td>').join('') + '<td></td></tr>' : '') + P.map(([i, v]) => { const t = T[i], ok = valid(R.r, t); return '<tr><td>' + sw(v.c) + esc(v.n) + '</td>' + (open && i !== me && t ? '<td colspan="4" class="muted">Tips are in</td>' : [0, 1, 2, 3].map(k => '<td>' + chip(t && t.v[k]) + '</td>').join('')) + '<td class="n"><b>' + (res ? (ok ? tipScore(t, res) || 0 : 0) : '') + '</b></td></tr>'; }).join('') + '</tbody></table></div></div>') +
+        sec('ladder', 'Ladder', 'trophy', '<div class="card">' + (any && lad.length ? chart('hbar', { items: lad.map(x => ({ label: x.n, value: x.s, color: x.c })) }) + (any > 1 ? chart('line', { series: lad.map(x => ({ name: x.n, label: x.n, color: x.c, pts: x.by1.map((v, k) => [k + 1, v, x.n + ': ' + v]) })), yMin: 0, endLabels: true, h: 200, alt: 'Ladder by race' }) : '') : '<p class="explain">The ladder starts after round 1, ' + esc(S.list[0].name) + ' on ' + fmtDate(new Date(S.list[0].date + 'T12:00:00'), true) + '.</p>') + '<p class="explain">5 points for the winner, 3 for second or third in the right place, 1 for a podium driver in the wrong place, 2 for pole.</p></div>') +
+        sec('szn', 'Season tips', 'star', '<div class="card">' + (so ? '<div class="cardtitle">' + esc(d.p[me].n) + '’s champions</div><div class="tpf two">' + pick(0, 'Driver', (st[me] || { v: [] }).v[0], 'tps') + '<label style="--tc:' + ((st[me] || { v: [] }).v[1] ? legible(teamColour(st[me].v[1])) : 'var(--line)') + '"><span>Team</span><select data-i="1" id="tps1"><option value="">Choose</option>' + S.teams.map(t => xsOpt(t[0], teamName(S.c, t[0]), (st[me] || { v: [] }).v[1])).join('') + '</select></label></div>' : '') + '<div class="rank tight">' + P.map(([i, v]) => { const z = st[i]; return '<div><b></b><span>' + sw(v.c) + '<strong>' + esc(v.n) + '</strong></span><em class="small">' + (so && i !== me ? (z ? 'Tips are in' : '—') : z ? esc([z.v[0] && nm(z.v[0]), z.v[1] && teamName(S.c, z.v[1])].filter(Boolean).join(', ')) : '—') + '</em></div>'; }).join('') + '</div><p class="explain">15 points for the champion and 10 for the champion team. Closes with round 1.</p></div>') +
+        sec('share', 'Other phones', 'swap', '<div class="card">' + (TP.live && d.room ? '<p>Tips on this phone are shared with your family code <b>' + d.room + '</b>.</p><div class="row"><button class="btn pri" id="tpi">Invite someone</button><button class="btn" id="tpy">Refresh</button></div>' : TP.live ? '<p>Create a family code to keep everyone’s phone in step.</p><button class="btn pri" id="tpc">Create a family code</button>' : '<p>Tips are kept on this phone. Send the link to another phone to copy everyone’s tips across, then send one back when they’ve tipped.</p><button class="btn pri" id="tpl">Share tips</button>') + '<div id="tpm" class="small muted" style="margin-top:8px"></div></div>') : ''); drawCharts(box); wire(); setChips(me ? [['who', 'Tipsters'], ['rtips', 'Race tips'], ['ladder', 'Ladder'], ['szn', 'Season'], ['share', 'Phones']] : []);
+  };
+  let sy; const saved = () => { TP.save(); clearTimeout(sy); sy = setTimeout(() => TP.sync(true), 800); }, redraw = () => { const y = scrollY; draw(); scrollTo(0, y); }, send = async (u, t) => { try { if (navigator.share && mobile()) await navigator.share({ title: 'F1 tipping', text: t, url: u }); else { await navigator.clipboard.writeText(u); $('#tpm').textContent = 'Link copied.'; } } catch (e) { if (e.name !== 'AbortError') $('#tpm').innerHTML = '<input type="text" readonly value="' + esc(u) + '" style="width:100%">'; } }, base = () => location.origin + location.pathname + '#/games/tips?';
+  const set = (k, i, v) => { d.t[k] = d.t[k] || {}; const o = d.t[k][TG.who] || { v: [] }; const a = o.v.slice(); a[i] = v || null; for (let q = 0; q < a.length; q++) if (a[q] === undefined) a[q] = null; d.t[k][TG.who] = { v: a, at: Date.now() }; saved(); redraw(); };
+  const wire = () => {
+    const f = $('#tpa'); if (f) f.onsubmit = e => { e.preventDefault(); const n = $('#tpn').value.trim().slice(0, 14); if (!n) return; const i = Math.random().toString(36).slice(2, 8); d.p[i] = { n, c: TPC[pls().length % TPC.length], at: Date.now() }; TG.who = i; saved(); redraw(); };
+    const x = $('#tpx'); if (x) x.onclick = () => { if (x.dataset.s) { d.p[TG.who] = { ...d.p[TG.who], x: 1, at: Date.now() }; TG.who = null; saved(); redraw(); } else { x.dataset.s = 1; x.textContent = 'Tap again to remove ' + d.p[TG.who].n + ' and their tips'; } };
+    $$('.tpp [data-p]').forEach(b => b.onclick = () => { TG.who = b.dataset.p; redraw(); }); const r = $('#tpr'); if (r) r.onchange = () => { TG.r = +r.value; redraw(); }; $$('[data-go]', box).forEach(b => b.onclick = () => { const i = S.list.findIndex(z => z.r === TG.r) + +b.dataset.go; if (S.list[i]) { TG.r = S.list[i].r; redraw(); } });
+    $$('[id^=tpv]').forEach(s => s.onchange = () => set(key(TG.r), +s.dataset.i, s.value)); $$('[id^=tps]').forEach(s => s.onchange = () => set(S.y + '-s', +s.dataset.i, s.value));
+    const c = $('#tpc'); if (c) c.onclick = async () => { const a = new Uint8Array(10); crypto.getRandomValues(a); d.room = [...a].map(v => 'abcdefghjkmnpqrstuvwxyz23456789'[v % 31]).join(''); TP.save(); await TP.sync(true); redraw(); }; const i = $('#tpi'); if (i) i.onclick = () => send(base() + 'room=' + d.room, 'Join our F1 tipping'); const y = $('#tpy'); if (y) y.onclick = async () => { y.textContent = 'Refreshing…'; await TP.sync(true); redraw(); }; const l = $('#tpl'); if (l) l.onclick = () => send(base() + 'import=' + b64.e(JSON.stringify({ p: d.p, t: d.t })), 'Our F1 tips');
+  }; draw(); TG.draw = draw;
+};
 
 Settings.apply();
 setupHeader(); setupTips(); setupVersion(); splash();

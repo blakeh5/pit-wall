@@ -93,6 +93,7 @@ route(/^\/$/, async (p, q, tok) => {
   const tmax = num(csl[0]?.points) || 1;
   h += band(y + ' teams', 'car', null, '<a class="rlink" href="#/teams">All teams ›</a>');
   h += '<div class="tcards">' + csl.map(c => teamCard(c.Constructor, { pos: c.position, pts: fmtPts(c.points), sub: c.wins + ' win' + (c.wins === '1' ? '' : 's'), drivers: (byTeam[c.Constructor.constructorId] || []).slice(0, 3).join(' · '), bar: Math.round(num(c.points) / tmax * 100) })).join('') + '</div>';
+  h += band('Race lab', 'lab', null, '<a class="rlink" href="#/lab">Everything in the lab ›</a>') + '<div class="labg">' + [['#/lab/replay', 'Race replay', 'Watch every car', 'play'], ['#/lab/season', 'Season simulator', 'Who wins the next title?', 'dice'], ['#/lab/ghost', 'Ghost laps', 'Two laps, one circuit', 'ghost'], ['#/games', 'Games', 'Today’s mystery driver', 'game']].map(([hr, n, d, ic]) => '<a class="labc" href="' + hr + '"><i>' + icon(ic, '', 24) + '</i><b>' + n + '</b><span>' + d + '</span></a>').join('') + '</div>';
   h += band('Explore', 'globe') + '<div class="jumps" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
     [['#/records', 'Lap records', 'timer'], ['#/tracks', 'Every circuit', 'track'], ['#/drivers', 'Driver profiles', 'helmet'], ['#/teams', 'Team histories', 'car'], ['#/drivers/stats', 'Driver stats', 'chart'], ['#/teams/stats', 'Team stats', 'grid'], ['#/season/' + y, 'Season ' + y, 'cal'], ['#/guide', 'How it works', 'info']]
       .map(([hr, l, ic]) => '<a href="' + hr + '">' + icon(ic) + l + '</a>').join('') + '</div>';
@@ -273,6 +274,7 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
       tile(abbr('Fastest lap'), fl ? esc(fl.FastestLap.Time?.time || '') : '—', fl ? esc(dname(fl.Driver)) + ', lap ' + fl.FastestLap.lap : 'not recorded before 2004') +
       tile('Finishers', R.filter(fin).length + '<small>/' + n + '</small>', R.filter(x => !fin(x)).length + ' didn’t finish') +
       tile('Biggest climb', gained && gained.g > 0 ? '+' + gained.g : '—', gained && gained.g > 0 ? esc(dname(gained.x.Driver)) + ', ' + ordinal(gained.x.grid) + ' to ' + ordinal(gained.x.position) : '') + '</div>';
+    h += '<div id="lablinks" class="jumps"></div>';
     h += jumpTiles([['result', 'Result', 'flag'], ['gained', 'Places gained', 'swap'], ['quali', 'Qualifying', 'timer'], ['laps', 'Fastest laps', 'bolt'], ['pits', 'Pit stops', 'pit'], ['lbl', 'Lap by lap', 'line']].concat(y >= 2023 ? [['tyres', 'Tyres', 'tyre']] : []).concat(sr[0] ? [['sprint', 'Sprint', 'flag']] : []));
     h += sec('result', 'Race result', 'flag', '<div class="card">' + table([
       { k: 'pos', label: abbr('Pos'), n: 1, val: r => fin(r) ? +r.position : 99 + +r.position, fmt: r => fin(r) ? r.position : esc(r.positionText) },
@@ -285,6 +287,7 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
       { k: 'pts', label: abbr('Pts'), n: 1, val: r => num(r.points), fmt: r => fmtPts(r.points) }
     ], R, { sort: 'pos', dir: 1 }) + '</div>');
     secs.push(['result', 'Result']);
+    if (y >= 1982) { h += sec('wp', 'Win probability', 'line', '<div id="wpbox">' + loading('Working out the odds…') + '</div>'); secs.push(['wp', 'Win probability']); }
     const gr = R.filter(x => fin(x));
     h += sec('gained', 'Places gained and lost', 'swap', '<div class="card">' + chart('dumbbell', {
       min: 1, max: n, lowerBetter: true, tfmt: v => ordinal(v),
@@ -322,7 +325,7 @@ route(/^\/race\/(\d{4})\/(\d+)$/, async ([ys, rs], q, tok) => {
   }
   if (race) {
     h += sec('pits', 'Pit stops', 'pit', y >= 2011 ? '<div id="pitbox">' + loading('Loading pit stops…') + '</div>' : '<div class="card empty">Pit stop data starts in 2011.</div>'); secs.push(['pits', 'Pit stops']);
-    h += sec('lbl', 'Lap by lap', 'line', y >= 1996 ? '<div class="card" id="lblbox"><p class="small muted">Every driver’s position and lap time, lap by lap. This needs a dozen or so requests, so it loads when you ask.</p><button class="btn pri" id="lblgo">' + icon('line', '', 16) + ' Load lap-by-lap charts</button></div>' : '<div class="card empty">Lap-by-lap timing starts in 1996.</div>'); secs.push(['lbl', 'Lap by lap']);
+    h += sec('lbl', 'Lap by lap', 'line', y >= 1982 ? '<div class="card" id="lblbox"><p class="small muted">Every driver’s position and lap time, lap by lap.</p><button class="btn pri" id="lblgo">' + icon('line', '', 16) + ' Load lap-by-lap charts</button></div>' : '<div class="card empty">Lap-by-lap timing starts in 1982.</div>'); secs.push(['lbl', 'Lap by lap']);
     if (y >= 2023) { h += sec('tyres', 'Tyre strategy', 'tyre', '<div class="card" id="tyrebox"><p class="small muted">Tyre stints from OpenF1.</p><button class="btn pri" id="tyrego">' + icon('tyre', '', 16) + ' Load tyre strategy</button></div>'); secs.push(['tyres', 'Tyres']); }
     if (sr[0]) {
       h += sec('sprint', 'Sprint', 'flag', '<div class="card">' + table([
@@ -343,6 +346,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
   setChips(RACE.secs);
   const { y, rd, race } = RACE, tok = Router.token;
   if (y >= 2011) loadPits(y, rd, race, tok);
+  loadWP(y, rd, race, tok); labLinks(y, rd);
   const lb = $('#lblgo'); if (lb) lb.onclick = () => loadLaps(y, rd, race, tok);
   const tb = $('#tyrego'); if (tb) tb.onclick = () => loadTyres(race, tok);
   if (QV && $('#qvc')) onSeg(main, 'qv', v => { $('#qvc').innerHTML = v === 'map' ? chart('qgap', { items: QV.gapItems }, 'Qualifying gaps to pole for the whole grid') : chart('hbar', QV.barSpec, 'Gap to pole'); drawCharts($('#qvc')); });

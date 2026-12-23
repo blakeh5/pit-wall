@@ -67,7 +67,7 @@ route(/^\/driver\/([a-z0-9_\-]+)$/, async ([id], q, tok) => {
   const mix = [['Wins', wins.length, '#C9A227'], ['Other podiums', pods.length - wins.length, '#9AA3AD'], ['Points finishes', R.filter(o => isFin(o.x) && +o.x.position > 3 && num(o.x.points) > 0).length, 'var(--good)'], ['Other finishes', R.filter(o => isFin(o.x) && +o.x.position > 3 && !num(o.x.points)).length, '#6E8CA8'], ['Did not finish', dnf.length, 'var(--grey)']];
   const posDist = Array.from({ length: 20 }, (_, i) => ({ label: String(i + 1), value: R.filter(o => isFin(o.x) && +o.x.position === i + 1).length, color: i < 3 ? posColour(i + 1) : 'var(--red)', tip: ordinal(i + 1) + ': ' + R.filter(o => isFin(o.x) && +o.x.position === i + 1).length + ' times' }));
   h += sec('mix', 'Race results', 'chart', '<div class="grid g2"><div class="card"><div class="cardtitle">Result mix</div>' + chart('donut', { parts: mix.map(([l, v, c]) => ({ label: l, value: v, color: c })), center: R.length, sub: 'races' }) + '</div><div class="card"><div class="cardtitle">Finishing positions</div>' + chart('vbar', { items: posDist, h: 200 }) + '</div></div>');
-  h += xsSection('d', '#/drivers/stats');
+  h += xsSection('d', '#/drivers/stats') + '<div id="dlab" class="jumps"></div>';
   const yMin = Math.min(...teams.map(t => t.from)), yMax = Math.max(...teams.map(t => t.to)) + 1;
   const trows = uniq(teams.map(t => t.C.constructorId)).map(cid => { const ts = teams.filter(t => t.C.constructorId === cid); return { label: ts[0].C.name.length > 12 && mobile() ? ts[0].C.name.slice(0, 11) + '…' : ts[0].C.name, color: tc(ts[0].C), segs: ts.map(t => ({ from: t.from, to: t.to + 1, color: tc(t.C), tip: t.C.name + ': ' + t.from + (t.to > t.from ? '–' + t.to : '') + ', ' + t.n + ' races' })) }; });
   {
@@ -102,6 +102,7 @@ ROUTES[ROUTES.length - 1].fn.after = main => {
   if (!DRV) return;
   setChips([['career', 'Career'], ['mix', 'Results'], ['xs', 'Analysis'], ['teams', 'Teams'], ['circuits', 'Best tracks'], ['mate', 'Teammates'], ['seasons', 'Seasons']]);
   xsMount($('#xsbox'), 'd', DRV.D.driverId);
+  Promise.all([dataFile('ratings.json'), dataFile('style.json')]).then(([R, S]) => { const b = $('#dlab'), id = DRV.D.driverId; if (!b) return; const r = R.d.findIndex(d => d.id === id), s = S.d.some(d => d.id === id); b.innerHTML = (r >= 0 ? '<a href="#/lab/ratings?a=' + id + (id === 'fangio' ? '&b=max_verstappen' : '') + '">' + icon('star') + ordinal(r + 1) + ' in all-time ratings</a>' : '') + (s ? '<a href="#/lab/styles?a=' + id + '">' + icon('print') + 'Driving style</a>' : ''); if (!b.innerHTML) b.remove(); }).catch(() => { });
   const drawCareer = m => {
     const rows = DRV.seasonRows.slice().sort(by(r => r.y));
     let c;

@@ -66,3 +66,12 @@ To rebuild: clone (blob-less) TracingInsights/2019, 2020, 2021, 2025, 2026 as ti
 
 ## Download all data (Settings)
 `offline.js` (`DL`) stores every `data/laps/<year>-<round>.json` in IndexedDB one at a time (about 3s apart), resumes on later visits and tops up after new races. Lap cache keys are `local:laps2:<year>-<round>` (not tied to the data version, since finished races don't change); bump `LOCAL.LK` if lap file contents ever change.
+
+## Race lab, stories and games
+- `data/build_tel.py <public> <work> <year>`: downloads TracingInsights telemetry one race at a time and writes `public/data/tel/<y>-<rd>-{q,r,s}.json` (qualifying laps and circuit line, replay, lap times and tyres) plus `data/style/<y>-<rd>.json`. Skips races already done; `--force`, `--only <round>`, `--qonly`.
+- `data/build_models.py <public>`: win probability, ratings, title odds, retirements, tyre models, driving styles. `wp_features.py`, `ratings.py` and `season_odds.py` hold the maths; `wp_model.json` holds the trained win-probability weights and their cross-validated accuracy.
+- `data/next_season.json`: next season's calendar and line-ups for the season simulator and tipping. Update it by hand when seats or dates change, and each December.
+- The GitHub Action runs both scripts after each race.
+- Pages: `lab.js` (hub, loader, player), `ghost.js`, `replay.js`, `track3d.js`, `models.js` (win probability, ratings, styles), `whatif.js` (season, strategy, alternate history), `stories.js`, `games.js`.
+- `functions/api/tips.js` (repo root) is an optional Cloudflare Pages Function that keeps family tips in step between phones. It does nothing until a KV namespace is bound to the Pages project with the variable name `TIPS`; without it, tips are shared by link.
+- `test/shot.mjs "<route>|<js>|<name>;;…" 390,1280 [dark]`: quick screenshots with overflow and error checks.

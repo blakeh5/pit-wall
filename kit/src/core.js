@@ -336,6 +336,7 @@ const GLOSS = {
   'Asphalt abrasion': 'How rough the track surface is, and so how much it wears the tyres. From Pirelli’s race preview: Low, Medium or High.',
   'Asphalt grip': 'How much grip the track surface itself offers. From Pirelli’s race preview: Low, Medium or High.'
 };
+Object.assign(GLOSS, { 'Win probability': 'The chance of winning the race, worked out at the end of each lap from position, gaps, pace, stops and form.', 'Ghost lap': 'Two laps from different times shown on the circuit together, as if the cars were racing.', Interval: 'The time gap to the car directly ahead.', Apex: 'The slowest, innermost point of a corner.', 'Safety car': 'A car that slows and bunches up the field while the track is cleared.', VSC: 'Virtual safety car: every driver must slow to a set pace, and the gaps between them stay about the same.' });
 const abbr = (k, label) => '<abbr data-g="' + esc(k) + '" tabindex="0">' + esc(label || k) + '</abbr>';
 
 /* ---------- Tooltip + glossary pop ---------- */
@@ -479,14 +480,14 @@ const Router = {
 };
 const stale = tok => tok !== Router.token;
 function footer() {
-  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/TracingInsights/RaceData" target="_blank" rel="noopener">TracingInsights RaceData</a>, <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
+  return '<div class="notice">' + markSVG(14) + ' <b>Pit Wall</b> is an unofficial fan site and isn’t associated with Formula 1 companies, the FIA or any team. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V. Data from <a href="https://github.com/TracingInsights" target="_blank" rel="noopener">TracingInsights</a>, <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> and <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>, weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, cached on your device. <a href="#/guide">How it works</a> · <a href="#/glossary">Glossary</a> · <a href="#/settings">Settings</a></div>';
 }
 
 /* ---------- Header behaviour ---------- */
 function setupHeader() {
   $('#banner .biglogo').innerHTML = logoSVG(); $('#barlogo').innerHTML = logoSVG();
   /* icons for the desktop sidebar (hidden in the mobile tab bar) */
-  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', trends: 'chart', more: 'book', set: 'cog' };
+  const TI = { home: 'home', season: 'cal', drivers: 'helmet', teams: 'car', tracks: 'track', records: 'trophy', trends: 'chart', lab: 'lab', games: 'game', more: 'book', set: 'cog' };
   $$('#tabs a').forEach(a => { if (TI[a.dataset.tab]) a.insertAdjacentHTML('afterbegin', icon(TI[a.dataset.tab], 'ti', 18)); });
   const io = new IntersectionObserver(([e]) => document.body.classList.toggle('condensed', !e.isIntersecting), { threshold: 0 });
   io.observe($('#banner'));
