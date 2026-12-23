@@ -53,13 +53,17 @@ function track3d(box, Q) {
   const ride = t => {
     const f = lapFracAt(pole, t) * fn, i0 = Math.floor(f) % fn, u = f - Math.floor(f), at = (A, i, q = 0) => A[i % fn] + (A[(i + 1) % fn] - A[i % fn]) * q, px = at(fx, i0, u), py = at(fy, i0, u), pz = at(fz, i0, u) + 1.35, la = i0 + 9; const tx = at(fx, la, u) - px, ty = at(fy, la, u) - py, tz = at(fz, la, u) + .9 - pz, l = Math.hypot(tx, ty) || 1, c = tx / l, s = ty / l, slope = tz / l;
     const roll = Math.max(-.06, Math.min(.06, -(Q.gl[Math.floor(i0 / M)] || 0) * .012)); sm = sm == null ? roll : sm + (roll - sm) * .15;
-    const F = W * (mobile() ? .72 : .62), hz = H * .46; const pr = (x, y, z) => { const a = x - px, b = y - py, d = a * c + b * s, r = -a * s + b * c, h = z - pz - d * slope; if (d < .8) return null; return [W / 2 + r / d * F, hz - h / d * F, d]; };
+    const F = W * (mobile() ? .72 : .62), hz = H * .46; const NEAR = .5, cam = (x, y, z) => { const a = x - px, b = y - py, d = a * c + b * s; return [-a * s + b * c, z - pz - d * slope, d]; }, scr = p => [W / 2 + p[0] / p[2] * F, hz - p[1] / p[2] * F, p[2]], pr = (x, y, z) => { const p = cam(x, y, z); return p[2] < .8 ? null : scr(p); };
     g.save(); g.clearRect(0, 0, W, H); g.translate(W / 2, H / 2); g.rotate(sm); g.scale(1.1, 1.1); g.translate(-W / 2, -H / 2);
     const horizon = hz + slope * F * .0; const sky = g.createLinearGradient(0, 0, 0, horizon); sky.addColorStop(0, '#3E78B8'); sky.addColorStop(1, '#CFE3F2'); g.fillStyle = sky; g.fillRect(-40, -40, W + 80, H + 80); const hy = hz + slope * F; g.fillStyle = '#5E9150'; g.fillRect(-40, hy, W + 80, H * 2);
-    const AH = 330, step = i => i < 30 ? 1 : i < 90 ? 2 : 4, idx = []; for (let k = 1; k < AH; k += step(k)) idx.push(k);
-    const L = idx.map(k => { const i = (i0 + k) % fn, z = fz[i], a = nxA[i], b = nyA[i], q = o => pr(fx[i] + a * o, fy[i] + b * o, z); return { i, k, gl: q(-60), gr: q(60), l: q(-HALF), r: q(HALF), kl: q(-HALF - 1.3), kr: q(HALF + 1.3), cl: q(-.12), c: q(.12) }; });
-    const quad = (a, b, c2, d, col) => { if (!a || !b || !c2 || !d) return; g.fillStyle = col; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c2[0], c2[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); g.strokeStyle = col; g.lineWidth = .7; g.stroke(); };
-    const fog = (col, d) => { const q = Math.min(.55, d / 1500); return rgb(col.map((v, i) => v + ([190, 214, 226][i] - v) * q)); };
+    const AH = 330, step = i => i < 30 ? 1 : i < 90 ? 2 : 4, idx = []; for (let k = -5; k < AH; k += step(k)) idx.push(k);
+    const L = idx.map(k => { const i = (i0 + k + fn) % fn, z = fz[i], a = nxA[i], b = nyA[i], q = o => cam(fx[i] + a * o, fy[i] + b * o, z); return { i, k, gl: q(-60), gr: q(60), l: q(-HALF), r: q(HALF), kl: q(-HALF - 1.3), kr: q(HALF + 1.3), cl: q(-.12), c: q(.12) }; });
+    /* cut each piece of road where it passes under the car, rather than dropping it and letting grass show through */
+    const quad = (a, b, c2, d, col) => {
+      const P4 = [a, b, c2, d], out = []; for (let q = 0; q < 4; q++) { const u1 = P4[q], u2 = P4[(q + 1) % 4], in1 = u1[2] >= NEAR, in2 = u2[2] >= NEAR; if (in1) out.push(u1); if (in1 !== in2) { const f1 = (NEAR - u1[2]) / (u2[2] - u1[2]); out.push([u1[0] + (u2[0] - u1[0]) * f1, u1[1] + (u2[1] - u1[1]) * f1, NEAR]); } }
+      if (out.length < 3) return; g.fillStyle = col; g.beginPath(); out.forEach((v, q) => { const e = scr(v); q ? g.lineTo(e[0], e[1]) : g.moveTo(e[0], e[1]); }); g.closePath(); g.fill(); g.strokeStyle = col; g.lineWidth = .7; g.stroke();
+    };
+    const fog = (col, d) => { const q = Math.max(0, Math.min(.55, d / 1500)); return rgb(col.map((v, i) => v + ([190, 214, 226][i] - v) * q)); };
     for (let k = L.length - 2; k >= 0; k--) {
       const a = L[k], b = L[k + 1], ds = a.k * P.L / fn, bandN = Math.floor(a.i / 10) % 2, k2 = Math.abs(kap[a.i]) > .035;
       quad(a.gl, a.kl, b.kl, b.gl, fog(bandN ? [92, 146, 78] : [100, 156, 85], ds)); quad(a.kr, a.gr, b.gr, b.kr, fog(bandN ? [92, 146, 78] : [100, 156, 85], ds));
